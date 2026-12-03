@@ -10,7 +10,7 @@
   },
   "moneda": "ARS",
   "zona_horaria": "America/Argentina/Buenos_Aires",
-  "modulos": ["garantias", "cliente_venta"],
+  "modulos": ["garantias", "cliente_venta", "importar_articulos"],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
   "inicio": "sales/new",
@@ -22,6 +22,11 @@
         {
           "texto": "Artículos",
           "ir": "items"
+        },
+        {
+          "texto": "Actualizar precios, costos y stock (Excel)",
+          "ir": "importar_articulos",
+          "solo_admin": true
         },
         {
           "texto": "Categorías",

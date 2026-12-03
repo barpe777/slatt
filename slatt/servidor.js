@@ -104,7 +104,7 @@ function montar(app, base) {
 
   // API de Slatt.
   const api = express.Router();
-  api.use(express.json({ limit: "1mb" }));
+  api.use(express.json({ limit: "15mb" }));
   api.get("/local", (req, res) =>
     res.json({ type: "success", data: localPublico(local) }),
   );

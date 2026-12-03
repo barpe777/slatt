@@ -62,6 +62,13 @@ local y pestañas. Las pestañas y sus botones salen de `"barra"` (cada botón l
 `"ir": "items"` = #/items). `"solo_admin": true` oculta una pestaña o botón para los vendedores.
 `"inicio"` es la pantalla al entrar (Honeywhale: la venta).
 
+## Actualizar artículos desde Excel
+
+ABM → "Actualizar precios, costos y stock (Excel)". Columnas: Código, Nombre, Costo, Precio, Stock
+(y Categoría para los nuevos). Se busca por código y si no hay, por nombre. Muestra lo que cambia
+antes de aplicar; celda vacía = no se toca. El stock que cambia queda en Movimientos de stock.
+El botón "Descargar los artículos actuales en Excel" da la plantilla ya cargada.
+
 ## Queda hacer
 
 - [ ] Cargar precios y stock reales de los 46 productos.

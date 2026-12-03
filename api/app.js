@@ -1559,6 +1559,8 @@ require('../slatt/servidor').montar(app, {
   protect: require('./src/middleware/auth').protect,
   BaseModel: require('./src/models/base.model'),
   ObjectId: require('mongodb').ObjectId,
+  ExcelJS: require('exceljs'),
+  StockLogsRepository: require('./src/repositories/stock-log.repository'),
 });
 
 // Mount API routes under /api

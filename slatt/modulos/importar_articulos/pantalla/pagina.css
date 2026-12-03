@@ -1,0 +1,90 @@
+.ia-pagina {
+  padding: 14px 18px 40px;
+}
+.ia-titulo {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f59e0b;
+  margin-bottom: 20px;
+}
+.ia-paso {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.ia-error {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  border-radius: 4px;
+}
+.ia-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.ia-resumen span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ia-crear {
+  display: block;
+  margin: 6px 0 12px;
+  font-size: 14px;
+}
+.ia-tabla-cont {
+  max-height: 55vh;
+  overflow: auto;
+  border: 1px solid #e3e6ea;
+}
+.ia-tabla {
+  margin: 0;
+  font-size: 13px;
+}
+.ia-tabla thead th {
+  position: sticky;
+  top: 0;
+}
+.ia-tabla .ia-antes {
+  color: #9ca3af;
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+.ia-tabla .ia-nuevo-valor {
+  font-weight: 700;
+}
+.ia-estado {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ia-cambia {
+  background: #fff3d6;
+  color: #92400e;
+}
+.ia-igual {
+  background: #eef0f3;
+  color: #4b5563;
+}
+.ia-nuevo {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.ia-error-fila {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.ia-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}

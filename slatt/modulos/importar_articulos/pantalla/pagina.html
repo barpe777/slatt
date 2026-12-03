@@ -1,0 +1,63 @@
+<!-- Módulo ACTUALIZAR ARTÍCULOS DESDE EXCEL (pantalla). -->
+<div
+  class="vertical-layout page_loader"
+  id="importar_articulos"
+  style="display: none"
+>
+  <div class="ia-pagina">
+    <div class="ia-titulo">Actualizar precios, costos y stock desde Excel</div>
+
+    <div class="ia-paso">
+      <b>1.</b> Usá un Excel con las columnas <b>Código</b>, <b>Nombre</b>,
+      <b>Costo</b>, <b>Precio</b> y <b>Stock</b>
+      (la que no esté, no se cambia; una celda vacía tampoco).
+      <button type="button" class="btn btn-light btn-sm ml-2" id="ia_plantilla">
+        <i class="feather icon-download mr-1"></i>Descargar los artículos
+        actuales en Excel
+      </button>
+    </div>
+
+    <div class="ia-paso">
+      <b>2.</b> Elegí el archivo:
+      <input type="file" id="ia_archivo" accept=".xlsx,.csv" class="ml-2" />
+    </div>
+
+    <div id="ia_error" class="ia-error" hidden></div>
+
+    <div id="ia_vista" hidden>
+      <div class="ia-paso">
+        <b>3.</b> Revisá los cambios antes de aplicarlos:
+      </div>
+      <div class="ia-resumen" id="ia_resumen"></div>
+      <label class="ia-crear" id="ia_crear_label" hidden>
+        <input type="checkbox" id="ia_crear" /> Crear también los artículos que
+        no existen
+        <small>(sin categoría en el Excel van a "Otro")</small>
+      </label>
+      <div class="ia-tabla-cont">
+        <table class="table table-sm ia-tabla">
+          <thead>
+            <tr>
+              <th>Fila</th>
+              <th>Código</th>
+              <th>Artículo</th>
+              <th class="text-right">Costo</th>
+              <th class="text-right">Precio</th>
+              <th class="text-right">Stock</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="ia_filas"></tbody>
+        </table>
+      </div>
+      <div class="ia-botones">
+        <button type="button" class="btn btn-light" id="ia_cancelar">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" id="ia_aplicar">
+          Aplicar cambios
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
