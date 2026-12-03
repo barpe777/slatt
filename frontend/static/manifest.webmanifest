@@ -28,9 +28,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "images/logo/posnic-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "images/logo/slatt-icono.png",
+      "sizes": "256x256",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

@@ -196,7 +196,7 @@
         }
       });
       if (local.logo) {
-        $('img[src*="posnic-logo"], .logobar img')
+        $('img[src*="posnic-logo"], img[src*="slatt-icono"], .logobar img')
           .not('[src="' + local.logo + '"]')
           .attr("src", local.logo)
           .css({ "object-fit": "contain" });
