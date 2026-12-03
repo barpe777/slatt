@@ -55,3 +55,13 @@
   font-size: 15px;
   height: 42px;
 }
+
+/* Unidad en las líneas de la venta: Posnic dice "qty" y lee ese texto al guardar,
+   así que no se cambia el texto: solo se muestra "u." encima. */
+#sales_new [id^="addSalesLineItemUnit_"] {
+  font-size: 0 !important;
+}
+#sales_new [id^="addSalesLineItemUnit_"]::after {
+  content: "u.";
+  font-size: 13px;
+}

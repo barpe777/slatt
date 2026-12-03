@@ -196,11 +196,30 @@ body.slatt-simple .rightbar {
   box-shadow: 1px 1px 0 var(--sl-negro);
 }
 
+/* Pie fijo abajo de todo (versión y avisos de licencia de Posnic). */
 body.slatt-simple .posnic-app-footer {
+  position: fixed !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1020;
+  margin: 0 !important;
+  padding: 6px 12px !important;
   text-align: center;
-  background: var(--sl-gris);
-  border-top: 1px solid var(--sl-borde);
-  margin-top: 30px;
+  background: var(--sl-negro) !important;
+  color: #ddd !important;
+  font-size: 12px;
+  border-top: 3px solid var(--sl-miel);
+}
+body.slatt-simple .posnic-app-footer,
+body.slatt-simple .posnic-app-footer * {
+  color: #ddd !important;
+}
+body.slatt-simple .posnic-app-footer a {
+  color: var(--sl-miel) !important;
+}
+body.slatt-simple .rightbar {
+  padding-bottom: 44px !important;
 }
 
 /* ---- Pantallas de Posnic, con los colores del local ---- */

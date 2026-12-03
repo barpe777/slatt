@@ -216,6 +216,9 @@ class MongoDBManager {
       '--logappend',
       '--port', String(mongoPort()),
       '--bind_ip', '127.0.0.1',
+      // Slatt: sin archivos de diagnóstico (diagnostic.data). Si la carpeta de datos
+      // está en OneDrive, la sincronización los bloquea y MongoDB se cae al rotarlos.
+      '--setParameter', 'diagnosticDataCollectionEnabled=false',
       ...extraArgs
     ];
     if (authEnabled && !extraArgs.includes('--repair')) {

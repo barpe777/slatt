@@ -13,8 +13,9 @@
   var TEXTOS = {
     // Venta
     Action: "Acción",
-    qty: "u.",
     Qty: "Cant.",
+    "Payment note": "Nota de pago",
+    "Sale note": "Nota de venta",
     "Walk-in Customer": "Consumidor final",
     "Walk-in customer": "Consumidor final",
     "Nothing parked - press Hold on a sale and it waits here.": "",
@@ -133,6 +134,9 @@
       n.nodeValue = "";
       return;
     }
+    // Las líneas de la venta guardan datos en el texto (Posnic lee de ahí la
+    // unidad, el código...): no se tocan.
+    if (p && p.closest("[id^='addSalesLine']")) return;
     var nuevo = traducir(n.nodeValue);
     if (nuevo === null || nuevo === n.nodeValue) return;
     n.nodeValue = nuevo;

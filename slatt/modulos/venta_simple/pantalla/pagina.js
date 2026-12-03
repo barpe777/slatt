@@ -89,10 +89,36 @@
     llenar();
   });
 
+  // Las formas de pago en el orden del mostrador (las que no están, al final).
+  var ORDEN = ["cash", "crédito", "débito", "mercadopago", "transferencia"];
+  function ordenarFormas() {
+    var cont = document.getElementById("payment_id");
+    if (!cont) return;
+    var hijos = Array.prototype.slice.call(cont.children);
+    var pos = function (div) {
+      var input = div.querySelector("input");
+      // El id es la forma de pago (Posnic a veces pisa el value de todos).
+      var i = input ? ORDEN.indexOf(String(input.id).toLowerCase()) : -1;
+      return i === -1 ? 99 : i;
+    };
+    var ordenados = hijos.slice().sort(function (a, b) {
+      return pos(a) - pos(b);
+    });
+    if (
+      ordenados.some(function (d, i) {
+        return d !== hijos[i];
+      })
+    )
+      ordenados.forEach(function (d) {
+        cont.appendChild(d);
+      });
+  }
+
   setInterval(function () {
     if (/^#\/sales\/new/.test(location.hash)) {
       engancharGuardado();
       ponerCampo();
+      ordenarFormas();
     }
   }, 500);
 })();
