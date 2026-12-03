@@ -10,7 +10,12 @@
   },
   "moneda": "ARS",
   "zona_horaria": "America/Argentina/Buenos_Aires",
-  "modulos": ["garantias", "cliente_venta", "importar_articulos"],
+  "modulos": [
+    "garantias",
+    "cliente_venta",
+    "importar_articulos",
+    "venta_simple"
+  ],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
   "inicio": "sales/new",
@@ -123,7 +128,13 @@
     "Accesorio",
     "Otro"
   ],
-  "formas_de_pago": ["Efectivo", "Tarjeta", "Transferencia"],
+  "formas_de_pago": [
+    "Efectivo",
+    "Crédito",
+    "Débito",
+    "MercadoPago",
+    "Transferencia"
+  ],
   "ajustes_posnic": {
     "stock_management": true,
     "stock_management_log": true,

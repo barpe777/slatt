@@ -1,0 +1,57 @@
+/* Módulo VENTA SIMPLE: la venta y el cobro de Posnic, con lo justo. */
+
+/* Venta: sin "poner en espera" ni "limpiar venta". */
+#sales_new #holdSaleButton,
+#sales_new #clearSaleButton,
+#sales_new #parked-tab-justified {
+  display: none !important;
+}
+#sales_new li:has(> #parked-tab-justified) {
+  display: none !important;
+}
+
+/* Cobro: sin billetes ni ticket; queda solo la columna de la forma de pago. */
+.col-lg-4:has(#render_amount),
+.col-lg-4:has(#tender_receipt_preview) {
+  display: none !important;
+}
+.col-lg-4:has(#tenderpage) {
+  flex: 0 0 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+/* Los botones de forma de pago, en una grilla pareja. */
+#payment_id {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+#payment_id > div {
+  max-width: none;
+  padding: 0;
+}
+#payment_id .btn-payment-mode {
+  white-space: normal;
+  word-break: normal;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Persona que entrega */
+.vs-entrega {
+  text-align: left;
+  margin: 4px 0 16px;
+}
+.vs-entrega label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.vs-entrega select {
+  font-size: 15px;
+  height: 42px;
+}

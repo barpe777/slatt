@@ -13,6 +13,8 @@
   var TEXTOS = {
     // Venta
     Action: "Acción",
+    qty: "u.",
+    Qty: "Cant.",
     "Walk-in Customer": "Consumidor final",
     "Walk-in customer": "Consumidor final",
     "Nothing parked - press Hold on a sale and it waits here.": "",

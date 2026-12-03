@@ -9,7 +9,8 @@
  *
  * Hace:
  *   1. ajustes_posnic  -> funciones de Posnic prendidas/apagadas para este local
- *   2. formas_de_pago  -> agrega las que falten (Efectivo y Tarjeta son las "Cash"/"Card" de Posnic)
+ *   2. formas_de_pago  -> agrega las que falten y apaga las que no están en la lista
+ *                         (Efectivo y Tarjeta son las "Cash"/"Card" de Posnic)
  *   3. categorias      -> crea las que falten
  *   4. roles           -> crea o actualiza los roles del local (ej. Vendedor)
  */
@@ -121,6 +122,36 @@ module.exports = function aplicarLocal({
         nuevasFormas++;
       }
       if (nuevasFormas) hecho.push(`${nuevasFormas} formas de pago nuevas`);
+      // Las que el local no usa se apagan (no se borran: puede haber ventas con ellas).
+      if (Array.isArray(local.formas_de_pago)) {
+        const usadas = local.formas_de_pago.map((n) =>
+          (PAGOS_POSNIC[n.toLowerCase()] || n).toLowerCase(),
+        );
+        const apagar = existentes.filter(
+          (p) =>
+            p.enabled !== false &&
+            !usadas.includes(String(p.payment_value).toLowerCase()),
+        );
+        const prender = existentes.filter(
+          (p) =>
+            p.enabled === false &&
+            usadas.includes(String(p.payment_value).toLowerCase()),
+        );
+        for (const p of apagar)
+          await pagos.updateOne(
+            { _id: p._id },
+            { $set: { enabled: false, updated_date: ahora } },
+          );
+        for (const p of prender)
+          await pagos.updateOne(
+            { _id: p._id },
+            { $set: { enabled: true, updated_date: ahora } },
+          );
+        if (apagar.length)
+          hecho.push(
+            `formas de pago apagadas: ${apagar.map((p) => p.payment_value).join(", ")}`,
+          );
+      }
 
       // 3. Categorías
       const cats = db.collection("categories");

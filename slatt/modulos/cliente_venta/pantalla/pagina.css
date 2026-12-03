@@ -121,3 +121,10 @@
   color: #6b7280;
   font-size: 13px;
 }
+
+/* Que el título "Nueva Venta" no quede pisado por la barra del cliente
+   (la fila de Posnic de abajo tiene margin-top: -10px). */
+#sales_new #touchsales_page {
+  display: flow-root;
+  padding-top: 12px;
+}
