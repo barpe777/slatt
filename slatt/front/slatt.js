@@ -1,0 +1,295 @@
+/*
+ * SLATT - cargador del navegador.
+ *
+ * Corre dentro del panel de Posnic (dashboard.html) y:
+ *   1. pide la configuración del local activo (/api/slatt/local)
+ *   2. oculta del menú todo lo que ese local no usa (local.json -> menu_ocultar)
+ *   3. pone el nombre y el logo del local
+ *   4. carga los módulos propios del local (slatt/modulos/<nombre>/pantalla)
+ *
+ * Un módulo se registra con:
+ *   Slatt.registrarModulo({ nombre, menu: { texto, icono, despuesDe }, ... })
+ * y define PosnicPro[nombre] con showDataTablePage / showAdd / showEdit / showDetails
+ * para que las rutas #/<nombre>, #/<nombre>/new, #/<nombre>/<id>/edit funcionen.
+ */
+(function () {
+  "use strict";
+
+  var Slatt = (window.Slatt = {
+    local: null,
+    _listo: [],
+    alListo: function (fn) {
+      if (Slatt.local) {
+        fn(Slatt.local);
+      } else {
+        Slatt._listo.push(fn);
+      }
+    },
+
+    /* Llama al API por el mismo camino que Posnic (sesión, CSRF, token de escritorio).
+           url sin /api adelante: 'slatt/garantias'. Devuelve una promesa con `data`. */
+    api: function (metodo, url, datos) {
+      return new Promise(function (resolve, reject) {
+        // Posnic arma la URL como API_URL + url (API_URL suele ser "/"); Slatt vive en /api/slatt.
+        var params = {
+          method: metodo,
+          url: "api/" + url.replace(/^\/?(api\/)?/, ""),
+        };
+        if (datos !== undefined) {
+          params.data = metodo === "GET" ? datos : JSON.stringify(datos);
+        }
+        PosnicPro.request(
+          params,
+          function (j) {
+            if (j && j.type === "error") {
+              reject(new Error(j.message || "Error"));
+              return;
+            }
+            resolve(j ? j.data : null);
+          },
+          function (xhr) {
+            var j = {};
+            try {
+              j = JSON.parse(xhr.responseText);
+            } catch (e) {
+              /* sin cuerpo */
+            }
+            var err = new Error(j.message || "Error " + xhr.status);
+            err.status = xhr.status;
+            reject(err);
+          },
+        );
+      });
+    },
+
+    aviso: function (tipo, texto) {
+      if (window.PosnicPro && PosnicPro.alert) {
+        PosnicPro.alert(tipo, texto);
+      } else {
+        alert(texto);
+      }
+    },
+
+    escapar: function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        }[c];
+      });
+    },
+
+    fecha: function (iso) {
+      if (!iso) {
+        return "";
+      }
+      var p = String(iso).slice(0, 10).split("-");
+      return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+    },
+
+    /* Agrega una entrada al menú lateral (pestaña Inicio, debajo de "Historial de ventas"). */
+    agregarAlMenu: function (o) {
+      if (document.getElementById("slatt_menu_" + o.nombre)) {
+        return;
+      }
+      var li = document.createElement("li");
+      li.id = "slatt_menu_" + o.nombre;
+      li.innerHTML =
+        '<a href="#/' +
+        o.nombre +
+        '" id="view_' +
+        o.nombre +
+        '_page">' +
+        '<i class="feather icon-' +
+        (o.icono || "file") +
+        '" style="width:22px;margin-right:10px;font-size:17px;"></i>' +
+        "<span>" +
+        Slatt.escapar(o.texto) +
+        "</span></a>";
+      var ancla = document.getElementById(o.despuesDe || "view_sales_page");
+      var liAncla = ancla && ancla.closest("li");
+      if (liAncla && liAncla.parentNode) {
+        liAncla.parentNode.insertBefore(li, liAncla.nextSibling);
+      } else {
+        var menu = document.querySelector("#v-pills-dashboard .vertical-menu");
+        if (menu) {
+          menu.appendChild(li);
+        }
+      }
+    },
+
+    /* Deja la pantalla de Posnic lista para mostrar una página propia. */
+    mostrarPagina: function (idPagina, idMenu) {
+      if (window.PosnicPro && PosnicPro.HideSideBarModal) {
+        PosnicPro.HideSideBarModal();
+      }
+      $(".page_loader,#osk-container").hide();
+      $(".nav-link-active,.tab-pane-active,.dropdown-item").removeClass(
+        "active",
+      );
+      $(".vertical-menu li a").removeClass("active");
+      $("#v-pills-dashboard-tab").addClass("active");
+      $("#v-pills-dashboard").addClass("show active");
+      if (idMenu) {
+        $("#" + idMenu).addClass("active");
+      }
+      $(".page-title-box").show();
+      $(".dashboard_img_menu").hide();
+      $("#" + idPagina).show();
+    },
+
+    registrarModulo: function (m) {
+      Slatt.agregarAlMenu({
+        nombre: m.nombre,
+        texto: m.menu.texto,
+        icono: m.menu.icono,
+        despuesDe: m.menu.despuesDe,
+      });
+    },
+  });
+
+  function ocultarMenu(local) {
+    var reglas = [];
+    (local.menu_ocultar || []).forEach(function (h) {
+      var sel = 'a[href="#/' + h.replace(/"/g, "") + '"]';
+      reglas.push(".vertical-menu li:has(> " + sel + ")");
+      reglas.push(".vertical-menu " + sel);
+    });
+    (local.pestanas_ocultar || []).forEach(function (p) {
+      reglas.push("#v-pills-" + p + "-tab");
+    });
+    // Marca y textos de Posnic que no aplican.
+    reglas.push("[data-ask-entry]", "#billing_outlets_open");
+    var css = reglas.join(",\n") + " { display: none !important; }";
+    var st = document.createElement("style");
+    st.id = "slatt_ocultar";
+    st.textContent = css;
+    document.head.appendChild(st);
+
+    // Si alguien entra por URL a una página oculta, vuelve a la venta.
+    var ocultas = (local.menu_ocultar || []).map(function (h) {
+      return h.toLowerCase();
+    });
+    function revisar() {
+      var h = (location.hash || "").replace(/^#\/?/, "").toLowerCase();
+      var base = h.split("/")[0];
+      if (ocultas.indexOf(h) !== -1 || ocultas.indexOf(base) !== -1) {
+        location.hash = "#/sales/new";
+      }
+    }
+    window.addEventListener("hashchange", revisar);
+    revisar();
+  }
+
+  function marca(local) {
+    // Posnic re-escribe estos textos al traducir: se vuelven a poner cada vez que cambian.
+    function aplicar() {
+      if (document.title !== local.nombre_corto + " - Slatt") {
+        document.title = local.nombre_corto + " - Slatt";
+      }
+      $(".logobar .title_h2").each(function () {
+        if (this.textContent.trim() !== local.nombre_corto) {
+          this.textContent = local.nombre_corto;
+        }
+      });
+      if (local.logo) {
+        $('img[src*="posnic-logo"], .logobar img')
+          .not('[src="' + local.logo + '"]')
+          .attr("src", local.logo)
+          .css({ "object-fit": "contain" });
+      }
+    }
+    aplicar();
+    var titulo = document.querySelector(".logobar .title_h2");
+    if (titulo && window.MutationObserver) {
+      new MutationObserver(aplicar).observe(titulo, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    }
+    setTimeout(aplicar, 1500);
+    setTimeout(aplicar, 4000);
+  }
+
+  function cargarModulo(nombre) {
+    var base = "/slatt/modulos/" + nombre + "/";
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = base + "pagina.css";
+    document.head.appendChild(css);
+    return fetch(base + "pagina.html", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.ok ? r.text() : "";
+      })
+      .then(function (html) {
+        var cont = document.getElementById("units");
+        var padre = cont
+          ? cont.parentNode
+          : document.querySelector(".rightbar") || document.body;
+        var div = document.createElement("div");
+        div.innerHTML = html;
+        while (div.firstChild) {
+          padre.appendChild(div.firstChild);
+        }
+        return new Promise(function (resolve) {
+          var s = document.createElement("script");
+          s.src = base + "pagina.js";
+          s.onload = resolve;
+          s.onerror = function () {
+            console.error("[slatt] no cargó " + s.src);
+            resolve();
+          };
+          document.body.appendChild(s);
+        });
+      });
+  }
+
+  function iniciar() {
+    fetch("/api/slatt/local", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (j) {
+        var local = j && j.data;
+        if (!local) {
+          return;
+        }
+        Slatt.local = local;
+        ocultarMenu(local);
+        marca(local);
+        return Promise.all((local.modulos || []).map(cargarModulo)).then(
+          function () {
+            Slatt._listo.splice(0).forEach(function (fn) {
+              fn(local);
+            });
+            // Si la página se abrió directo en una ruta de un módulo, volver a rutear.
+            var h = (location.hash || "").replace(/^#\/?/, "");
+            if (
+              h &&
+              (local.modulos || []).indexOf(h.split("/")[0]) !== -1 &&
+              window.hasher &&
+              window.crossroads
+            ) {
+              if (crossroads.resetState) {
+                crossroads.resetState();
+              }
+              crossroads.parse(h);
+            }
+          },
+        );
+      })
+      .catch(function (e) {
+        console.error("[slatt] no pude cargar el local", e);
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciar);
+  } else {
+    iniciar();
+  }
+})();

@@ -1,0 +1,101 @@
+/* Módulo GARANTÍAS (pantalla) */
+#garantias .gar-buscar {
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+#garantias .gar-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--theme-border-color, #e6e6e6);
+}
+#garantias .gar-fila:last-child {
+  border-bottom: 0;
+}
+#garantias .gar-info {
+  flex: 1;
+  min-width: 0;
+}
+#garantias .gar-info b {
+  display: block;
+}
+#garantias .gar-info span {
+  color: var(--theme-text-secondary, #8a98ac);
+  font-size: 13px;
+}
+#garantias .gar-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+#garantias .gar-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #e8f6ee;
+  color: #1e7b45;
+  white-space: nowrap;
+}
+#garantias .gar-Vencida {
+  background: #f1f1f1;
+  color: #777;
+}
+#garantias .gar-En-reclamo {
+  background: #fff4de;
+  color: #9a6200;
+}
+#garantias .gar-Anulada {
+  background: #fde8e8;
+  color: #b42318;
+}
+#garantias .gar-vacio {
+  padding: 30px;
+  text-align: center;
+  color: #8a98ac;
+}
+#garantias .gar-seccion {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 18px 0 12px;
+}
+#garantias .gar-seccion:first-of-type {
+  margin-top: 0;
+}
+#garantias .gar-cliente-buscar {
+  position: relative;
+  max-width: 560px;
+  margin-bottom: 12px;
+}
+#garantias .gar-sugerencias {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+}
+#garantias .gar-sugerencias a,
+#garantias .gar-sugerencias span {
+  display: block;
+  padding: 8px 12px;
+}
+#garantias .gar-sugerencias a:hover {
+  background: #f2f3f7;
+}
+#garantias .gar-asociado,
+#garantias .gar-desde-venta {
+  background: #eef2fd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+#garantias .gar-error {
+  background: #fde8e8;
+  color: #b42318;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}

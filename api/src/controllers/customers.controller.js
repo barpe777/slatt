@@ -194,6 +194,13 @@ class CustomerController extends BaseController {
       allow_shared_phone: normalizeBoolean(req.body.allow_shared_phone),
       alternatePhone: req.body.alternatePhone,
       address: req.body.address || '',
+      // SLATT: documento (DNI/CUIT) y observaciones del cliente
+      documento: String(req.body.documento || '')
+        .trim()
+        .slice(0, 20),
+      observaciones: String(req.body.observaciones || '')
+        .trim()
+        .slice(0, 1000),
       city: req.body.city || '',
       state: req.body.state || '',
       country: req.body.country || DEFAULTS.COUNTRY,

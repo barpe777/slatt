@@ -1,0 +1,162 @@
+{
+  "id": "honeywhale",
+  "nombre": "Honey Whale Canning",
+  "nombre_corto": "Honeywhale",
+  "rubro": "Vehículos eléctricos (monopatines, bicicletas, triciclos, motos) y accesorios",
+  "logo": "logo.png",
+  "tienda": {
+    "direccion": "Toscas Shopping · Formosa 635, Local 1048, Canning",
+    "telefono": "11 4161-8872"
+  },
+  "moneda": "ARS",
+  "zona_horaria": "America/Argentina/Buenos_Aires",
+
+  "modulos": ["garantias"],
+
+  "categorias": [
+    "Monopatín eléctrico",
+    "Bicicleta eléctrica",
+    "Moto eléctrica",
+    "Triciclo eléctrico",
+    "Accesorio",
+    "Otro"
+  ],
+
+  "formas_de_pago": ["Efectivo", "Tarjeta", "Transferencia"],
+
+  "ajustes_posnic": {
+    "stock_management": true,
+    "stock_management_log": true,
+    "cash_register_enable": true,
+    "module_credit_enable": true,
+    "module_tax_enable": false,
+    "module_cashbook_enable": false,
+    "module_channels_enable": false,
+    "module_captain_enable": false,
+    "module_delivery_partners_enable": false,
+    "module_demo_data_enable": false,
+    "module_kiosk_enable": false,
+    "module_marketing_enable": false,
+    "module_messaging_enable": false,
+    "module_online_ordering_enable": false,
+    "module_recyclebin_enable": false,
+    "module_webshop_enable": false,
+    "module_themes_enable": false,
+    "module_billing_outlets_enable": false,
+    "quotes_enable": false,
+    "invoices_enable": false,
+    "staff_shifts_enable": false,
+    "table_options": "disable",
+    "ask_posnic_enabled": false
+  },
+
+  "menu_ocultar": [
+    "askposnic",
+    "kot_v2",
+    "onlineorders",
+    "invoices",
+    "quotes",
+    "purchaseorders",
+    "receivingreport",
+    "suppliers",
+    "variants",
+    "units",
+    "pricesettings",
+    "inventorycounts",
+    "expiryreport",
+    "customercategory",
+    "extensions",
+    "branches",
+    "billingoutlets",
+    "gstrOne",
+    "gstrTwo",
+    "gstrTwob",
+    "gstrThree",
+    "gstrNine",
+    "settings/ai",
+    "settings/branchpayments",
+    "settings/captainapp",
+    "settings/cashbook",
+    "settings/cloudsync",
+    "settings/deliverypartners",
+    "settings/demodata",
+    "settings/integrations",
+    "settings/kioskmachine",
+    "settings/marketingmodule",
+    "settings/messagingmodule",
+    "settings/mobilepos",
+    "settings/onlineordering",
+    "settings/quotes",
+    "settings/invoices",
+    "settings/recyclebin",
+    "settings/tableorder",
+    "settings/taxmodule",
+    "settings/theme",
+    "settings/webshop",
+    "settings/workforce",
+    "settings/updates"
+  ],
+  "pestanas_ocultar": ["purchase"],
+
+  "roles": [
+    {
+      "nombre": "Vendedor",
+      "clave": "vendedor",
+      "descripcion": "Atiende el mostrador: vende, carga clientes y cobra cuentas corrientes. No ve costos ni usuarios.",
+      "access": {
+        "dashboard": { "read": true, "financials": false },
+        "sales": { "read": true, "write": true, "delete": false },
+        "customer": { "read": true, "write": true, "delete": false },
+        "item": { "read": true, "write": false, "delete": false },
+        "category": { "read": true, "write": false, "delete": false },
+        "report": { "read": false },
+        "user": { "read": false, "write": false, "delete": false },
+        "receiving": { "read": false, "write": false, "delete": false },
+        "supplier": { "read": false, "write": false, "delete": false },
+        "expense": { "read": false, "write": false, "delete": false },
+        "branch": { "read": false, "write": false, "delete": false }
+      }
+    }
+  ],
+
+  "garantias": {
+    "meses": 6,
+    "condiciones": [
+      [
+        "Plazo y cobertura",
+        "si",
+        [
+          "6 meses desde la entrega efectiva.",
+          "La garantía cubre defectos de fabricación de motor y batería."
+        ]
+      ],
+      [
+        "Desgaste y daños por causas externas",
+        "no",
+        [
+          "El desgaste normal por uso queda fuera de cobertura.",
+          "Los daños por golpes, sobrecarga y agua por encima de los límites del modelo, cargadores incompatibles.",
+          "Modificaciones o falta de mantenimiento quedan fuera de cobertura."
+        ]
+      ],
+      [
+        "Uso y mantenimiento",
+        "si",
+        [
+          "Seguí el manual del modelo para armado, carga y mantenimiento.",
+          "Usá el cargador original o uno aprobado por el fabricante.",
+          "Respetá los límites de carga y de exposición al agua indicados en el manual."
+        ]
+      ],
+      [
+        "Cómo pedir asistencia",
+        "punto",
+        [
+          "Contactanos al 11 4161-8872 o en el local.",
+          "Indicá el modelo y la falla.",
+          "Tené a mano el certificado de garantía."
+        ]
+      ]
+    ]
+  }
+}

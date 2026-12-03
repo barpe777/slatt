@@ -1,0 +1,64 @@
+# Slatt · qué hay y qué queda hacer
+
+Slatt = Posnic POS (base, AGPL-3.0) + la carpeta `slatt/`, donde vive todo lo propio:
+
+```
+slatt/
+  servidor.js              engancha Slatt en la API de Posnic (api/app.js lo llama)
+  aplicar.js               POST /api/slatt/aplicar: pasa local.json a la base (ajustes, formas de pago, categorías, roles)
+  front/slatt.js           corre en el navegador: oculta menú, pone marca del local, carga módulos
+  locales/<id>/            un local = una carpeta
+    local.json             nombre, logo, datos de la tienda, módulos, menú a ocultar, roles, garantías
+    logo.png
+    migracion/             scripts para traer datos de la app vieja (los datos_*.json no se suben)
+  modulos/<nombre>/        módulos propios
+    api.js                 rutas en /api/slatt/<nombre>
+    pantalla/              pagina.html, pagina.js, pagina.css (+ otras páginas)
+```
+
+## Cómo se corre
+
+1. `iniciar-slatt.bat` (o `npm run dev` en la raíz). Abre http://localhost:3000.
+2. El local activo es el de la variable `SLATT_LOCAL` en `api/.env`; si no está, el primero de `slatt/locales`.
+3. Después de cambiar `local.json`: reiniciar el servidor y, como admin, `POST /api/slatt/aplicar`
+   (se puede correr las veces que haga falta, no borra nada).
+4. Cambios en `slatt/front` y `slatt/modulos/*/pantalla` no necesitan compilar; cambios en `frontend/` necesitan `npx gulp build` dentro de `frontend/`.
+
+## Local nuevo
+
+1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` y editar `local.json` (sin la carpeta `migracion`).
+2. Si necesita algo que Posnic no tiene, crear `slatt/modulos/<modulo>/` y sumarlo a `"modulos"`.
+3. `SLATT_LOCAL=<nuevo>` en `api/.env`, instalar la tienda (pantalla de instalación de Posnic) y correr `aplicar`.
+
+## Esquema (lo pedido → dónde está en Posnic/Slatt)
+
+| Pedido               | Colección MongoDB                   | Notas                                                                                                                                                                     |
+| -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| productos            | `items`                             | SKU = `itemid`, categoría, `company_price` (costo), `selling_price` (venta), `available_quantity` (stock), `reorder_point` (stock mínimo), borrado lógico `del_status: 1` |
+| movimientos_stock    | `stocklogs`                         | se ven desde el producto ("historial de stock")                                                                                                                           |
+| clientes             | `customers`                         | + `documento` y `observaciones` (agregados en Slatt), `balance` = cuenta corriente                                                                                        |
+| usuarios             | `users` + `roles`                   | admin y rol **Vendedor** (definido en local.json). Solo admin ve Usuarios                                                                                                 |
+| ventas / venta_items | `sales` (con `items[]`)             | `user_name`, `date`, `customer_id`, `payment_mode`                                                                                                                        |
+| pagos_cuenta         | `sales` / transacciones del cliente | "Cobrar" desde la venta impaga o desde el cliente                                                                                                                         |
+| cierres_caja         | `cashregister`                      | `closing_expected`, `closing_counted`, `over_short`; queda fijo al cerrar                                                                                                 |
+| garantias            | `garantias`                         | **nueva**, módulo `slatt/modulos/garantias`                                                                                                                               |
+
+## Hecho
+
+- Estructura por locales y módulos, local **honeywhale** con logo, nombre y menú reducido.
+- Formas de pago: Efectivo, Tarjeta, Transferencia y cuenta corriente (crédito de Posnic).
+- Categorías: Monopatín, Bicicleta, Triciclo y Moto eléctrica, Accesorio, Otro.
+- Rol Vendedor: vende, ve/crea clientes, ve productos; no toca usuarios, reportes ni ajustes.
+- Clientes con DNI/CUIT y observaciones.
+- Módulo Garantías: listado con búsqueda, alta (manual o "Hacer garantía" desde una venta), edición, estado (Activa / En reclamo / Anulada), vencimiento, borrado, certificado A4 para imprimir/PDF igual al de la app vieja, certificado en blanco. Ofrece guardar al comprador como cliente.
+- Migración de la app vieja: 46 productos (sin precio, stock 0) con fotos, 1 cliente, 2 garantías.
+- Ventas, cuenta corriente, listado con filtros (hoy, semana, mes, año, rango) y cierre de caja: los resuelve Posnic tal cual.
+
+## Queda hacer
+
+- [ ] Cargar precios y stock reales de los 46 productos.
+- [ ] Probar el botón "Hacer garantía" con una venta real (no hice ventas de prueba para no ensuciar el historial).
+- [ ] Crear los usuarios vendedores reales con el rol Vendedor.
+- [ ] Revisar textos que Posnic deja en inglés en algunas pantallas.
+- [ ] App de escritorio (Electron): sumar la carpeta `slatt/` a los archivos que empaqueta.
+- [ ] Subir los cambios a GitHub (cuando se decida).

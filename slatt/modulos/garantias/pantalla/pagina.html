@@ -1,0 +1,183 @@
+<!-- Módulo GARANTÍAS (pantalla). Se inserta dentro del panel de Posnic. -->
+<div class="vertical-layout page_loader" id="garantias" style="display: none">
+  <div id="containerbar">
+    <div class="breadcrumbbar crumbbar_padding">
+      <div class="row align-items-center row_filter">
+        <div class="col-auto">
+          <h4 class="page-title break_title mb-0" id="gar_titulo">Garantías</h4>
+        </div>
+        <div class="col-auto text-right ml-auto">
+          <div class="widgetbar gar-solo-lista">
+            <a
+              class="btn btn-light mr-2"
+              id="gar_en_blanco"
+              target="_blank"
+              rel="noopener"
+              href="/slatt/modulos/garantias/certificado.html?blanco=1"
+            >
+              <i class="feather icon-printer mr-1"></i>Garantía en blanco
+            </a>
+            <a class="btn btn-primary" href="#/garantias/new">
+              <i class="feather icon-plus mr-1"></i>Completar garantía
+            </a>
+          </div>
+          <div class="widgetbar gar-solo-form" style="display: none">
+            <a class="btn btn-light" href="#/garantias"
+              ><i class="feather icon-arrow-left mr-1"></i>Volver</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contentbar">
+      <!-- LISTA -->
+      <div class="card m-b-30 gar-solo-lista">
+        <div class="card-body">
+          <input
+            type="search"
+            class="form-control gar-buscar"
+            id="gar_buscar"
+            placeholder="Buscar por comprador, DNI, producto, N° de serie o N° de garantía"
+          />
+          <div id="gar_lista" class="gar-lista"></div>
+        </div>
+      </div>
+
+      <!-- FORMULARIO -->
+      <form
+        class="card m-b-30 gar-solo-form"
+        id="gar_form"
+        style="display: none"
+        autocomplete="off"
+      >
+        <div class="card-body">
+          <input type="hidden" id="gar_id" />
+          <input type="hidden" id="gar_cliente_id" />
+          <input type="hidden" id="gar_venta_id" />
+          <input type="hidden" id="gar_venta_numero" />
+
+          <div
+            class="gar-desde-venta"
+            id="gar_desde_venta"
+            style="display: none"
+          ></div>
+
+          <h5 class="gar-seccion">1. Comprador/a</h5>
+          <div class="gar-cliente-buscar">
+            <input
+              type="search"
+              class="form-control"
+              id="gar_cliente_q"
+              placeholder="Buscar cliente ya cargado (nombre, DNI o celular)…"
+            />
+            <div class="gar-sugerencias" id="gar_cliente_sug"></div>
+          </div>
+          <div
+            class="gar-asociado"
+            id="gar_cliente_asociado"
+            style="display: none"
+          ></div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label>Nombre *</label
+              ><input
+                class="form-control"
+                id="gar_cli_nombre"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="form-group col-md-6">
+              <label>Apellido *</label
+              ><input
+                class="form-control"
+                id="gar_cli_apellido"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="form-group col-md-4">
+              <label>DNI</label
+              ><input
+                class="form-control"
+                id="gar_cli_dni"
+                maxlength="20"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="form-group col-md-4">
+              <label>Celular</label
+              ><input
+                class="form-control"
+                id="gar_cli_celular"
+                maxlength="30"
+                inputmode="tel"
+              />
+            </div>
+            <div class="form-group col-md-4">
+              <label>Correo electrónico</label
+              ><input
+                type="email"
+                class="form-control"
+                id="gar_cli_email"
+                maxlength="100"
+              />
+            </div>
+          </div>
+
+          <h5 class="gar-seccion">2. Datos de la venta</h5>
+          <div class="form-row">
+            <div class="form-group col-md-12">
+              <label>Producto, marca y modelo</label>
+              <select class="form-control" id="gar_producto"></select>
+            </div>
+            <div class="form-group col-md-12">
+              <label>N° de serie / N° de cuadro</label>
+              <input class="form-control" id="gar_serie" maxlength="60" />
+            </div>
+            <div class="form-group col-md-4">
+              <label>Fecha de venta</label
+              ><input type="date" class="form-control" id="gar_fecha_venta" />
+            </div>
+            <div class="form-group col-md-4">
+              <label>Fecha de entrega</label
+              ><input type="date" class="form-control" id="gar_fecha_entrega" />
+            </div>
+            <div class="form-group col-md-4">
+              <label>Vendedor</label>
+              <input
+                class="form-control"
+                id="gar_vendedor"
+                maxlength="60"
+                list="gar_vendedores"
+              />
+              <datalist id="gar_vendedores"></datalist>
+            </div>
+            <div
+              class="form-group col-md-4 gar-solo-editar"
+              style="display: none"
+            >
+              <label>Estado</label>
+              <select class="form-control" id="gar_estado"></select>
+            </div>
+            <div class="form-group col-md-12">
+              <label>Notas (no salen impresas)</label>
+              <textarea
+                class="form-control"
+                id="gar_notas"
+                rows="2"
+                maxlength="1000"
+              ></textarea>
+            </div>
+          </div>
+          <p class="text-muted mb-3" id="gar_leyenda_plazo"></p>
+          <div class="gar-error" id="gar_error" style="display: none"></div>
+          <button type="submit" class="btn btn-primary btn-lg" id="gar_guardar">
+            <i class="feather icon-save mr-1"></i>Guardar e imprimir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

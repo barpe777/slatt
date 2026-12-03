@@ -45,6 +45,10 @@ class CustomerModel extends BaseModel {
       allow_shared_phone: { type: 'Boolean', select: true, default: false },
       alternatePhone: { type: 'String', select: true },
 
+      // SLATT: documento (DNI/CUIT) y observaciones
+      documento: { type: 'String', select: true },
+      observaciones: { type: 'String', select: true },
+
       // Address Information
       address: { type: 'String', select: true },
       city: { type: 'String', select: true },

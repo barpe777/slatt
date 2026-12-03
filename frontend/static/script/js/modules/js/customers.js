@@ -603,6 +603,8 @@ PosnicPro.customers = {
                 PosnicPro.customers.setPhone(data.phone);
                 $('#customer_email').val(data.email);
                 $('#customer_address').val(data.address);
+                $('#customer_documento').val(data.documento || '');        // SLATT
+                $('#customer_observaciones').val(data.observaciones || ''); // SLATT
                 $('#customer_city').val(data.city);
                 $('#customer_shared_phone').prop('checked', data.allow_shared_phone === true);
                 $('#customer_country').val(data.country).trigger('change.select2');
