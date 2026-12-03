@@ -66,6 +66,17 @@
                                id="customer_documento" maxlength="20" inputmode="numeric" placeholder="Ej: 30111222">
                     </div>
                 </div>
+                <!-- SLATT: tipo de consumidor (para saber qué factura hacer en ARCA) -->
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="customer_tipo_consumidor">Tipo de consumidor</label>
+                        <select class="form-control border-control customer-trigger" name="tipo_consumidor" id="customer_tipo_consumidor">
+                            <option value="Consumidor final">Consumidor final</option>
+                            <option value="Responsable inscripto">Responsable inscripto</option>
+                            <option value="Monotributista">Monotributista</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="form-row">
                     <div class="form-group col-md-12">
                         <label for="customer_address">
@@ -347,6 +358,7 @@
                                                 </tr>
                                                 <!-- SLATT -->
                                                 <tr><th scope="row">Documento :</th><td><span id="customer_view_documento"></span></td></tr>
+                                                <tr><th scope="row">Tipo de consumidor :</th><td><span id="customer_view_tipo_consumidor"></span></td></tr>
                                                 <tr><th scope="row">Observaciones :</th><td class="address-text-wrap"><span id="customer_view_observaciones"></span></td></tr>
                                                 <tr class="indian-gstr">
                                                     <th scope="row">

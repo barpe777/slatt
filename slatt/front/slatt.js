@@ -248,6 +248,19 @@
       });
   }
 
+  function cargarScript(src) {
+    return new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () {
+        console.error("[slatt] no cargó " + src);
+        resolve();
+      };
+      document.body.appendChild(s);
+    });
+  }
+
   /* Tema visual del local (local.json -> "tema"). Sin tema, queda el panel de Posnic. */
   function cargarTema(local) {
     if (!local.tema) {
@@ -286,7 +299,11 @@
         Slatt.local = local;
         ocultarMenu(local);
         marca(local);
-        return cargarTema(local)
+        return cargarScript("/slatt/front/traducir.js")
+          .then(function () {
+            if (Slatt.traducir) Slatt.traducir.iniciar(local);
+            return cargarTema(local);
+          })
           .then(function () {
             return Promise.all((local.modulos || []).map(cargarModulo));
           })

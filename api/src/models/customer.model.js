@@ -48,6 +48,7 @@ class CustomerModel extends BaseModel {
       // SLATT: documento (DNI/CUIT) y observaciones
       documento: { type: 'String', select: true },
       observaciones: { type: 'String', select: true },
+      tipo_consumidor: { type: 'String', select: true }, // SLATT: Consumidor final / Responsable inscripto / Monotributista
 
       // Address Information
       address: { type: 'String', select: true },

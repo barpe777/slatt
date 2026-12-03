@@ -10,7 +10,7 @@
   },
   "moneda": "ARS",
   "zona_horaria": "America/Argentina/Buenos_Aires",
-  "modulos": ["garantias"],
+  "modulos": ["garantias", "cliente_venta"],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
   "inicio": "sales/new",

@@ -1,0 +1,123 @@
+/* Barra del cliente en la venta: reemplaza el campo "Walk-in Customer" de Posnic. */
+#sales_new .sales-customer-entry,
+#sales_new #sales_customer_btn,
+#sales_new .toggle-customer-user {
+  display: none !important;
+}
+.cv-barra {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #f7f8fa;
+  border: 1px solid #e3e6ea;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+}
+.cv-barra .cv-actual {
+  flex: 1;
+  min-width: 200px;
+  font-size: 14px;
+}
+.cv-barra .cv-actual b {
+  font-weight: 700;
+}
+.cv-barra .cv-actual .cv-sin {
+  color: #b45309;
+  font-weight: 600;
+}
+.cv-barra .cv-tipo {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  font-size: 12px;
+}
+.cv-barra .cv-quitar {
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.cv-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+}
+.cv-fondo[hidden] {
+  display: none;
+}
+.cv-ventana {
+  background: #fff;
+  border-radius: 6px;
+  width: min(560px, 94vw);
+  padding: 18px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  border-top: 4px solid #f59e0b;
+}
+.cv-ventana label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  flex: 1;
+}
+.cv-ventana label .form-control {
+  margin-top: 4px;
+  font-weight: 400;
+}
+.cv-titulo {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.cv-fila {
+  display: flex;
+  gap: 12px;
+}
+.cv-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.cv-error {
+  color: #b91c1c;
+  font-size: 13px;
+}
+.cv-resultados {
+  margin-top: 10px;
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid #e3e6ea;
+  border-radius: 4px;
+}
+.cv-resultado {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid #eef0f3;
+  background: #fff;
+  cursor: pointer;
+}
+.cv-resultado:hover,
+.cv-resultado:focus {
+  background: #fff6e6;
+}
+.cv-resultado small {
+  color: #6b7280;
+}
+.cv-vacio {
+  padding: 12px;
+  color: #6b7280;
+  font-size: 13px;
+}

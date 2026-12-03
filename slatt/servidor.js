@@ -54,6 +54,7 @@ function localPublico(local) {
     nombre_barra: local.nombre_barra || null,
     inicio: local.inicio || null,
     barra: local.barra || [],
+    traducciones: local.traducciones || {},
   };
 }
 

@@ -201,6 +201,11 @@ class CustomerController extends BaseController {
       observaciones: String(req.body.observaciones || '')
         .trim()
         .slice(0, 1000),
+      tipo_consumidor: ['Consumidor final', 'Responsable inscripto', 'Monotributista'].includes(
+        req.body.tipo_consumidor
+      )
+        ? req.body.tipo_consumidor
+        : 'Consumidor final',
       city: req.body.city || '',
       state: req.body.state || '',
       country: req.body.country || DEFAULTS.COUNTRY,

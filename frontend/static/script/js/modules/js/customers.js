@@ -605,6 +605,7 @@ PosnicPro.customers = {
                 $('#customer_address').val(data.address);
                 $('#customer_documento').val(data.documento || '');        // SLATT
                 $('#customer_observaciones').val(data.observaciones || ''); // SLATT
+                $('#customer_tipo_consumidor').val(data.tipo_consumidor || 'Consumidor final'); // SLATT
                 $('#customer_city').val(data.city);
                 $('#customer_shared_phone').prop('checked', data.allow_shared_phone === true);
                 $('#customer_country').val(data.country).trigger('change.select2');

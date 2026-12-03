@@ -1,0 +1,79 @@
+<!-- Módulo CLIENTE EN LA VENTA (pantalla): las dos ventanas que abren los botones de la venta. -->
+<div class="cv-fondo" id="cv_crear" hidden>
+  <form class="cv-ventana" id="cv_crear_form" autocomplete="off">
+    <div class="cv-titulo">Crear cliente</div>
+    <div class="cv-fila">
+      <label
+        >Nombre *<input
+          class="form-control"
+          id="cv_nombre"
+          maxlength="60"
+          required
+      /></label>
+      <label
+        >Apellido *<input
+          class="form-control"
+          id="cv_apellido"
+          maxlength="60"
+          required
+      /></label>
+    </div>
+    <div class="cv-fila">
+      <label
+        >DNI / CUIT<input
+          class="form-control"
+          id="cv_dni"
+          maxlength="20"
+          inputmode="numeric"
+      /></label>
+      <label
+        >Teléfono<input
+          class="form-control"
+          id="cv_telefono"
+          maxlength="30"
+          inputmode="tel"
+      /></label>
+    </div>
+    <label
+      >Mail<input
+        class="form-control"
+        id="cv_email"
+        type="email"
+        maxlength="100"
+    /></label>
+    <label
+      >Tipo de consumidor *
+      <select class="form-control" id="cv_tipo" required></select>
+    </label>
+    <div class="cv-error" id="cv_crear_error" hidden></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-light" data-cv-cerrar>
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary" id="cv_guardar">
+        Guardar y usar en la venta
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="cv-fondo" id="cv_asociar" hidden>
+  <div class="cv-ventana">
+    <div class="cv-titulo">Asociar cliente</div>
+    <input
+      class="form-control"
+      id="cv_buscar"
+      type="search"
+      placeholder="Buscar por nombre, DNI, teléfono o mail"
+      autocomplete="off"
+    />
+    <div class="cv-resultados" id="cv_resultados">
+      <div class="cv-vacio">Escribí para buscar.</div>
+    </div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-light" data-cv-cerrar>
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
