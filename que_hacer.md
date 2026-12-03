@@ -11,8 +11,6 @@ El detalle técnico de lo que ya está hecho está en `slatt/que_queda_hacer.md`
       "TRICICL ROJO", "TRICCLO", "AMRILLO", "NEGRPO", "NEGRP" y "T4N".
       Además, "007C-AZUL" se llama "007C TRICICLO ROJO".
       Corregilos en el Excel y volvé a subirlo, o editalos desde ABM → Artículos.
-- [ ] **Artículos de ejemplo de Posnic.** Todavía hay unos 30 artículos de demo (cuadernos, lapiceras, agua, etc.) que aparecen en la venta.
-      Hay que pasarlos a la papelera.
 - [ ] **Mails de los vendedores.** Posnic pide un mail para cada usuario. Les puse `usuario@honeywhale.local` (ej. `vivi@honeywhale.local`).
       Si cada uno tiene mail real, cambialo en ABM → Usuarios (sirve para recuperar la contraseña).
 - [ ] **Probar con un vendedor de verdad.** Entrá con alguno (vivi, yeye, laura, javier, zen o luca) y hacé una venta, abrí y cerrá la caja, cargá un cliente y una garantía.
