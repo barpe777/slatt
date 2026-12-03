@@ -84,10 +84,15 @@ function montar(app, base) {
     "/slatt/front",
     express.static(path.join(RAIZ, "front"), { maxAge: 0 }),
   );
-  app.use(
-    "/slatt/locales",
-    express.static(LOCALES, { maxAge: 0, index: false }),
-  );
+  // De la carpeta de los locales solo salen imágenes (el logo): ahí también están
+  // local.json y los datos de migración, que no se publican.
+  const soloImagenes = express.static(LOCALES, { maxAge: 0, index: false });
+  app.use("/slatt/locales", (req, res, next) => {
+    if (!/\.(png|jpe?g|svg|webp|ico|gif)$/i.test(req.path)) {
+      return res.status(404).end();
+    }
+    return soloImagenes(req, res, next);
+  });
   for (const nombre of local.modulos || []) {
     const dir = path.join(MODULOS, nombre);
     if (!fs.existsSync(dir)) {

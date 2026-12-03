@@ -80,3 +80,13 @@ El botón "Descargar los artículos actuales en Excel" da la plantilla ya cargad
 - [ ] Traducir textos de Posnic que quedan en inglés ("Walk-in Customer" → Consumidor final).
 - [ ] Probar las pestañas con un usuario Vendedor.
 - [ ] Subir los cambios a GitHub (cuando se decida).
+
+## Tema Honey, vendedores y barra fija (2026-12-02)
+
+- `front/tema.css`: colores del local (miel `#ffd418`, negro, blanco). La barra de arriba es fija (`position: fixed`); `tema.js` mide su alto y lo pone en `--sl-alto-barra` para que la página no quede tapada. El logo del local va en la esquina.
+- `front/tema.js`: un usuario que no es admin no puede abrir lo marcado `solo_admin` ni `settings/*`, `users` o `roles`, ni escribiendo la dirección; lo manda a `inicio`. Excepción: `settings/cashregister` (abrir/cerrar caja).
+- `front/traducir.js`: saca el título repetido de Posnic (`<lang>Acción<span>Acción</span></lang>`).
+- La venta vacía ya no muestra el dibujo (`.sales-cart-image`).
+- `servidor.js`: de `/slatt/locales` solo se sirven imágenes; `local.json` y `migracion/` ya no salen por la web.
+- Usuarios vendedores de honeywhale creados con el rol Vendedor (las contraseñas no se guardan en el repo).
+- Artículos: cargados desde el Excel del local; ver `que_hacer.md`.

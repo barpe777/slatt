@@ -231,6 +231,10 @@
     if (/^#\/sales\/new/.test(location.hash)) {
       ponerBarra();
       pintarActual();
+      // El título de Posnic dice "New Venta" / "Nuevo Venta".
+      var titulo = $id("sales-text-change");
+      if (titulo && /^(New|Nuevo)$/.test(titulo.textContent.trim()))
+        titulo.textContent = "Nueva";
     }
   }, 700);
 })();

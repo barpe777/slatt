@@ -12,6 +12,7 @@
 
   var TEXTOS = {
     // Venta
+    Action: "Acción",
     "Walk-in Customer": "Consumidor final",
     "Walk-in customer": "Consumidor final",
     "Nothing parked - press Hold on a sale and it waits here.": "",
@@ -58,6 +59,7 @@
   var PATRONES = [
     [/^(\d+) items?$/, "$1 artículos"],
     [/^(\d+) qty$/, "$1 u."],
+    [/^(\d+) in stock$/i, "$1 en stock"],
     [/^No Records on (.+) - (.+)$/, "No hay registros entre $1 y $2"],
     [/^No Records$/, "No hay registros"],
     [/^Create (.+) · add details$/, "Crear $1 · agregar datos"],
@@ -117,6 +119,18 @@
   }
 
   function textoNodo(n) {
+    // Posnic a veces deja el título dos veces (<lang>texto<span>texto</span></lang>,
+    // ej. "AcciónAcción" en la venta): queda solo el del span, que es el que actualiza.
+    var p = n.parentElement;
+    if (
+      p &&
+      p.tagName === "LANG" &&
+      n.nodeValue.trim() &&
+      p.querySelector("span[class$='_head_text']")
+    ) {
+      n.nodeValue = "";
+      return;
+    }
     var nuevo = traducir(n.nodeValue);
     if (nuevo === null || nuevo === n.nodeValue) return;
     n.nodeValue = nuevo;

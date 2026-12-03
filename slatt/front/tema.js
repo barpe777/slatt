@@ -60,10 +60,25 @@
     var barra = visibles(local.barra);
     var div = document.createElement("div");
     div.id = "slatt_barra";
+    var nombre =
+      [
+        PosnicPro.local.get("userfirstname"),
+        PosnicPro.local.get("userlastname"),
+      ]
+        .filter(Boolean)
+        .join(" ") ||
+      PosnicPro.local.get("username") ||
+      "";
     var html =
-      '<div class="sb-nombre">' +
+      '<a class="sb-marca" href="#/' +
+      Slatt.escapar(local.inicio || "sales/new") +
+      '">' +
+      (local.logo
+        ? '<img class="sb-logo" src="' + Slatt.escapar(local.logo) + '" alt="">'
+        : "") +
+      '<span class="sb-nombre">' +
       Slatt.escapar(local.nombre_barra || local.nombre_corto) +
-      "</div>" +
+      "</span></a>" +
       '<nav class="sb-pestanas">';
     barra.forEach(function (tab) {
       var href = tab.accion ? "javascript:void(0)" : "#/" + (tab.ir || tab.id);
@@ -78,30 +93,26 @@
         Slatt.escapar(tab.texto) +
         "</a>";
     });
-    html += "</nav>";
+    html +=
+      '</nav><div class="sb-usuario" id="slatt_usuario"><span>' +
+      (esAdmin() ? "Administrador" : "Vendedor") +
+      "</span>" +
+      Slatt.escapar(nombre) +
+      "</div>";
     div.innerHTML = html;
+    document.body.appendChild(div);
 
-    var usuario = document.createElement("div");
-    usuario.id = "slatt_usuario";
-    var nombre =
-      [
-        PosnicPro.local.get("userfirstname"),
-        PosnicPro.local.get("userlastname"),
-      ]
-        .filter(Boolean)
-        .join(" ") ||
-      PosnicPro.local.get("username") ||
-      "";
-    usuario.textContent =
-      (esAdmin() ? "Administrador: " : "Vendedor: ") + nombre;
-
-    var rightbar = document.querySelector(".rightbar");
-    if (rightbar) {
-      rightbar.insertBefore(usuario, rightbar.firstChild);
-      rightbar.insertBefore(div, usuario);
-    } else {
-      document.body.insertBefore(div, document.body.firstChild);
+    // La barra queda fija arriba: la página deja lugar según lo que mida
+    // (con la ventana angosta las pestañas bajan a otra línea).
+    function medir() {
+      document.body.style.setProperty(
+        "--sl-alto-barra",
+        div.offsetHeight + "px",
+      );
     }
+    medir();
+    if (window.ResizeObserver) new ResizeObserver(medir).observe(div);
+    else window.addEventListener("resize", medir);
 
     div.addEventListener("click", function (e) {
       var a = e.target.closest("[data-accion]");
@@ -176,9 +187,40 @@
       armarBarra(local);
       armarMenus(local);
       // El panel de Posnic no se usa: la portada es la que diga el local.
+      // Lo marcado "solo_admin" (y la configuración de Posnic) tampoco se abre
+      // escribiendo la dirección a mano. Abrir/cerrar caja sí, que es del mostrador.
+      var prohibidas = [];
+      if (!esAdmin()) {
+        (local.barra || []).forEach(function (tab) {
+          if (tab.solo_admin) {
+            if (tab.ir || tab.botones) prohibidas.push(tab.ir || tab.id);
+            (tab.botones || []).forEach(function (b) {
+              prohibidas.push(b.ir);
+            });
+          } else {
+            (tab.botones || []).forEach(function (b) {
+              if (b.solo_admin) prohibidas.push(b.ir);
+            });
+          }
+        });
+        prohibidas.push("settings", "roles", "users");
+      }
+      var permitidas = ["settings/cashregister"];
+      function prohibida(h) {
+        var base = h.split("?")[0];
+        var ok = permitidas.some(function (d) {
+          return base === d || base.indexOf(d + "/") === 0;
+        });
+        return (
+          !ok &&
+          prohibidas.some(function (d) {
+            return d && (base === d || base.indexOf(d + "/") === 0);
+          })
+        );
+      }
       function portada() {
         var h = hashActual();
-        if (!h || h === "dashboard") {
+        if (!h || h === "dashboard" || prohibida(h)) {
           location.replace("#/" + (local.inicio || "sales/new"));
         }
       }
