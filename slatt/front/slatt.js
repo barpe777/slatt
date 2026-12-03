@@ -248,6 +248,31 @@
       });
   }
 
+  /* Tema visual del local (local.json -> "tema"). Sin tema, queda el panel de Posnic. */
+  function cargarTema(local) {
+    if (!local.tema) {
+      return Promise.resolve();
+    }
+    var base = "/slatt/front/";
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = base + "tema.css"; // por ahora hay un solo tema: "simple"
+    document.head.appendChild(css);
+    return new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = base + "tema.js";
+      s.onload = function () {
+        Slatt.tema.iniciar(local);
+        resolve();
+      };
+      s.onerror = function () {
+        console.error("[slatt] no cargó el tema");
+        resolve();
+      };
+      document.body.appendChild(s);
+    });
+  }
+
   function iniciar() {
     fetch("/api/slatt/local", { credentials: "same-origin" })
       .then(function (r) {
@@ -261,16 +286,25 @@
         Slatt.local = local;
         ocultarMenu(local);
         marca(local);
-        return Promise.all((local.modulos || []).map(cargarModulo)).then(
-          function () {
+        return cargarTema(local)
+          .then(function () {
+            return Promise.all((local.modulos || []).map(cargarModulo));
+          })
+          .then(function () {
             Slatt._listo.splice(0).forEach(function (fn) {
               fn(local);
             });
+            if (Slatt.tema && Slatt.tema.terminar) {
+              Slatt.tema.terminar(local);
+            }
             // Si la página se abrió directo en una ruta de un módulo, volver a rutear.
             var h = (location.hash || "").replace(/^#\/?/, "");
+            var propias = (local.modulos || []).concat(
+              Slatt.tema ? Slatt.tema.rutas(local) : [],
+            );
             if (
               h &&
-              (local.modulos || []).indexOf(h.split("/")[0]) !== -1 &&
+              propias.indexOf(h.split("/")[0]) !== -1 &&
               window.hasher &&
               window.crossroads
             ) {
@@ -279,8 +313,7 @@
               }
               crossroads.parse(h);
             }
-          },
-        );
+          });
       })
       .catch(function (e) {
         console.error("[slatt] no pude cargar el local", e);

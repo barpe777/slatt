@@ -31,14 +31,12 @@ module.exports = function aplicarLocal({
   router.post("/", async (req, res) => {
     const u = req.user || {};
     if (!["super_admin", "admin"].includes(u.usertype)) {
-      return res
-        .status(403)
-        .json({
-          type: "error",
-          message:
-            "Solo un administrador puede aplicar la configuración del local.",
-          data: null,
-        });
+      return res.status(403).json({
+        type: "error",
+        message:
+          "Solo un administrador puede aplicar la configuración del local.",
+        data: null,
+      });
     }
     try {
       const db = await BaseModel.getDb();
@@ -63,10 +61,33 @@ module.exports = function aplicarLocal({
       // 1. Ajustes de Posnic
       const ajustes = { ...(local.ajustes_posnic || {}), first_run_done: true };
       if (local.zona_horaria) ajustes.time_zone = local.zona_horaria;
+      if (local.nombre_corto) ajustes.branch_name = local.nombre_corto;
       await db
         .collection("branches")
         .updateOne({ _id: bid }, { $set: ajustes });
       hecho.push(`${Object.keys(ajustes).length} ajustes de funciones`);
+
+      // 1b. Cajas registradoras (Posnic las guarda en branch.register)
+      const cajas = Array.isArray(branch.register) ? branch.register : [];
+      const faltan = (local.cajas || []).filter(
+        (n) => !cajas.some((c) => String(c.register_name).trim() === n),
+      );
+      if (faltan.length) {
+        await db.collection("branches").updateOne(
+          { _id: bid },
+          {
+            $push: {
+              register: {
+                $each: faltan.map((n) => ({
+                  register_id: new ObjectId(),
+                  register_name: n,
+                })),
+              },
+            },
+          },
+        );
+        hecho.push(`cajas: ${faltan.join(", ")}`);
+      }
 
       // 2. Formas de pago
       const pagos = db.collection("payment_method");

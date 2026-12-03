@@ -10,9 +10,106 @@
   },
   "moneda": "ARS",
   "zona_horaria": "America/Argentina/Buenos_Aires",
-
   "modulos": ["garantias"],
-
+  "tema": "simple",
+  "nombre_barra": "Honey Whale",
+  "inicio": "sales/new",
+  "barra": [
+    {
+      "id": "abm",
+      "texto": "ABM",
+      "botones": [
+        {
+          "texto": "Artículos",
+          "ir": "items"
+        },
+        {
+          "texto": "Categorías",
+          "ir": "categories"
+        },
+        {
+          "texto": "Clientes",
+          "ir": "customers"
+        },
+        {
+          "texto": "Movimientos de stock",
+          "ir": "stocklogs"
+        },
+        {
+          "texto": "Usuarios",
+          "ir": "users",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "ventas",
+      "texto": "Ventas",
+      "ir": "sales/new"
+    },
+    {
+      "id": "caja",
+      "texto": "Caja",
+      "botones": [
+        {
+          "texto": "Abrir / cerrar caja",
+          "ir": "settings/cashregister"
+        },
+        {
+          "texto": "Listado de ventas",
+          "ir": "sales"
+        },
+        {
+          "texto": "Cuenta corriente",
+          "ir": "customerreport"
+        },
+        {
+          "texto": "Reporte de ventas",
+          "ir": "quickreport",
+          "solo_admin": true
+        },
+        {
+          "texto": "Reporte de dinero",
+          "ir": "paymentreport",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "garantias",
+      "texto": "Garantías",
+      "ir": "garantias"
+    },
+    {
+      "id": "config",
+      "texto": "Config.",
+      "titulo": "Configuración",
+      "solo_admin": true,
+      "botones": [
+        {
+          "texto": "Datos del local",
+          "ir": "settings/general"
+        },
+        {
+          "texto": "Funciones",
+          "ir": "settings/modules"
+        },
+        {
+          "texto": "Crédito de clientes",
+          "ir": "settings/credit"
+        },
+        {
+          "texto": "Dispositivos",
+          "ir": "settings/devices"
+        }
+      ]
+    },
+    {
+      "id": "salir",
+      "texto": "Salir",
+      "accion": "salir"
+    }
+  ],
   "categorias": [
     "Monopatín eléctrico",
     "Bicicleta eléctrica",
@@ -21,9 +118,7 @@
     "Accesorio",
     "Otro"
   ],
-
   "formas_de_pago": ["Efectivo", "Tarjeta", "Transferencia"],
-
   "ajustes_posnic": {
     "stock_management": true,
     "stock_management_log": true,
@@ -49,7 +144,6 @@
     "table_options": "disable",
     "ask_posnic_enabled": false
   },
-
   "menu_ocultar": [
     "askposnic",
     "kot_v2",
@@ -97,28 +191,67 @@
     "settings/updates"
   ],
   "pestanas_ocultar": ["purchase"],
-
   "roles": [
     {
       "nombre": "Vendedor",
       "clave": "vendedor",
       "descripcion": "Atiende el mostrador: vende, carga clientes y cobra cuentas corrientes. No ve costos ni usuarios.",
       "access": {
-        "dashboard": { "read": true, "financials": false },
-        "sales": { "read": true, "write": true, "delete": false },
-        "customer": { "read": true, "write": true, "delete": false },
-        "item": { "read": true, "write": false, "delete": false },
-        "category": { "read": true, "write": false, "delete": false },
-        "report": { "read": false },
-        "user": { "read": false, "write": false, "delete": false },
-        "receiving": { "read": false, "write": false, "delete": false },
-        "supplier": { "read": false, "write": false, "delete": false },
-        "expense": { "read": false, "write": false, "delete": false },
-        "branch": { "read": false, "write": false, "delete": false }
+        "dashboard": {
+          "read": true,
+          "financials": false
+        },
+        "sales": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "customer": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "item": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "category": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "report": {
+          "read": false
+        },
+        "user": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "receiving": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "supplier": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "expense": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "branch": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
       }
     }
   ],
-
   "garantias": {
     "meses": 6,
     "condiciones": [
@@ -158,5 +291,6 @@
         ]
       ]
     ]
-  }
+  },
+  "cajas": ["Caja 1"]
 }

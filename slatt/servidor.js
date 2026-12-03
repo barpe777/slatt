@@ -50,6 +50,10 @@ function localPublico(local) {
     categorias: local.categorias || [],
     menu_ocultar: local.menu_ocultar || [],
     pestanas_ocultar: local.pestanas_ocultar || [],
+    tema: local.tema || null,
+    nombre_barra: local.nombre_barra || null,
+    inicio: local.inicio || null,
+    barra: local.barra || [],
   };
 }
 

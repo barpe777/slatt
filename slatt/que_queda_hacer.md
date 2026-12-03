@@ -6,6 +6,7 @@ Slatt = Posnic POS (base, AGPL-3.0) + la carpeta `slatt/`, donde vive todo lo pr
 slatt/
   servidor.js              engancha Slatt en la API de Posnic (api/app.js lo llama)
   aplicar.js               POST /api/slatt/aplicar: pasa local.json a la base (ajustes, formas de pago, categorías, roles)
+  front/tema.js, tema.css   tema "simple": barra de arriba con pestañas y menús de botones (local.json -> tema, barra)
   front/slatt.js           corre en el navegador: oculta menú, pone marca del local, carga módulos
   locales/<id>/            un local = una carpeta
     local.json             nombre, logo, datos de la tienda, módulos, menú a ocultar, roles, garantías
@@ -54,6 +55,13 @@ slatt/
 - Migración de la app vieja: 46 productos (sin precio, stock 0) con fotos, 1 cliente, 2 garantías.
 - Ventas, cuenta corriente, listado con filtros (hoy, semana, mes, año, rango) y cierre de caja: los resuelve Posnic tal cual.
 
+## Tema simple (Honeywhale)
+
+`"tema": "simple"` en local.json cambia el marco de Posnic por una barra oscura con el nombre del
+local y pestañas. Las pestañas y sus botones salen de `"barra"` (cada botón lleva a una pantalla:
+`"ir": "items"` = #/items). `"solo_admin": true` oculta una pestaña o botón para los vendedores.
+`"inicio"` es la pantalla al entrar (Honeywhale: la venta).
+
 ## Queda hacer
 
 - [ ] Cargar precios y stock reales de los 46 productos.
@@ -61,4 +69,7 @@ slatt/
 - [ ] Crear los usuarios vendedores reales con el rol Vendedor.
 - [ ] Revisar textos que Posnic deja en inglés en algunas pantallas.
 - [ ] App de escritorio (Electron): sumar la carpeta `slatt/` a los archivos que empaqueta.
+- [ ] Pantalla de venta más simple (hoy es la de Posnic con fotos de productos).
+- [ ] Traducir textos de Posnic que quedan en inglés ("Walk-in Customer" → Consumidor final).
+- [ ] Probar las pestañas con un usuario Vendedor.
 - [ ] Subir los cambios a GitHub (cuando se decida).
