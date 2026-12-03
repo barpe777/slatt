@@ -11,9 +11,9 @@ El detalle técnico de lo que ya está hecho está en `slatt/que_queda_hacer.md`
       "TRICICL ROJO", "TRICCLO", "AMRILLO", "NEGRPO", "NEGRP" y "T4N".
       Además, "007C-AZUL" se llama "007C TRICICLO ROJO".
       Corregilos en el Excel y volvé a subirlo, o editalos desde ABM → Artículos.
-- [ ] **Mails de los vendedores.** Posnic pide un mail para cada usuario. Les puse `usuario@honeywhale.local` (ej. `vivi@honeywhale.local`).
+- [ ] **Mails de los vendedores.** Posnic pide un mail para cada usuario. Les puse `usuario@honeywhale.local`.
       Si cada uno tiene mail real, cambialo en ABM → Usuarios (sirve para recuperar la contraseña).
-- [ ] **Probar con un vendedor de verdad.** Entrá con alguno (vivi, yeye, laura, javier, zen o luca) y hacé una venta, abrí y cerrá la caja, cargá un cliente y una garantía.
+- [ ] **Probar con un vendedor de verdad.** Entrá con alguno de los vendedores y hacé una venta, abrí y cerrá la caja, cargá un cliente y una garantía.
       Los vendedores no ven Configuración ni Usuarios, y tampoco el Excel de precios.
       Si escriben la dirección a mano, el sistema los manda a Ventas.
 
