@@ -217,7 +217,7 @@ module.exports = function garantias({
   router.get("/", async (req, res) => {
     if (!puede(req, "ver"))
       return error(res, 403, "No tenés permiso para ver garantías.");
-    const filtro = { branch_id: sucursal(req) };
+    const filtro = { branch_id: sucursal(req), del_status: { $ne: 1 } };
     const q = texto(req.query.q, 80);
     if (q) {
       const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
@@ -246,10 +246,14 @@ module.exports = function garantias({
 
   // Datos para armar una garantía a partir de una venta de Posnic.
   router.get("/desde-venta/:ventaId", async (req, res) => {
+    if (!puede(req, "ver"))
+      return error(res, 403, "No tenés permiso para ver garantías.");
     const id = oid(req.params.ventaId);
     if (!id) return error(res, 400, "Venta inválida.");
     const d = await db();
-    const venta = await d.collection("sales").findOne({ _id: id });
+    const venta = await d
+      .collection("sales")
+      .findOne({ _id: id, license: req.user && req.user.license });
     if (!venta) return error(res, 404, "No encontré esa venta.");
 
     let cliente = null;
@@ -300,6 +304,8 @@ module.exports = function garantias({
 
   // Productos del local (de Posnic) para elegir en la garantía.
   router.get("/productos", async (req, res) => {
+    if (!puede(req, "ver"))
+      return error(res, 403, "No tenés permiso para ver garantías.");
     const d = await db();
     const branch = sucursal(req);
     // Igual que Posnic: un producto borrado tiene del_status = 1 (borrado lógico).
@@ -326,6 +332,8 @@ module.exports = function garantias({
 
   // Buscar clientes de Posnic por nombre, documento o teléfono.
   router.get("/clientes", async (req, res) => {
+    if (!puede(req, "ver"))
+      return error(res, 403, "No tenés permiso para ver garantías.");
     const q = texto(req.query.q, 60);
     if (!q) return ok(res, []);
     const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
@@ -370,6 +378,8 @@ module.exports = function garantias({
 
   // Vendedores usados últimamente (para autocompletar).
   router.get("/vendedores", async (req, res) => {
+    if (!puede(req, "ver"))
+      return error(res, 403, "No tenés permiso para ver garantías.");
     const v = await (
       await col()
     ).distinct("vendedor", { branch_id: sucursal(req), vendedor: { $ne: "" } });
@@ -382,7 +392,13 @@ module.exports = function garantias({
     const id = oid(req.params.id);
     const g =
       id &&
-      (await (await col()).findOne({ _id: id, branch_id: sucursal(req) }));
+      (await (
+        await col()
+      ).findOne({
+        _id: id,
+        branch_id: sucursal(req),
+        del_status: { $ne: 1 },
+      }));
     if (!g) return error(res, 404, "No encontré esa garantía.");
     ok(res, conVencimiento(g));
   });
@@ -433,7 +449,7 @@ module.exports = function garantias({
     if (msg) return error(res, 400, msg);
     const c = await col();
     const r = await c.findOneAndUpdate(
-      { _id: id, branch_id: sucursal(req) },
+      { _id: id, branch_id: sucursal(req), del_status: { $ne: 1 } },
       {
         $set: {
           ...datos,
@@ -454,8 +470,20 @@ module.exports = function garantias({
     const id = oid(req.params.id);
     const r =
       id &&
-      (await (await col()).deleteOne({ _id: id, branch_id: sucursal(req) }));
-    if (!r || !r.deletedCount)
+      // Borrado lógico: queda en la base marcada, no se ve más.
+      (await (
+        await col()
+      ).updateOne(
+        { _id: id, branch_id: sucursal(req), del_status: { $ne: 1 } },
+        {
+          $set: {
+            del_status: 1,
+            borrada: new Date(),
+            borrada_por: (req.user && req.user.username) || "",
+          },
+        },
+      ));
+    if (!r || !r.modifiedCount)
       return error(res, 404, "No encontré esa garantía.");
     ok(res, null, "Garantía borrada.");
   });

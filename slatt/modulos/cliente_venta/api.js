@@ -62,6 +62,15 @@ module.exports = function clienteVenta({
     res.json({ type: "success", message, data });
   const error = (res, status, message) =>
     res.status(status).json({ type: "error", message, data: null });
+  // Ver clientes pide permiso de lectura de clientes; crear, de escritura.
+  router.use((req, res, next) => {
+    const u = req.user || {};
+    if (["super_admin", "admin"].includes(u.usertype)) return next();
+    const c = (u.access && u.access.customer) || {};
+    const ok = req.method === "GET" ? c.read || c.write : c.write;
+    if (ok === true) return next();
+    return error(res, 403, "No tenés permiso para manejar clientes.");
+  });
   const clientes = async () =>
     (await BaseModel.getDb()).collection("customers");
 

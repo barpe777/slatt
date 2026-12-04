@@ -14,7 +14,8 @@
     "garantias",
     "cliente_venta",
     "importar_articulos",
-    "venta_simple"
+    "venta_simple",
+    "personalizacion"
   ],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
@@ -94,23 +95,30 @@
       "id": "config",
       "texto": "Config.",
       "titulo": "Configuración",
-      "solo_admin": true,
       "botones": [
         {
+          "texto": "Tamaño de letras",
+          "ir": "personalizacion"
+        },
+        {
           "texto": "Datos del local",
-          "ir": "settings/general"
+          "ir": "settings/general",
+          "solo_admin": true
         },
         {
           "texto": "Funciones",
-          "ir": "settings/modules"
+          "ir": "settings/modules",
+          "solo_admin": true
         },
         {
           "texto": "Crédito de clientes",
-          "ir": "settings/credit"
+          "ir": "settings/credit",
+          "solo_admin": true
         },
         {
           "texto": "Dispositivos",
-          "ir": "settings/devices"
+          "ir": "settings/devices",
+          "solo_admin": true
         }
       ]
     },
