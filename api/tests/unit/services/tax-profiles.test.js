@@ -51,6 +51,18 @@ describe('the registry', () => {
   });
 });
 
+test('Argentina uses IVA with CUIT and prices that include tax', () => {
+  const { AR } = profiles.allProfiles();
+  expect(AR.label).toBe('IVA');
+  expect(AR.registration.label).toBe('CUIT');
+  expect(AR.display).toBe('inclusive');
+  expect(profiles.profileForBranch({ sortname: 'AR' }).code).toBe('AR');
+  const re = new RegExp(AR.registration.regex);
+  expect(re.test('20-12345678-9')).toBe(true);
+  expect(re.test('20123456789')).toBe(true);
+  expect(re.test('2012345678')).toBe(false);
+});
+
 describe('resolution', () => {
   test('sortname picks the profile; unknown lands on _default; nothing throws', () => {
     expect(profiles.profileForBranch({ sortname: 'IN' }).code).toBe('IN');

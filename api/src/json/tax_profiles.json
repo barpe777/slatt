@@ -465,5 +465,30 @@
       "tax-summary-by-rate"
     ],
     "regime": "vat_credit"
+  },
+  "AR": {
+    "label": "IVA",
+    "registration": {
+      "label": "CUIT",
+      "regex": "^[0-9]{2}-?[0-9]{8}-?[0-9]$",
+      "onReceipt": true
+    },
+    "components": {
+      "mode": "single"
+    },
+    "display": "inclusive",
+    "rounding": {
+      "granularity": "line",
+      "mode": "half-up"
+    },
+    "receipt": {
+      "breakdownPerRate": true,
+      "wording": null,
+      "itemCode": null
+    },
+    "reports": [
+      "tax-summary-by-rate"
+    ],
+    "regime": "vat_credit"
   }
 }

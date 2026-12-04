@@ -24,8 +24,10 @@
     PH: ['VAT', 'TIN'],
     ID: ['PPN', 'NPWP'],
     TH: ['VAT', 'Tax ID'],
+    AR: ['IVA', 'CUIT'],
   };
   const countryAliases = {
+    argentina: 'AR',
     australia: 'AU',
     canada: 'CA',
     france: 'FR',
