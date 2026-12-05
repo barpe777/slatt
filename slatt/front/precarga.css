@@ -18,14 +18,25 @@ html:not(.slatt-listo) body {
     opacity: 1;
   }
 }
-/* Mientras tanto, un "Cargando…" sencillo en vez de la pantalla en blanco. */
+/* Mientras tanto, la imagen de espera del local (/slatt/espera: la ballenita
+   girando en Honeywhale, el corazón latiendo en Globaltech) y "Cargando…". */
 html:not(.slatt-listo)::before {
+  content: "";
+  position: fixed;
+  top: calc(50% - 130px);
+  left: calc(50% - 120px);
+  width: 240px;
+  height: 200px;
+  background: url("/slatt/espera") center / contain no-repeat;
+  z-index: 2147483647;
+}
+html:not(.slatt-listo)::after {
   content: "Cargando…";
   position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  top: calc(50% + 85px);
+  left: 0;
+  right: 0;
+  text-align: center;
   font: 600 18px/1 system-ui, sans-serif;
   color: #777;
   z-index: 2147483647;

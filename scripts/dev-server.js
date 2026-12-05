@@ -110,9 +110,20 @@ function ensureSecrets() {
  */
 function ensureBuilt() {
   const built = path.join(ROOT, 'frontend', 'public', 'login.html');
-  if (fs.existsSync(built)) return say('frontend is built');
+  /* A page edited (or pulled) after the last build would otherwise keep being
+     served from the stale copy in public/ until somebody rebuilt by hand. */
+  const front = path.join(ROOT, 'frontend');
+  const stale = fs.existsSync(built) && fs.readdirSync(front)
+    .filter((f) => f.endsWith('.html'))
+    .some((f) => {
+      const out = path.join(front, 'public', f);
+      return fs.existsSync(out) && fs.statSync(path.join(front, f)).mtimeMs > fs.statSync(out).mtimeMs;
+    });
+  if (fs.existsSync(built) && !stale) return say('frontend is built');
 
-  say('frontend is not built yet - building (this takes about ten seconds)');
+  say(stale
+    ? 'frontend pages changed since the last build - rebuilding (about ten seconds)'
+    : 'frontend is not built yet - building (this takes about ten seconds)');
   const r = spawnSync('npx', ['gulp', 'build'], {
     cwd: path.join(ROOT, 'frontend'),
     stdio: 'inherit',

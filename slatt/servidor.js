@@ -163,6 +163,19 @@ function montar(app, base) {
     "/slatt/front",
     express.static(path.join(RAIZ, "front"), { maxAge: 0 }),
   );
+  // Imagen de la pantalla de espera del local activo, en una dirección fija
+  // (slatt/front/precarga.css no sabe en qué local está). local.json -> "espera"
+  // (un SVG que se anima solo); si no tiene, el logo del local.
+  app.get("/slatt/espera", (req, res) => {
+    const nombre = local.espera || local.logo;
+    const propio = nombre && path.join(LOCALES, local.id, nombre);
+    const archivo =
+      propio && fs.existsSync(propio)
+        ? propio
+        : path.join(RAIZ, "..", "frontend", "static", "images", "logo", "slatt-icono.png");
+    res.set("Cache-Control", "no-cache");
+    res.sendFile(archivo);
+  });
   // De la carpeta de los locales solo salen imágenes (el logo): ahí también están
   // local.json y los datos de migración, que no se publican.
   const soloImagenes = express.static(LOCALES, { maxAge: 0, index: false });
