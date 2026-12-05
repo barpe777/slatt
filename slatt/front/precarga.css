@@ -1,0 +1,32 @@
+/*
+ * SLATT - que no se vea la pantalla de Posnic mientras carga la de Slatt.
+ *
+ * Se carga en el <head> de dashboard.html, antes que todo. La página queda
+ * oculta hasta que slatt/front/slatt.js pone la clase "slatt-listo" (tema y
+ * módulos del local ya armados). Si algo falla, a los 12 segundos se muestra
+ * igual, para no dejar nunca la pantalla en blanco.
+ */
+html:not(.slatt-listo) body {
+  opacity: 0;
+  animation: slatt-mostrar 0.2s linear 12s forwards;
+}
+@keyframes slatt-mostrar {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Mientras tanto, un "Cargando…" sencillo en vez de la pantalla en blanco. */
+html:not(.slatt-listo)::before {
+  content: "Cargando…";
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 18px/1 system-ui, sans-serif;
+  color: #777;
+  z-index: 2147483647;
+}

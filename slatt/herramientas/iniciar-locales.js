@@ -234,11 +234,13 @@ function abrirNavegador(url) {
     console.log(`   ${listos[i] ? "Listo" : "NO RESPONDE"}  ${c.nombre.padEnd(20)} ${url}`);
   });
   console.log("  ────────────────────────────────────────────────");
-  console.log("   En el login se elige a qué comercio entrar.");
+  console.log("   Se abre una pestaña por comercio; en el login también se puede cambiar.");
   console.log("   Para apagar todo: Ctrl+C en esta ventana.\n");
 
-  if (listos[0]) {
-    const c = comercios[0];
+  // Se abre una pestaña por comercio (el de base.json -> "local_por_defecto" primero).
+  for (const [i, c] of comercios.entries()) {
+    if (!listos[i]) continue;
     abrirNavegador((direcciones[c.id] || `http://localhost:${c.puerto}`) + "/public/login.html");
+    await new Promise((r) => setTimeout(r, 1500));
   }
 })().catch((e) => salir(e.message));

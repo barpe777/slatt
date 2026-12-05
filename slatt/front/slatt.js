@@ -350,6 +350,11 @@
       });
   }
 
+  /* La página arranca oculta (precarga.css) hasta que Slatt terminó de armarla. */
+  function mostrar() {
+    document.documentElement.classList.add("slatt-listo");
+  }
+
   function iniciar() {
     ajustesComunes();
     // Posnic arma algunas partes después de cargar: se vuelve a aplicar por las dudas.
@@ -362,6 +367,7 @@
       .then(function (j) {
         var local = j && j.data;
         if (!local) {
+          mostrar();
           return;
         }
         Slatt.local = local;
@@ -371,6 +377,10 @@
           .then(function () {
             if (Slatt.traducir) Slatt.traducir.iniciar(local);
             return cargarTema(local);
+          })
+          .then(function () {
+            // Con la barra de Slatt armada ya se puede mostrar (los módulos siguen cargando).
+            setTimeout(mostrar, 100);
           })
           .then(function () {
             return Promise.all((local.modulos || []).map(cargarModulo));
@@ -399,9 +409,12 @@
               }
               crossroads.parse(h);
             }
+            // Un instante para que la pantalla de Slatt termine de dibujarse.
+            setTimeout(mostrar, 150);
           });
       })
       .catch(function (e) {
+        mostrar();
         console.error("[slatt] no pude cargar el local", e);
       });
   }
