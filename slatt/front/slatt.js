@@ -178,6 +178,9 @@
     );
     // "Cajas que pueden imprimir facturas": es para los celulares de los mozos (restaurante).
     reglas.push("#print_tills_row");
+    // Pie con la versión y "Acerca de Slatt": no se muestra (pedido del dueño). El aviso
+    // de licencia sigue en la ventana "Acerca de", que se abre entrando a #/acerca.
+    reglas.push(".posnic-app-footer");
     var css = reglas.join(",\n") + " { display: none !important; }";
     var st = document.createElement("style");
     st.id = "slatt_ocultar";
@@ -355,6 +358,17 @@
     document.documentElement.classList.add("slatt-listo");
   }
 
+  /* #/acerca abre la ventana "Acerca de Slatt" (versión y aviso de licencia AGPL),
+     ya que el link del pie no se muestra. */
+  function abrirAcercaSiPide() {
+    if (!/^#\/?acerca$/i.test(location.hash || "")) return;
+    if (window.jQuery && jQuery("#posnic_about_dialog").length) {
+      jQuery("#posnic_about_dialog").modal("show");
+    }
+    location.hash = "#/" + ((Slatt.local && Slatt.local.inicio) || "sales/new");
+  }
+  window.addEventListener("hashchange", abrirAcercaSiPide);
+
   function iniciar() {
     ajustesComunes();
     // Posnic arma algunas partes después de cargar: se vuelve a aplicar por las dudas.
@@ -411,6 +425,7 @@
             }
             // Un instante para que la pantalla de Slatt termine de dibujarse.
             setTimeout(mostrar, 150);
+            setTimeout(abrirAcercaSiPide, 300);
           });
       })
       .catch(function (e) {

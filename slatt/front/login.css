@@ -50,3 +50,8 @@
   object-fit: contain;
   border-radius: 6px;
 }
+
+/* Sin la versión abajo del login (pedido del dueño). */
+#posnic_version_login {
+  display: none !important;
+}
