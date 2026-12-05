@@ -48,9 +48,7 @@ que falle.
 
 ## 4. Lo que revisé y queda pendiente (código)
 
-- **ARCA (factura electrónica)**: Slatt no factura ante ARCA. Es el pendiente
-  más grande para vender a otros comercios. Hay que elegir entre conectarse
-  directo a ARCA o usar un servicio intermediario.
+- **ARCA (factura electrónica)**: queda afuera por ahora, por decisión tuya.
 - Textos: el español está traducido en un 97% aproximadamente, pero en español
   neutro. Falta pasarlo a términos de acá (remito, comprobante, condición frente
   al IVA).

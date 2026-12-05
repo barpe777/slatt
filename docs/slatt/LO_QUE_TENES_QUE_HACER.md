@@ -26,10 +26,7 @@ fiscal, tu cuenta o una decisión tuya. En orden:
 
 ## Decisiones para venderlo
 
-9. **ARCA**: decidir si nos conectamos directo (gratis, más trabajo, un
-   certificado por CUIT de cada comercio) o con un servicio intermediario (pago
-   mensual, más rápido). Ayuda saber si tus clientes son monotributistas o
-   responsables inscriptos.
+9. **ARCA**: por ahora queda afuera. Cuando quieras retomarlo, avisame.
 10. **Avisar a los clientes** que si el local se queda sin internet no puede
     facturar (conviene tener datos del celular como respaldo).
 11. **Términos del servicio**: precio del abono, qué pasa si no pagan (el
