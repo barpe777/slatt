@@ -167,6 +167,17 @@
     });
     // Marca y textos de Posnic que no aplican.
     reglas.push("[data-ask-entry]", "#billing_outlets_open");
+    // "Envíos pendientes": aviso de ventas que la caja no pudo confirmar. Slatt corre
+    // en línea contra el servidor, así que no se muestra.
+    reglas.push("#desktop-pending-orders");
+    // Abrir/cerrar caja: el contador de billetes (denominaciones) viene con billetes
+    // de otras monedas y no se usa.
+    reglas.push(
+      ".card:has(#register_render_amount)",
+      "#infobar-settings-sidebar-denom",
+    );
+    // "Cajas que pueden imprimir facturas": es para los celulares de los mozos (restaurante).
+    reglas.push("#print_tills_row");
     var css = reglas.join(",\n") + " { display: none !important; }";
     var st = document.createElement("style");
     st.id = "slatt_ocultar";
@@ -290,7 +301,38 @@
     });
   }
 
+  /*
+   * Ajustes de comportamiento que valen para todos los comercios.
+   *
+   * 1. Sin atajos de teclado para moverse: Posnic tiene letras sueltas (w, s, a, c...)
+   *    y Ctrl+número que cambian de pantalla. En el mostrador se tocan sin querer y el
+   *    sistema "se mueve solo". Las teclas F (F2, F4, F8, F9) de la venta siguen
+   *    andando porque no son de Mousetrap y no escriben nada.
+   * 2. La venta terminada no se cierra sola: el cartel de "venta completada" queda
+   *    hasta que tocan "Nueva venta" o "Cerrar".
+   */
+  function ajustesComunes() {
+    if (window.Mousetrap) {
+      Mousetrap.reset(); // saca los atajos ya puestos
+      Mousetrap.stopCallback = function () {
+        return true; // y frena cualquiera que se agregue después
+      };
+    }
+    var timer =
+      window.PosnicPro && PosnicPro.sales && PosnicPro.sales.saleDoneTimer;
+    if (timer && !timer._slatt) {
+      timer.start = function () {
+        timer.stop();
+      };
+      timer._slatt = true;
+    }
+  }
+
   function iniciar() {
+    ajustesComunes();
+    // Posnic arma algunas partes después de cargar: se vuelve a aplicar por las dudas.
+    setTimeout(ajustesComunes, 2000);
+    setTimeout(ajustesComunes, 8000);
     fetch("/api/slatt/local", { credentials: "same-origin" })
       .then(function (r) {
         return r.json();

@@ -1,0 +1,44 @@
+<!-- Módulo MEJORAS Y QUEJAS (pantalla): #/mejoras. Los empleados le escriben al dueño. -->
+<div class="vertical-layout page_loader" id="mejoras" style="display: none">
+  <div class="mq-pagina">
+    <div class="mq-titulo">Mejoras y quejas</div>
+
+    <form id="mq_form" class="mq-caja">
+      <label for="mq_texto" class="mq-intro">
+        Este espacio es para vos. Si notaste algo que anda mal, tenés una queja,
+        algo que creas que se puede mejorar o lo que sea, contámelo y lo veo.
+      </label>
+      <textarea
+        id="mq_texto"
+        class="form-control"
+        rows="6"
+        maxlength="2000"
+        placeholder="Por ejemplo: cuando busco un producto por código a veces no aparece…"
+      ></textarea>
+      <div class="mq-pie">
+        <span class="mq-contador" id="mq_contador">0 / 2000</span>
+        <button type="submit" class="btn btn-primary mq-enviar" id="mq_enviar">
+          <i class="feather icon-send mr-1"></i>Enviar
+        </button>
+      </div>
+    </form>
+
+    <div class="mq-seccion" id="mq_mias_caja" hidden>
+      <div class="mq-subtitulo">Lo que mandaste</div>
+      <div id="mq_mias"></div>
+    </div>
+
+    <div class="mq-seccion" id="mq_admin_caja" hidden>
+      <div class="mq-subtitulo">
+        Mensajes de los empleados
+        <select id="mq_filtro" class="form-control form-control-sm mq-filtro">
+          <option value="">Todos</option>
+          <option value="Nueva">Nuevos</option>
+          <option value="Vista">Vistos</option>
+          <option value="Resuelta">Resueltos</option>
+        </select>
+      </div>
+      <div id="mq_lista"></div>
+    </div>
+  </div>
+</div>

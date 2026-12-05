@@ -50,6 +50,7 @@ function conBase(local) {
   const juntar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
   return {
     ...local,
+    modulos: juntar(local.modulos, base.modulos),
     ajustes_posnic: { ...(base.ajustes_posnic || {}), ...(local.ajustes_posnic || {}) },
     menu_ocultar: juntar(base.menu_ocultar, local.menu_ocultar),
     pestanas_ocultar: juntar(base.pestanas_ocultar, local.pestanas_ocultar),

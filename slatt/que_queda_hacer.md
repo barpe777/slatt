@@ -31,6 +31,19 @@ slatt/
 - **Comercio nuevo:** moneda peso argentino, hora de Buenos Aires y pie de ticket "¡Gracias por tu compra!".
   El ticket ya no imprime "Made with Posnic".
 
+## Para todos los comercios (slatt/front/slatt.js y base.json)
+
+- **Sin atajos de teclado:** las letras sueltas y Ctrl+número de Posnic (la "w" abría Usuarios)
+  están apagados. Las teclas F de la venta (F2, F4, F8, F9) siguen andando.
+- **La venta terminada no se cierra sola:** el cartel queda hasta "Nueva venta" o "Cerrar".
+- **Ocultos:** "Envíos pendientes", el contador de billetes (denominaciones) de la caja,
+  "Cajas que pueden imprimir facturas" (mozos), Configuración → Crédito de clientes y Dispositivos.
+- **Módulo `mejoras` (Mejoras y quejas):** va en todos los comercios (`base.json` -> `modulos`).
+  Los empleados escriben; el admin ve los mensajes de su comercio y los marca vistos/resueltos.
+  Colección `slatt_mejoras` en la base del comercio, con el id del local.
+- **Cliente en la venta:** recuadro grande "¿Quién compra?" con buscador y "Cliente nuevo". Al
+  terminar la venta aparece "Hacer garantía de esta venta" (arma la garantía con cliente y producto).
+
 ## Cómo se corre
 
 1. `iniciar-slatt.bat` (o `npm run dev` en la raíz). Abre http://localhost:3000.
@@ -104,3 +117,8 @@ El botón "Descargar los artículos actuales en Excel" da la plantilla ya cargad
 - `servidor.js`: de `/slatt/locales` solo se sirven imágenes; `local.json` y `migracion/` ya no salen por la web.
 - Usuarios vendedores de honeywhale creados con el rol Vendedor (las contraseñas no se guardan en el repo).
 - Artículos: cargados desde el Excel del local; ver `que_hacer.md`.
+
+## Pendiente: registro de movimientos
+
+Pedido para más adelante (controlar faltantes de plata o mercadería). La propuesta está en
+[docs/slatt/registro-movimientos.md](../docs/slatt/registro-movimientos.md).
