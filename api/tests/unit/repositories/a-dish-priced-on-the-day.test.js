@@ -148,7 +148,7 @@ describe('a dish the shop prices on the day', () => {
     const out = await price(doc, {
       item_id: String(doc._id),
       item_quantity: 1,
-      unit_price: 9999999,
+      unit_price: 9999999999,
     });
 
     expect(out.status).toBe(false);

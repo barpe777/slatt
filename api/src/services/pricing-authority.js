@@ -5,6 +5,7 @@
 const Money = require('../utils/currency');
 const tradingDay = require('../utils/trading-day');
 const venues = require('../utils/partner-venues');
+const { MAX_UNIT_PRICE } = require('../constants/price-limits');
 
 class PricingError extends Error {
   constructor(code, message, details = {}) {
@@ -79,8 +80,8 @@ function resolve({
       round(number(submitted, 'Entered price')) !== round(expected)
     ) {
       const entered = number(submitted, 'Entered price');
-      if (entered <= 0 || entered > 1000000)
-        fail('item_price_too_high', `${name}: price is outside the allowed range.`);
+      if (entered <= 0 || entered > MAX_UNIT_PRICE)
+        fail('item_price_too_high', `${name}: el precio está fuera del rango permitido.`);
       return { ...old, selling_price: round(entered), source: 'counter_override' };
     }
     assertPrice(submitted, expected, round, name);
@@ -137,13 +138,13 @@ function resolve({
     submitted !== undefined
   ) {
     selling = number(submitted, 'Entered price');
-    if (selling <= 0 || selling > 1000000)
-      fail('item_price_too_high', `${name}: price is outside the allowed range.`);
+    if (selling <= 0 || selling > MAX_UNIT_PRICE)
+      fail('item_price_too_high', `${name}: el precio está fuera del rango permitido.`);
     source = 'counter_override';
   }
   selling = roundGrossUnit === true ? Number(selling.toFixed(8)) : round(selling);
-  if (selling < 0 || (variable && selling > 1000000))
-    fail('item_price_too_high', `${name}: price is outside the allowed range.`);
+  if (selling < 0 || (variable && selling > MAX_UNIT_PRICE))
+    fail('item_price_too_high', `${name}: el precio está fuera del rango permitido.`);
   if (!variable) assertPrice(submitted, selling, round, name);
   const tax = number(product.tax ?? 0, 'Tax rate');
   const taxType = product.tax_type || 'exclusive';

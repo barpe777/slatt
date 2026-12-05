@@ -1,4 +1,5 @@
 'use strict';
+const { MAX_UNIT_PRICE } = require('../constants/price-limits');
 
 function normalize(value, baseUnit) {
   if (!Array.isArray(value) || value.length > 8)
@@ -17,7 +18,7 @@ function normalize(value, baseUnit) {
       throw new Error('Enter a positive unit conversion.');
     seen.add(unit.toLowerCase());
     const price = row.price === '' || row.price == null ? null : Number(row.price);
-    if (price !== null && (!Number.isFinite(price) || price <= 0 || price > 1000000))
+    if (price !== null && (!Number.isFinite(price) || price <= 0 || price > MAX_UNIT_PRICE))
       throw new Error('Enter a valid selling-unit price.');
     if (row.whole_units != null && typeof row.whole_units !== 'boolean')
       throw new Error('Whole-unit setting must be true or false.');

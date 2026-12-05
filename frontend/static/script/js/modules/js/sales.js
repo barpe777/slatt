@@ -1406,8 +1406,9 @@ PosnicPro.sales = {
             }
             /* The same ceiling the server applies: a fat finger is the likeliest
                way a wrong number arrives, and ten lakh for a fish should not be
-               accepted quietly. */
-            if (price > 1000000) {
+               accepted quietly. Keep in step with MAX_UNIT_PRICE in
+               api/src/constants/price-limits.js. */
+            if (price > 1000000000) {
                 PosnicPro.alert('warning', typed + ' looks wrong for ' + name + '. Check the price.');
                 return;
             }
