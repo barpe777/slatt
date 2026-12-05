@@ -73,7 +73,7 @@ test('authorised parked counter price edits retain tax but not a stale price', (
     quote({ ...options, previous: { pricing: { ...previous.pricing, source: 'outlet' } } })
   ).toThrow();
   expect(() => quote({ ...options, channel: 'online' })).toThrow();
-  for (const submitted of [0, -1, 1000001, 'bad'])
+  for (const submitted of [0, -1, 1000000001, 'bad'])
     expect(() => quote({ ...options, submitted })).toThrow();
 });
 test.each(['variable', 'quick'])('%s is explicit and bounded', (kind) => {
@@ -90,7 +90,7 @@ test.each(['variable', 'quick'])('%s is explicit and bounded', (kind) => {
     0,
     NaN,
     Infinity,
-    1000001,
+    1000000001,
     true,
     {},
   ])
@@ -169,4 +169,8 @@ test('room additions still reject an unavailable branch venue', async () => {
   } finally {
     resolve.mockRestore();
   }
+});
+test('accepts peso-sized prices above the old rupee ceiling', () => {
+  const p = { ...product, open_price: true };
+  expect(quote({ product: p, submitted: 1850000 }).selling_price).toBe(1850000);
 });

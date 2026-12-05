@@ -1,4 +1,5 @@
 'use strict';
+const { MAX_UNIT_PRICE } = require('../constants/price-limits');
 const { ObjectId } = require('mongodb');
 const BaseModel = require('../models/base.model');
 
@@ -30,7 +31,7 @@ async function applyDefaultTax(data, context) {
   if (expected && (expected.id !== tax.id || Number(expected.rate) !== tax.rate))
     throw new Error('Tax settings changed. Review the Quick sale amount again.');
   const amount = Number(data.items_selling_price);
-  if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000)
+  if (!Number.isFinite(amount) || amount <= 0 || amount > MAX_UNIT_PRICE)
     throw new Error('Enter a valid Quick sale amount.');
   return {
     ...data,

@@ -117,7 +117,7 @@
         }
     };
     function priceRow(value) {
-        var row = $('<div class="d-flex mb-2" style="gap:8px"><select class="form-control billing_item" aria-label="Item" data-t-aria-label="lang_newitem_title"></select><input type="number" class="form-control billing_price" min="0" max="1000000" step="0.01" aria-label="Price" data-t-aria-label="lang_price_title" required><button type="button" class="btn btn-outline-danger billing_remove"><lang class="lang_remove">Remove</lang></button></div>');
+        var row = $('<div class="d-flex mb-2" style="gap:8px"><select class="form-control billing_item" aria-label="Item" data-t-aria-label="lang_newitem_title"></select><input type="number" class="form-control billing_price" min="0" max="1000000000" step="0.01" aria-label="Price" data-t-aria-label="lang_price_title" required><button type="button" class="btn btn-outline-danger billing_remove"><lang class="lang_remove">Remove</lang></button></div>');
         $('#billing_prices').append(row);
         row.find('select').select2({ minimumInputLength: 1, ajax: { url: API_URL + 'billing-outlets/items', dataType: 'json', xhrFields: { withCredentials: true },
             transport: function (opts) { request('/items', opts.data).then(function (data) { opts.success({ data: data }); }).catch(error); },
