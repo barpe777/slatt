@@ -79,7 +79,7 @@
       },
     },
     {
-      name: 'About Posnic',
+      name: 'Acerca de Slatt',
       keywords: 'version build cache info support help about this till',
       visible: function () {
         return !!PosnicPro.versionBadge;

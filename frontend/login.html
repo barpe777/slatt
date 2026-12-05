@@ -18,46 +18,34 @@
                 : 'http://localhost:5555/';
         </script>
 
-        <title>Posnic POS - Offline POS & Billing Software</title>
+        <title>Slatt</title>
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Posnic POS is offline-first open source POS and billing software for retail stores, restaurants, and small businesses.">
-        <meta name="keywords" content="POS, Billing Software, Offline POS, Online/Offline POS, open source POS">
-        <meta name="application-name" content="Posnic POS">
-        <meta name="author" content="Posnic">
-        <meta name="robots" content="index, follow">
-        <link rel="canonical" href="https://www.posnic.com/">
+        <meta name="description" content="Slatt: control de ventas, caja, stock y garantías para comercios.">
+        <meta name="application-name" content="Slatt">
+        <meta name="author" content="Slatt">
+        <!-- SLATT: es el acceso privado de cada comercio; no se indexa en buscadores. -->
+        <meta name="robots" content="noindex, nofollow">
         <meta property="og:type" content="website">
-        <meta property="og:site_name" content="Posnic POS">
-        <meta property="og:title" content="Posnic POS - Offline POS & Billing Software">
-        <meta property="og:description" content="Offline-first open source POS and billing software for retail stores, restaurants, and small businesses.">
-        <meta property="og:url" content="https://www.posnic.com/">
-        <meta property="og:image" content="https://www.posnic.com/static/images/icons-pwa/icon-512.png">
+        <meta property="og:site_name" content="Slatt">
+        <meta property="og:title" content="Slatt">
+        <meta property="og:description" content="Control de ventas, caja, stock y garantías para comercios.">
         <meta name="twitter:card" content="summary">
-        <meta name="twitter:title" content="Posnic POS - Offline POS & Billing Software">
-        <meta name="twitter:description" content="Offline-first open source POS and billing software for retail stores, restaurants, and small businesses.">
-        <meta name="twitter:image" content="https://www.posnic.com/static/images/icons-pwa/icon-512.png">
+        <meta name="twitter:title" content="Slatt">
+        <meta name="twitter:description" content="Control de ventas, caja, stock y garantías para comercios.">
         <script type="application/ld+json" id="posnic-software-schema">
         {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "name": "Posnic POS",
-            "description": "Offline-first open source POS and billing software for retail stores, restaurants, and small businesses.",
-            "url": "https://www.posnic.com/",
-            "codeRepository": "https://github.com/Posnic/POS",
+            "name": "Slatt",
+            "description": "Control de ventas, caja, stock y garantías para comercios.",
+            "codeRepository": "https://github.com/barpe777/slatt",
+            "isBasedOn": "https://github.com/Posnic/POS",
             "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Windows, macOS, Linux, Web",
+            "operatingSystem": "Web",
             "softwareVersion": "1.9.2",
-            "license": "https://github.com/Posnic/POS/blob/develop/LICENSE",
-            "isAccessibleForFree": true,
-            "keywords": [
-                "POS",
-                "Billing Software",
-                "Offline POS",
-                "Online/Offline POS",
-                "open source POS"
-            ]
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html"
         }
         </script>
         <!-- App favicon -->
@@ -414,6 +402,7 @@
     // with the small x.
     (function () {
       if (navigator.userAgent.indexOf('Electron') !== -1) return;
+      return; // SLATT: no se ofrece la app de escritorio de Posnic.
       /* Storage can throw outright, not merely return null - private windows
          and "block site data" both do it. Reading it must not take the login
          page down with it, so a browser that refuses to remember the choice

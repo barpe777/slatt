@@ -452,8 +452,17 @@ test('every declared language ships by default, and says whether a speaker has r
   const config = require(path.join(FRONTEND, 'gulpfile.js', 'config.js'));
   assert.ok(!config.reviewedOnly,
     'POSNIC_REVIEWED_LANGUAGES_ONLY is set in the test environment, so this proves nothing');
-  assert.deepEqual(config.shippedLanguages.map((l) => l.code), config.LANGUAGES.map((l) => l.code),
-    'the default build leaves a declared language out');
+  /* SLATT: the default build ships Spanish (first, the default) and English;
+     SLATT_TODOS_LOS_IDIOMAS=1 brings back every declared language. */
+  assert.deepEqual(config.shippedLanguages.map((l) => l.code), ['es', 'en'],
+    'the Slatt build should ship Spanish and English');
+  const all = spawnSync(process.execPath, ['-e',
+    'console.log(JSON.stringify(require(process.argv[1]).shippedLanguages.map((l) => l.code)))',
+    path.join(FRONTEND, 'gulpfile.js', 'config.js')],
+  { encoding: 'utf8', env: { ...process.env, SLATT_TODOS_LOS_IDIOMAS: '1' } });
+  assert.equal(all.status, 0, all.stderr);
+  assert.deepEqual(JSON.parse(all.stdout.trim()), config.LANGUAGES.map((l) => l.code),
+    'SLATT_TODOS_LOS_IDIOMAS=1 leaves a declared language out');
   for (const l of config.LANGUAGES) {
     assert.equal(typeof l.reviewed, 'boolean', l.code + ' does not say whether it was reviewed');
   }
@@ -468,7 +477,7 @@ test('an installer can still ask for reviewed languages only', () => {
     path.join(FRONTEND, 'gulpfile.js', 'config.js')],
     { encoding: 'utf8', env: { ...process.env, POSNIC_REVIEWED_LANGUAGES_ONLY: '1' } });
   assert.equal(r.status, 0, r.stderr);
-  assert.deepEqual(JSON.parse(r.stdout.trim()), ['en', 'ta']);
+  assert.deepEqual(JSON.parse(r.stdout.trim()), ['es', 'en']);
 });
 
 test('the shipped list carries direction, review state and coverage', () => {

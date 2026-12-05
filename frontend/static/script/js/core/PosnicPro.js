@@ -125,7 +125,7 @@ PosnicPro = {
      * add it. Four literals is four places to keep in step, and the thermal
      * path had already fallen out of step without anyone noticing.
      */
-    BRAND_URL: 'https://www.posnic.com',
+    BRAND_URL: '', // SLATT: los tickets no llevan la dirección de ninguna marca
     config: [],
     modules: ['customers', 'suppliers', 'categories', 'items', 'users', 'branches', 'expenses', 'receivings', 'sales', 'registers'],
     record_url: null,
@@ -5378,7 +5378,9 @@ PosnicPro.i18n.ready = (function firstRun() {
         : fetch('languages/index.json')
             .then(function (r) { return r.ok ? r.json() : null; })
             .then(function (list) {
-                var detected = PosnicPro.i18n.detect(list || []);
+                /* SLATT: arranca en castellano si este build lo trae, sin mirar el navegador. */
+                var detected = (list || []).some(function (l) { return l && l.code === 'es'; })
+                    ? 'es' : PosnicPro.i18n.detect(list || []);
                 if (detected !== 'en') return PosnicPro.i18n.change(detected);
             });
     return settle

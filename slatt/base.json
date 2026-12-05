@@ -1,0 +1,53 @@
+{
+  "_que_es": "Lo que vale para TODOS los comercios de Slatt. Cada local.json suma lo suyo encima: los ajustes del local pisan a estos y las listas se juntan. Acá va lo que Slatt no usa nunca: lo de India (GST, HSN, Thirukural), lo de restaurante (mesas, comandas, mozos, kiosco, pedidos online) y los servicios de la nube de Posnic.",
+  "ajustes_posnic": {
+    "module_captain_enable": false,
+    "module_kiosk_enable": false,
+    "module_online_ordering_enable": false,
+    "module_delivery_partners_enable": false,
+    "module_channels_enable": false,
+    "module_webshop_enable": false,
+    "module_billing_outlets_enable": false,
+    "module_demo_data_enable": false,
+    "module_mobile_pos_enable": false,
+    "table_options": "disable",
+    "ask_posnic_enabled": false,
+    "indian_gst": "gst_off",
+    "print_url": false
+  },
+  "menu_ocultar": [
+    "askposnic",
+    "kot_v2",
+    "onlineorders",
+    "billingoutlets",
+    "extensions",
+    "gstrOne",
+    "gstrTwo",
+    "gstrTwob",
+    "gstrThree",
+    "gstrNine",
+    "settings/ai",
+    "settings/captainapp",
+    "settings/cloudsync",
+    "settings/deliverypartners",
+    "settings/demodata",
+    "settings/kioskmachine",
+    "settings/mobilepos",
+    "settings/onlineordering",
+    "settings/tableorder",
+    "settings/updates",
+    "settings/webshop"
+  ],
+  "funciones_ocultar": [
+    "table_options",
+    "module_captain_enable",
+    "module_kiosk_enable",
+    "module_online_ordering_enable",
+    "module_delivery_partners_enable",
+    "module_webshop_enable",
+    "module_billing_outlets_enable",
+    "module_demo_data_enable",
+    "module_mobile_pos_enable",
+    "ask_posnic_enabled"
+  ]
+}

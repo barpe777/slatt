@@ -491,7 +491,7 @@ class InstallService {
       currency: DEFAULTS.CURRENCY,
       currency_text: DEFAULTS.CURRENCY_TEXT,
       currency_type: DEFAULTS.CURRENCY_TYPE,
-      currency_value: [{ currency_text: 'INR', currency_sign: '₹' }],
+      currency_value: [{ currency_text: 'ARS', currency_sign: '$' }], // SLATT
     };
     const name = String(countryName || '')
       .trim()
@@ -569,7 +569,7 @@ class InstallService {
       currency_text: money.currency_text,
       currency_type: money.currency_type,
       currency_value: money.currency_value,
-      time_zone: (data.register_timezone || '').trim() || 'Asia/Calcutta',
+      time_zone: (data.register_timezone || '').trim() || DEFAULTS.TIME_ZONE, // SLATT
       register: [],
       cashdenom_fields: [],
       printing_address: (data.register_address || '').trim(),

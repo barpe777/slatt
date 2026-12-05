@@ -53,7 +53,7 @@ const LANGUAGES = [
     { code: 'ne', englishName: 'Nepali', name: 'नेपाली', flag: 'np', reviewed: false },
     { code: 'ar', englishName: 'Arabic', name: 'العربية', flag: 'sa', dir: 'rtl', reviewed: false },
     { code: 'fr', englishName: 'French', name: 'Français', flag: 'fr', reviewed: false },
-    { code: 'es', englishName: 'Spanish', name: 'Español', flag: 'es', reviewed: false },
+    { code: 'es', englishName: 'Spanish', name: 'Español', flag: 'ar', reviewed: true },
     { code: 'pt', englishName: 'Portuguese', name: 'Português', flag: 'pt', reviewed: false },
     { code: 'id', englishName: 'Indonesian', name: 'Bahasa Indonesia', flag: 'id', reviewed: false },
     { code: 'th', englishName: 'Thai', name: 'ไทย', flag: 'th', reviewed: false },
@@ -112,7 +112,14 @@ const LANGUAGES = [
 const reviewedOnly = process.env.POSNIC_REVIEWED_LANGUAGES_ONLY === '1';
 
 /* What this build actually offers. */
-const shippedLanguages = LANGUAGES.filter((l) => !reviewedOnly || l.reviewed);
+/* SLATT: solo castellano (primero, es el idioma por defecto) e inglés.
+   SLATT_TODOS_LOS_IDIOMAS=1 vuelve a la lista completa de Posnic. */
+const SLATT_IDIOMAS = ['es', 'en'];
+const todos = process.env.SLATT_TODOS_LOS_IDIOMAS === '1';
+const shippedLanguages = (todos
+    ? LANGUAGES
+    : SLATT_IDIOMAS.map((c) => LANGUAGES.find((l) => l.code === c)).filter(Boolean)
+).filter((l) => !reviewedOnly || l.reviewed);
 
 /* Just the codes this build ships, for everything that only needs the list. */
 const languages = shippedLanguages.map((l) => l.code);

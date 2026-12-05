@@ -31,6 +31,7 @@
  */
 (function () {
     'use strict';
+    return; // SLATT: no se ofrece la app de escritorio de Posnic.
 
     var DOWNLOAD_URL = 'https://web.posnic.com/download.html';
 

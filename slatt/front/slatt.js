@@ -161,6 +161,10 @@
     (local.pestanas_ocultar || []).forEach(function (p) {
       reglas.push("#v-pills-" + p + "-tab");
     });
+    // Tarjetas de Configuración → Funciones que Slatt no usa (restaurante, India, nube de Posnic).
+    (local.funciones_ocultar || []).forEach(function (id) {
+      reglas.push(".module-card:has(#" + id.replace(/[^\w-]/g, "") + ")");
+    });
     // Marca y textos de Posnic que no aplican.
     reglas.push("[data-ask-entry]", "#billing_outlets_open");
     var css = reglas.join(",\n") + " { display: none !important; }";
@@ -187,9 +191,9 @@
   function marca(local) {
     // Posnic re-escribe estos textos al traducir: se vuelven a poner cada vez que cambian.
     function aplicar() {
-      if (document.title !== local.nombre_corto + " - Slatt") {
-        document.title = local.nombre_corto + " - Slatt";
-      }
+      var titulo =
+        local.nombre_corto === "Slatt" ? "Slatt" : local.nombre_corto + " - Slatt";
+      if (document.title !== titulo) document.title = titulo;
       $(".logobar .title_h2").each(function () {
         if (this.textContent.trim() !== local.nombre_corto) {
           this.textContent = local.nombre_corto;

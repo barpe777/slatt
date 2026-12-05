@@ -28,14 +28,33 @@ function localActivoId() {
   return hay[0] || null;
 }
 
+/* Sin ningún local configurado: Slatt neutro, solo con lo de base.json. */
+const LOCAL_NEUTRO = { id: "slatt", nombre: "Slatt", nombre_corto: "Slatt", modulos: [] };
+
 function cargarLocal(id = localActivoId()) {
-  if (!id) return null;
+  if (!id) return conBase({ ...LOCAL_NEUTRO });
   const archivo = path.join(LOCALES, id, "local.json");
   if (!fs.existsSync(archivo))
     throw new Error(`Slatt: no existe el local "${id}" (${archivo})`);
-  const local = JSON.parse(fs.readFileSync(archivo, "utf8"));
+  const local = conBase(JSON.parse(fs.readFileSync(archivo, "utf8")));
   local.id = local.id || id;
   return local;
+}
+
+/* slatt/base.json: lo que vale para todos los comercios (sacar lo de India y de
+   restaurante). Los ajustes del local pisan a los de la base; las listas se suman. */
+function conBase(local) {
+  const archivo = path.join(RAIZ, "base.json");
+  if (!fs.existsSync(archivo)) return local;
+  const base = JSON.parse(fs.readFileSync(archivo, "utf8"));
+  const juntar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+  return {
+    ...local,
+    ajustes_posnic: { ...(base.ajustes_posnic || {}), ...(local.ajustes_posnic || {}) },
+    menu_ocultar: juntar(base.menu_ocultar, local.menu_ocultar),
+    pestanas_ocultar: juntar(base.pestanas_ocultar, local.pestanas_ocultar),
+    funciones_ocultar: juntar(base.funciones_ocultar, local.funciones_ocultar),
+  };
 }
 
 /* Lo que el navegador necesita saber del local: sin nada interno. */
@@ -50,6 +69,7 @@ function localPublico(local) {
     categorias: local.categorias || [],
     menu_ocultar: local.menu_ocultar || [],
     pestanas_ocultar: local.pestanas_ocultar || [],
+    funciones_ocultar: local.funciones_ocultar || [],
     tema: local.tema || null,
     nombre_barra: local.nombre_barra || null,
     inicio: local.inicio || null,
@@ -126,4 +146,4 @@ function montar(app, base) {
   );
 }
 
-module.exports = { montar, cargarLocal, localActivoId };
+module.exports = { montar, cargarLocal, localActivoId, conBase };

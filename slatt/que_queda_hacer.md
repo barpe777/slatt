@@ -17,6 +17,20 @@ slatt/
     pantalla/              pagina.html, pagina.js, pagina.css (+ otras páginas)
 ```
 
+## Marca, idioma y lo que Slatt no usa
+
+- **Marca:** en pantalla dice Slatt (títulos, ícono, logo, menú). El pie y "Acerca de" dicen que
+  Slatt está basado en Posnic POS (AGPL-3.0) y enlazan el código fuente: es obligatorio, no sacarlo.
+  `slatt/front/traducir.js` cambia cualquier "Posnic" que quede suelto en pantalla.
+- **Idioma:** arranca en castellano rioplatense (voseo). Solo se ofrecen castellano e inglés
+  (`SLATT_TODOS_LOS_IDIOMAS=1` al compilar trae todos). Después de traer cambios de Posnic, correr
+  `slatt/herramientas/voseo.py` (ver el encabezado del archivo) y revisar el diff.
+- **`slatt/base.json`:** vale para todos los comercios. Apaga y oculta lo de India (GST, reportes GSTR)
+  y de restaurante (mesas, comandas, mozos, kiosco, pedidos online, delivery), más los servicios de la
+  nube de Posnic. Cada `local.json` suma lo suyo encima. Sin ningún local, Slatt arranca neutro.
+- **Comercio nuevo:** moneda peso argentino, hora de Buenos Aires y pie de ticket "¡Gracias por tu compra!".
+  El ticket ya no imprime "Made with Posnic".
+
 ## Cómo se corre
 
 1. `iniciar-slatt.bat` (o `npm run dev` en la raíz). Abre http://localhost:3000.
