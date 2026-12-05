@@ -9,8 +9,9 @@
  *   slatt/modulos/<nombre>/         módulos propios (api.js + archivos de pantalla)
  *   slatt/front/slatt.js            cargador que corre en el navegador
  *
- * El local activo sale de la variable SLATT_LOCAL (api/.env). Si no está, se usa
- * el único local que haya en slatt/locales.
+ * El local activo sale de la variable SLATT_LOCAL (api/.env o iniciar-slatt.bat <local>).
+ * Si no está, se usa el único local que haya en slatt/locales o, si hay varios, el de
+ * base.json -> "local_por_defecto".
  */
 const fs = require("fs");
 const path = require("path");
@@ -25,7 +26,16 @@ function localActivoId() {
   const hay = fs
     .readdirSync(LOCALES)
     .filter((d) => fs.existsSync(path.join(LOCALES, d, "local.json")));
-  return hay[0] || null;
+  if (hay.length <= 1) return hay[0] || null;
+  // Hay varios comercios y no se eligió ninguno: el de base.json -> "local_por_defecto".
+  const base = path.join(RAIZ, "base.json");
+  const defecto =
+    fs.existsSync(base) && JSON.parse(fs.readFileSync(base, "utf8")).local_por_defecto;
+  const elegido = hay.includes(defecto) ? defecto : hay[0];
+  console.warn(
+    `[slatt] hay ${hay.length} comercios (${hay.join(", ")}) y no se eligió ninguno con SLATT_LOCAL: se usa "${elegido}".`,
+  );
+  return elegido;
 }
 
 /* Sin ningún local configurado: Slatt neutro, solo con lo de base.json. */
@@ -65,6 +75,10 @@ function localPublico(local) {
     nombre: local.nombre,
     nombre_corto: local.nombre_corto || local.nombre,
     logo: local.logo ? `/slatt/locales/${local.id}/${local.logo}` : null,
+    // Logo para la barra de arriba, si el normal no se ve sobre su color.
+    logo_barra: local.logo_barra
+      ? `/slatt/locales/${local.id}/${local.logo_barra}`
+      : null,
     tienda: local.tienda || {},
     modulos: local.modulos || [],
     categorias: local.categorias || [],
@@ -72,6 +86,7 @@ function localPublico(local) {
     pestanas_ocultar: local.pestanas_ocultar || [],
     funciones_ocultar: local.funciones_ocultar || [],
     tema: local.tema || null,
+    colores: local.colores || null,
     nombre_barra: local.nombre_barra || null,
     inicio: local.inicio || null,
     barra: local.barra || [],

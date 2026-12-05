@@ -46,17 +46,26 @@ slatt/
 
 ## Cómo se corre
 
-1. `iniciar-slatt.bat` (o `npm run dev` en la raíz). Abre http://localhost:3000.
-2. El local activo es el de la variable `SLATT_LOCAL` en `api/.env`; si no está, el primero de `slatt/locales`.
-3. Después de cambiar `local.json`: reiniciar el servidor y, como admin, `POST /api/slatt/aplicar`
-   (se puede correr las veces que haga falta, no borra nada).
-4. Cambios en `slatt/front` y `slatt/modulos/*/pantalla` no necesitan compilar; cambios en `frontend/` necesitan `npx gulp build` dentro de `frontend/`.
+1. `iniciar-slatt.bat` (Honeywhale) o `iniciar-slatt.bat <local>` / `iniciar-globaltech.bat`. Abre http://localhost:3000.
+   Se corre un comercio por vez (mismo puerto).
+2. Cada comercio tiene su base: honeywhale usa `PosnicPro` (la de siempre) y los demás `Slatt_<local>`.
+   La primera vez de un comercio nuevo, el .bat pide el usuario y la clave del administrador
+   (`slatt/herramientas/crear-comercio.js`) y lo crea vacío, sin datos de muestra.
+3. El local activo es `SLATT_LOCAL` (lo pone el .bat). Sin `SLATT_LOCAL`: el único local que haya o,
+   si hay varios, `base.json` -> `local_por_defecto` (honeywhale).
+4. La primera vez que entra un administrador (o cuando cambia `local.json`), la pantalla aplica sola
+   la configuración del local (`POST /api/slatt/aplicar`; no borra nada). Se puede volver a correr a mano.
+5. Cambios en `slatt/front` y `slatt/modulos/*/pantalla` no necesitan compilar; cambios en `frontend/` necesitan `npx gulp build` dentro de `frontend/`.
 
 ## Local nuevo
 
-1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` y editar `local.json` (sin la carpeta `migracion`).
+1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` (sin la carpeta `migracion`) y editar `local.json`:
+   nombre, logo (`logo`, y `logo_barra` si el logo no se ve sobre el color de la barra) y `colores`
+   (ver `slatt/front/tema.js`; sin `colores` queda con los de Honey Whale).
 2. Si necesita algo que Posnic no tiene, crear `slatt/modulos/<modulo>/` y sumarlo a `"modulos"`.
-3. `SLATT_LOCAL=<nuevo>` en `api/.env`, instalar la tienda (pantalla de instalación de Posnic) y correr `aplicar`.
+3. `iniciar-slatt.bat <nuevo>`: la primera vez pide el usuario administrador.
+
+Ejemplo: `slatt/locales/globaltech` (mismas reglas que Honeywhale, vacío, violeta, blanco y azul).
 
 ## Esquema (lo pedido → dónde está en Posnic/Slatt)
 

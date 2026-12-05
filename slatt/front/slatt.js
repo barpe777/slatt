@@ -328,6 +328,28 @@
     }
   }
 
+  /* Comercio recién creado o local.json cambiado: al entrar un admin se aplica solo. */
+  function aplicarSiFalta(local) {
+    if (!local || local.id === "slatt") return;
+    Slatt.api("GET", "slatt/aplicar/estado")
+      .then(function (e) {
+        if (!e || e.al_dia || !e.admin) return;
+        return Slatt.api("POST", "slatt/aplicar", {}).then(function () {
+          Slatt.aviso(
+            "success",
+            "Se aplicó la configuración de " + local.nombre_corto + ".",
+          );
+          // Los ajustes nuevos (funciones, formas de pago) se leen al cargar.
+          setTimeout(function () {
+            location.reload();
+          }, 1500);
+        });
+      })
+      .catch(function (err) {
+        console.error("[slatt] no pude aplicar la configuración", err);
+      });
+  }
+
   function iniciar() {
     ajustesComunes();
     // Posnic arma algunas partes después de cargar: se vuelve a aplicar por las dudas.
@@ -354,6 +376,7 @@
             return Promise.all((local.modulos || []).map(cargarModulo));
           })
           .then(function () {
+            aplicarSiFalta(local);
             Slatt._listo.splice(0).forEach(function (fn) {
               fn(local);
             });

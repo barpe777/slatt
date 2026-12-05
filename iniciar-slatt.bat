@@ -4,9 +4,22 @@ chcp 65001 >nul
 title Slatt - servidor local
 cd /d "%~dp0"
 
+rem Qué comercio arranca: iniciar-slatt.bat globaltech  (sin nada: honeywhale).
+rem Cada comercio tiene su propia base: honeywhale usa PosnicPro (la de siempre),
+rem los demás Slatt_<comercio>. Los datos no se mezclan.
+set "SLATT_LOCAL=%~1"
+if "%SLATT_LOCAL%"=="" set "SLATT_LOCAL=honeywhale"
+if not exist "slatt\locales\%SLATT_LOCAL%\local.json" (
+  echo  [ERROR] No existe el comercio "%SLATT_LOCAL%" ^(falta slatt\locales\%SLATT_LOCAL%\local.json^)
+  pause
+  exit /b 1
+)
+if /i not "%SLATT_LOCAL%"=="honeywhale" set "MONGODB_URI=mongodb://127.0.0.1:47017/Slatt_%SLATT_LOCAL%"
+title Slatt - %SLATT_LOCAL%
+
 echo.
 echo  ===========================================
-echo    Slatt - iniciando servidor local
+echo    Slatt - iniciando servidor local: %SLATT_LOCAL%
 echo  ===========================================
 echo.
 
@@ -43,6 +56,12 @@ if not exist "mongodb\bin\mongod.exe" (
   echo  Descargando MongoDB 7.0.14 desde mongodb.org ^(unos 600 MB, solo la primera vez^)...
   powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $z=Join-Path $env:TEMP 'mongodb-7.0.14.zip'; $t=Join-Path $env:TEMP 'mongodb-x'; Invoke-WebRequest -Uri 'https://fastdl.mongodb.org/windows/mongodb-windows-x86_64-7.0.14.zip' -OutFile $z -ErrorAction Stop; Expand-Archive $z $t -Force; New-Item -ItemType Directory -Force 'mongodb\bin' | Out-Null; Copy-Item (Join-Path $t 'mongodb-win32-x86_64-windows-7.0.14\bin\*') 'mongodb\bin' -Recurse -Force; Remove-Item $t -Recurse -Force; Remove-Item $z -Force"
   if not exist "mongodb\bin\mongod.exe" goto :fallo
+)
+
+rem La primera vez de un comercio nuevo: crea su base y pide el usuario administrador.
+if /i not "%SLATT_LOCAL%"=="honeywhale" (
+  call node slatt\herramientas\crear-comercio.js %SLATT_LOCAL%
+  if errorlevel 1 goto :fallo
 )
 
 echo.

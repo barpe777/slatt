@@ -8,14 +8,14 @@
   font-weight: 700;
   text-align: center;
   padding-bottom: 10px;
-  border-bottom: 3px solid #ffd418;
+  border-bottom: 3px solid var(--sl-acento, #ffd418);
   margin-bottom: 20px;
 }
 .mq-caja {
   background: #fff;
-  border: 2px solid #141414;
+  border: 2px solid var(--sl-oscuro, #141414);
   border-radius: 10px;
-  box-shadow: 3px 3px 0 #141414;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
   padding: 16px;
 }
 .mq-intro {
@@ -62,7 +62,7 @@
 .mq-msj {
   background: #fff;
   border: 1px solid #d1d5db;
-  border-left: 5px solid #ffd418;
+  border-left: 5px solid var(--sl-acento, #ffd418);
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: 10px;
@@ -91,7 +91,7 @@
   display: inline-block;
   padding: 1px 8px;
   border-radius: 10px;
-  background: #fff7d1;
+  background: var(--sl-acento-claro, #fff7d1);
   color: #141414;
   font-weight: 700;
 }

@@ -8,10 +8,10 @@
   margin: 0 0 14px;
   padding: 14px 16px;
   background: #fff;
-  border: 2px solid #141414;
-  border-left: 8px solid #ffd418;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-left: 8px solid var(--sl-acento, #ffd418);
   border-radius: 10px;
-  box-shadow: 3px 3px 0 #141414;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
 }
 .cv-caja.cv-falta {
   border-left-color: #f97316;
@@ -53,7 +53,7 @@
   color: #141414;
   height: 48px;
   font-size: 17px;
-  border: 2px solid #141414;
+  border: 2px solid var(--sl-oscuro, #141414);
   border-radius: 8px;
 }
 .cv-btn-nuevo {
@@ -72,7 +72,7 @@
   max-height: 50vh;
   overflow: auto;
   background: #fff;
-  border: 2px solid #141414;
+  border: 2px solid var(--sl-oscuro, #141414);
   border-radius: 8px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
@@ -93,7 +93,7 @@
 .cv-resultado:hover,
 .cv-resultado:focus,
 .cv-resultado.cv-marcado {
-  background: #fff6d1;
+  background: var(--sl-acento-claro, #fff7d1);
   outline: none;
 }
 .cv-resultado small {
@@ -167,7 +167,7 @@
   width: min(680px, 94vw);
   padding: 20px 22px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-  border-top: 6px solid #ffd418;
+  border-top: 6px solid var(--sl-acento, #ffd418);
 }
 .cv-ventana label {
   display: block;

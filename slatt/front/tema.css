@@ -4,7 +4,8 @@
  * de botones grandes. Se activa con "tema": "simple" en local.json.
  */
 :root {
-  /* Colores de Honey Whale: miel, negro y blanco. */
+  /* Colores por defecto (los de Honey Whale: miel, negro y blanco).
+     Cada local puede cambiarlos con "colores" en local.json (ver tema.js). */
   --sl-miel: #ffd418;
   --sl-miel-fuerte: #f5b800;
   --sl-miel-claro: #fff7d1;
@@ -14,11 +15,21 @@
   --sl-gris: #fafaf7;
   --sl-borde: #ece8da;
   --sl-texto: #1a1a1a;
-  /* Lo usan las reglas de abajo con nombres viejos. */
-  --sl-oscuro: var(--sl-negro);
+  --sl-enlace: #8a6400;
+  /* Para qué se usa cada color (esto es lo que cambia un local). */
+  --sl-oscuro: var(--sl-negro); /* bordes, sombras, encabezados de tablas, botones */
   --sl-oscuro-2: var(--sl-negro-2);
-  --sl-acento: var(--sl-miel);
+  --sl-sobre-oscuro: var(--sl-miel); /* letras sobre lo oscuro */
+  --sl-acento: var(--sl-miel); /* resaltados, botón al pasar el mouse, líneas */
+  --sl-acento-fuerte: var(--sl-miel-fuerte);
   --sl-acento-claro: var(--sl-miel-claro);
+  --sl-sobre-acento: var(--sl-negro); /* letras sobre el acento */
+  --sl-fondo: var(--sl-miel-suave);
+  --sl-barra: var(--sl-miel); /* barra de arriba */
+  --sl-sobre-barra: var(--sl-negro);
+  --sl-raya-1: var(--sl-negro); /* rayas abajo de la barra */
+  --sl-raya-2: var(--sl-miel);
+  --sl-foco: rgba(255, 212, 24, 0.35);
 }
 
 /* ---- Lo de Posnic que no se usa con este tema ---- */
@@ -65,8 +76,8 @@ body.slatt-simple .rightbar {
   flex-wrap: wrap;
   gap: 8px 18px;
   padding: 8px 18px 12px;
-  background: var(--sl-miel);
-  color: var(--sl-negro);
+  background: var(--sl-barra);
+  color: var(--sl-sobre-barra);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 /* Rayas de abeja abajo de la barra */
@@ -79,15 +90,15 @@ body.slatt-simple .rightbar {
   height: 5px;
   background: repeating-linear-gradient(
     -45deg,
-    var(--sl-negro) 0 12px,
-    var(--sl-miel) 12px 24px
+    var(--sl-raya-1) 0 12px,
+    var(--sl-raya-2) 12px 24px
   );
 }
 #slatt_barra .sb-marca {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--sl-negro);
+  color: var(--sl-sobre-barra);
   text-decoration: none;
 }
 #slatt_barra .sb-logo {
@@ -112,9 +123,9 @@ body.slatt-simple .rightbar {
   display: inline-block;
   padding: 6px 16px;
   border-radius: 999px;
-  border: 2px solid var(--sl-negro);
+  border: 2px solid var(--sl-sobre-barra);
   background: transparent;
-  color: var(--sl-negro);
+  color: var(--sl-sobre-barra);
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -124,12 +135,12 @@ body.slatt-simple .rightbar {
     color 0.12s;
 }
 #slatt_barra .sb-pestana:hover {
-  background: rgba(255, 255, 255, 0.55);
-  color: var(--sl-negro);
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--sl-sobre-barra);
 }
 #slatt_barra .sb-pestana.activa {
-  background: var(--sl-negro);
-  color: var(--sl-miel);
+  background: var(--sl-sobre-barra);
+  color: var(--sl-barra);
 }
 #slatt_barra .sb-usuario {
   font-size: 13px;
@@ -141,8 +152,8 @@ body.slatt-simple .rightbar {
   margin-right: 6px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--sl-negro);
-  color: #fff;
+  background: var(--sl-sobre-barra);
+  color: var(--sl-barra);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -172,28 +183,28 @@ body.slatt-simple .rightbar {
   display: block;
   padding: 13px 12px;
   background: #fff;
-  border: 2px solid var(--sl-negro);
+  border: 2px solid var(--sl-oscuro);
   border-radius: 10px;
   text-align: center;
   color: var(--sl-texto);
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
-  box-shadow: 3px 3px 0 var(--sl-negro);
+  box-shadow: 3px 3px 0 var(--sl-oscuro);
   transition:
     transform 0.08s,
     box-shadow 0.08s,
     background 0.08s;
 }
 .slatt-menu-pagina .sm-boton:hover {
-  background: var(--sl-miel);
-  color: var(--sl-negro);
+  background: var(--sl-acento);
+  color: var(--sl-sobre-acento);
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--sl-negro);
+  box-shadow: 4px 4px 0 var(--sl-oscuro);
 }
 .slatt-menu-pagina .sm-boton:active {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--sl-negro);
+  box-shadow: 1px 1px 0 var(--sl-oscuro);
 }
 
 /* Pie fijo abajo de todo (versión y avisos de licencia de Posnic). */
@@ -206,17 +217,17 @@ body.slatt-simple .posnic-app-footer {
   margin: 0 !important;
   padding: 6px 12px !important;
   text-align: center;
-  background: var(--sl-negro) !important;
+  background: var(--sl-oscuro) !important;
   color: #ddd !important;
   font-size: 12px;
-  border-top: 3px solid var(--sl-miel);
+  border-top: 3px solid var(--sl-acento);
 }
 body.slatt-simple .posnic-app-footer,
 body.slatt-simple .posnic-app-footer * {
   color: #ddd !important;
 }
 body.slatt-simple .posnic-app-footer a {
-  color: var(--sl-miel) !important;
+  color: var(--sl-sobre-oscuro) !important;
 }
 body.slatt-simple .rightbar {
   padding-bottom: 44px !important;
@@ -224,51 +235,51 @@ body.slatt-simple .rightbar {
 
 /* ---- Pantallas de Posnic, con los colores del local ---- */
 body.slatt-simple {
-  background: var(--sl-miel-suave);
+  background: var(--sl-fondo);
 }
 /* Los colores del tema de Posnic, cambiados por los del local. */
 body.slatt-simple {
-  --theme-primary-color: #141414;
-  --theme-primary-hover: #2a2a2a;
-  --theme-primary: #141414;
-  --theme-info-color: #8a6400;
-  --theme-btn-primary-bg: #141414;
-  --theme-btn-primary-text: #ffd418;
-  --theme-menu-active-bg: #141414;
-  --theme-menu-active-text: #ffd418;
-  --theme-body-bg: #fffbea;
-  --theme-border-color: #ece8da;
-  --theme-table-row-hover: #fff7d1;
+  --theme-primary-color: var(--sl-oscuro);
+  --theme-primary-hover: var(--sl-oscuro-2);
+  --theme-primary: var(--sl-oscuro);
+  --theme-info-color: var(--sl-enlace);
+  --theme-btn-primary-bg: var(--sl-oscuro);
+  --theme-btn-primary-text: var(--sl-sobre-oscuro);
+  --theme-menu-active-bg: var(--sl-oscuro);
+  --theme-menu-active-text: var(--sl-sobre-oscuro);
+  --theme-body-bg: var(--sl-fondo);
+  --theme-border-color: var(--sl-borde);
+  --theme-table-row-hover: var(--sl-acento-claro);
 }
 body.slatt-simple .btn-primary,
 body.slatt-simple .btn-primary:not(:disabled):not(.disabled):active {
-  background-color: var(--sl-negro) !important;
-  border-color: var(--sl-negro) !important;
-  color: var(--sl-miel) !important;
+  background-color: var(--sl-oscuro) !important;
+  border-color: var(--sl-oscuro) !important;
+  color: var(--sl-sobre-oscuro) !important;
   font-weight: 600;
 }
 body.slatt-simple .btn-primary:hover,
 body.slatt-simple .btn-primary:focus {
-  background-color: var(--sl-miel) !important;
-  border-color: var(--sl-negro) !important;
-  color: var(--sl-negro) !important;
+  background-color: var(--sl-acento) !important;
+  border-color: var(--sl-oscuro) !important;
+  color: var(--sl-sobre-acento) !important;
 }
 body.slatt-simple .btn-outline-primary {
-  border-color: var(--sl-negro) !important;
-  color: var(--sl-negro) !important;
+  border-color: var(--sl-oscuro) !important;
+  color: var(--sl-oscuro) !important;
 }
 body.slatt-simple .btn-outline-primary:hover {
-  background-color: var(--sl-miel) !important;
-  border-color: var(--sl-negro) !important;
-  color: var(--sl-negro) !important;
+  background-color: var(--sl-acento) !important;
+  border-color: var(--sl-oscuro) !important;
+  color: var(--sl-sobre-acento) !important;
 }
 body.slatt-simple .price,
 body.slatt-simple .price-text-color {
-  color: var(--sl-negro) !important;
+  color: var(--sl-oscuro) !important;
   font-weight: 700;
 }
 body.slatt-simple a:not(.btn):not(.sb-pestana):not(.sm-boton):not(.sb-marca) {
-  color: #8a6400;
+  color: var(--sl-enlace);
 }
 body.slatt-simple .page-title {
   font-weight: 800;
@@ -281,20 +292,20 @@ body.slatt-simple .card {
 }
 body.slatt-simple .table thead th,
 body.slatt-simple .table thead th * {
-  background-color: var(--sl-negro);
-  color: var(--sl-miel) !important;
+  background-color: var(--sl-oscuro);
+  color: var(--sl-sobre-oscuro) !important;
 }
 body.slatt-simple .form-control:focus {
-  border-color: var(--sl-miel-fuerte);
-  box-shadow: 0 0 0 0.2rem rgba(255, 212, 24, 0.35);
+  border-color: var(--sl-acento-fuerte);
+  box-shadow: 0 0 0 0.2rem var(--sl-foco);
 }
 body.slatt-simple .badge-primary,
 body.slatt-simple .bg-primary {
-  background-color: var(--sl-negro) !important;
-  color: var(--sl-miel) !important;
+  background-color: var(--sl-oscuro) !important;
+  color: var(--sl-sobre-oscuro) !important;
 }
 body.slatt-simple .text-primary {
-  color: #8a6400 !important;
+  color: var(--sl-enlace) !important;
 }
 
 /* La venta vacía: sin el dibujo del chanchito. */
@@ -303,5 +314,5 @@ body.slatt-simple .sales-cart-image {
 }
 html:has(body.slatt-simple),
 body.slatt-simple .rightbar {
-  background: var(--sl-miel-suave) !important;
+  background: var(--sl-fondo) !important;
 }

@@ -1,0 +1,338 @@
+{
+  "id": "globaltech",
+  "nombre": "Global Tech",
+  "nombre_corto": "Globaltech",
+  "rubro": "Mismo rubro que Honeywhale (vehículos eléctricos y accesorios), con otros productos",
+  "logo": "icono.svg",
+  "logo_barra": "icono-claro.svg",
+  "tienda": {
+    "direccion": "",
+    "telefono": ""
+  },
+  "moneda": "ARS",
+  "zona_horaria": "America/Argentina/Buenos_Aires",
+  "modulos": [
+    "garantias",
+    "cliente_venta",
+    "importar_articulos",
+    "venta_simple",
+    "personalizacion",
+    "mejoras"
+  ],
+  "tema": "simple",
+  "colores": {
+    "barra": "#5b21b6",
+    "sobre_barra": "#ffffff",
+    "oscuro": "#3b0f8c",
+    "oscuro_2": "#4c1d95",
+    "sobre_oscuro": "#ffffff",
+    "acento": "#2563eb",
+    "acento_fuerte": "#1d4ed8",
+    "acento_claro": "#e0e7ff",
+    "sobre_acento": "#ffffff",
+    "fondo": "#f7f5ff",
+    "borde": "#e4defa",
+    "texto": "#1e1b2e",
+    "enlace": "#2563eb",
+    "raya_1": "#2563eb",
+    "raya_2": "#ffffff",
+    "foco": "rgba(37, 99, 235, 0.3)"
+  },
+  "nombre_barra": "Global Tech",
+  "inicio": "sales/new",
+  "barra": [
+    {
+      "id": "abm",
+      "texto": "ABM",
+      "botones": [
+        {
+          "texto": "Artículos",
+          "ir": "items"
+        },
+        {
+          "texto": "Actualizar precios, costos y stock (Excel)",
+          "ir": "importar_articulos",
+          "solo_admin": true
+        },
+        {
+          "texto": "Categorías",
+          "ir": "categories"
+        },
+        {
+          "texto": "Clientes",
+          "ir": "customers"
+        },
+        {
+          "texto": "Movimientos de stock",
+          "ir": "stocklogs"
+        },
+        {
+          "texto": "Usuarios",
+          "ir": "users",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "ventas",
+      "texto": "Ventas",
+      "ir": "sales/new"
+    },
+    {
+      "id": "caja",
+      "texto": "Caja",
+      "botones": [
+        {
+          "texto": "Abrir / cerrar caja",
+          "ir": "settings/cashregister"
+        },
+        {
+          "texto": "Listado de ventas",
+          "ir": "sales"
+        },
+        {
+          "texto": "Cuenta corriente",
+          "ir": "customerreport"
+        },
+        {
+          "texto": "Reporte de ventas",
+          "ir": "quickreport",
+          "solo_admin": true
+        },
+        {
+          "texto": "Reporte de dinero",
+          "ir": "paymentreport",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "garantias",
+      "texto": "Garantías",
+      "ir": "garantias"
+    },
+    {
+      "id": "config",
+      "texto": "Config.",
+      "titulo": "Configuración",
+      "botones": [
+        {
+          "texto": "Tamaño de letras",
+          "ir": "personalizacion"
+        },
+        {
+          "texto": "Mejoras y quejas",
+          "ir": "mejoras"
+        },
+        {
+          "texto": "Datos del local",
+          "ir": "settings/general",
+          "solo_admin": true
+        },
+        {
+          "texto": "Funciones",
+          "ir": "settings/modules",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "salir",
+      "texto": "Salir",
+      "accion": "salir"
+    }
+  ],
+  "categorias": [
+    "Monopatín eléctrico",
+    "Bicicleta eléctrica",
+    "Moto eléctrica",
+    "Triciclo eléctrico",
+    "Accesorio",
+    "Otro"
+  ],
+  "formas_de_pago": [
+    "Efectivo",
+    "Crédito",
+    "Débito",
+    "MercadoPago",
+    "Transferencia"
+  ],
+  "ajustes_posnic": {
+    "stock_management": true,
+    "stock_management_log": true,
+    "cash_register_enable": true,
+    "module_credit_enable": true,
+    "module_tax_enable": false,
+    "module_cashbook_enable": false,
+    "module_channels_enable": false,
+    "module_captain_enable": false,
+    "module_delivery_partners_enable": false,
+    "module_demo_data_enable": false,
+    "module_kiosk_enable": false,
+    "module_marketing_enable": false,
+    "module_messaging_enable": false,
+    "module_online_ordering_enable": false,
+    "module_recyclebin_enable": false,
+    "module_webshop_enable": false,
+    "module_themes_enable": false,
+    "module_billing_outlets_enable": false,
+    "quotes_enable": false,
+    "invoices_enable": false,
+    "staff_shifts_enable": false,
+    "table_options": "disable",
+    "ask_posnic_enabled": false
+  },
+  "menu_ocultar": [
+    "askposnic",
+    "kot_v2",
+    "onlineorders",
+    "invoices",
+    "quotes",
+    "purchaseorders",
+    "receivingreport",
+    "suppliers",
+    "variants",
+    "units",
+    "pricesettings",
+    "inventorycounts",
+    "expiryreport",
+    "customercategory",
+    "extensions",
+    "branches",
+    "billingoutlets",
+    "gstrOne",
+    "gstrTwo",
+    "gstrTwob",
+    "gstrThree",
+    "gstrNine",
+    "settings/ai",
+    "settings/branchpayments",
+    "settings/captainapp",
+    "settings/cashbook",
+    "settings/cloudsync",
+    "settings/deliverypartners",
+    "settings/demodata",
+    "settings/integrations",
+    "settings/kioskmachine",
+    "settings/marketingmodule",
+    "settings/messagingmodule",
+    "settings/mobilepos",
+    "settings/onlineordering",
+    "settings/quotes",
+    "settings/invoices",
+    "settings/recyclebin",
+    "settings/tableorder",
+    "settings/taxmodule",
+    "settings/theme",
+    "settings/webshop",
+    "settings/workforce",
+    "settings/updates"
+  ],
+  "pestanas_ocultar": [
+    "purchase"
+  ],
+  "roles": [
+    {
+      "nombre": "Vendedor",
+      "clave": "vendedor",
+      "descripcion": "Atiende el mostrador: vende, carga clientes y cobra cuentas corrientes. No ve costos ni usuarios.",
+      "access": {
+        "dashboard": {
+          "read": true,
+          "financials": false
+        },
+        "sales": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "customer": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "item": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "category": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "report": {
+          "read": false
+        },
+        "user": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "receiving": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "supplier": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "expense": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "branch": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      }
+    }
+  ],
+  "garantias": {
+    "meses": 6,
+    "condiciones": [
+      [
+        "Plazo y cobertura",
+        "si",
+        [
+          "6 meses desde la entrega efectiva.",
+          "La garantía cubre defectos de fabricación de motor y batería."
+        ]
+      ],
+      [
+        "Desgaste y daños por causas externas",
+        "no",
+        [
+          "El desgaste normal por uso queda fuera de cobertura.",
+          "Los daños por golpes, sobrecarga y agua por encima de los límites del modelo, cargadores incompatibles.",
+          "Modificaciones o falta de mantenimiento quedan fuera de cobertura."
+        ]
+      ],
+      [
+        "Uso y mantenimiento",
+        "si",
+        [
+          "Seguí el manual del modelo para armado, carga y mantenimiento.",
+          "Usá el cargador original o uno aprobado por el fabricante.",
+          "Respetá los límites de carga y de exposición al agua indicados en el manual."
+        ]
+      ],
+      [
+        "Cómo pedir asistencia",
+        "punto",
+        [
+          "Contactanos en el local.",
+          "Indicá el modelo y la falla.",
+          "Tené a mano el certificado de garantía."
+        ]
+      ]
+    ]
+  },
+  "cajas": [
+    "Caja 1"
+  ]
+}

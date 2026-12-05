@@ -13,7 +13,15 @@
  *                         (Efectivo y Tarjeta son las "Cash"/"Card" de Posnic)
  *   3. categorias      -> crea las que falten
  *   4. roles           -> crea o actualiza los roles del local (ej. Vendedor)
+ *
+ *   GET /api/slatt/aplicar/estado   ¿ya se aplicó esta versión de local.json?
+ *
+ * Cuando entra un administrador y local.json es nuevo o cambió, la pantalla lo aplica
+ * sola (slatt/front/slatt.js), así un comercio recién creado queda configurado.
+ * Lo aplicado se anota en la colección "slatt_estado" (huella de local.json).
  */
+
+const crypto = require("crypto");
 
 /* Posnic usa estos dos valores internamente (el cierre de caja busca 'Cash'), así que
    no se renombran: se muestran traducidos en pantalla. */
@@ -28,6 +36,32 @@ module.exports = function aplicarLocal({
 }) {
   const router = express.Router();
   router.use(protect);
+
+  // Huella de la configuración que se aplica: si cambia local.json (o base.json), cambia.
+  const huella = crypto
+    .createHash("sha1")
+    .update(
+      JSON.stringify([
+        local.ajustes_posnic,
+        local.formas_de_pago,
+        local.categorias,
+        local.roles,
+        local.cajas,
+      ]),
+    )
+    .digest("hex");
+  const estado = async () =>
+    (await BaseModel.getDb()).collection("slatt_estado");
+
+  router.get("/estado", async (req, res) => {
+    const u = req.user || {};
+    const admin = ["super_admin", "admin"].includes(u.usertype);
+    const e = await (await estado()).findOne({ _id: "aplicar:" + local.id });
+    res.json({
+      type: "success",
+      data: { al_dia: !!(e && e.huella === huella), admin },
+    });
+  });
 
   router.post("/", async (req, res) => {
     const u = req.user || {};
@@ -60,7 +94,13 @@ module.exports = function aplicarLocal({
       const hecho = [];
 
       // 1. Ajustes de Posnic
-      const ajustes = { ...(local.ajustes_posnic || {}), first_run_done: true };
+      // first_run_decided: la bienvenida de Posnic ya no aparece (su "Ahora no" carga
+      // productos y ventas de muestra, y un comercio de Slatt arranca vacío).
+      const ajustes = {
+        ...(local.ajustes_posnic || {}),
+        first_run_done: true,
+        first_run_decided: true,
+      };
       if (local.zona_horaria) ajustes.time_zone = local.zona_horaria;
       if (local.nombre_corto) ajustes.branch_name = local.nombre_corto;
       await db
@@ -200,6 +240,11 @@ module.exports = function aplicarLocal({
           `roles: ${(local.roles || []).map((r) => r.nombre).join(", ")}`,
         );
 
+      await (await estado()).updateOne(
+        { _id: "aplicar:" + local.id },
+        { $set: { huella, fecha: ahora, por: u.username } },
+        { upsert: true },
+      );
       res.json({
         type: "success",
         message: `Configuración de ${local.nombre} aplicada: ${hecho.join(", ")}.`,
