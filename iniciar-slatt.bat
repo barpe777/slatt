@@ -4,22 +4,21 @@ chcp 65001 >nul
 title Slatt - servidor local
 cd /d "%~dp0"
 
-rem Qué comercio arranca: iniciar-slatt.bat globaltech  (sin nada: honeywhale).
-rem Cada comercio tiene su propia base: honeywhale usa PosnicPro (la de siempre),
-rem los demás Slatt_<comercio>. Los datos no se mezclan.
-set "SLATT_LOCAL=%~1"
-if "%SLATT_LOCAL%"=="" set "SLATT_LOCAL=honeywhale"
-if not exist "slatt\locales\%SLATT_LOCAL%\local.json" (
-  echo  [ERROR] No existe el comercio "%SLATT_LOCAL%" ^(falta slatt\locales\%SLATT_LOCAL%\local.json^)
+rem Sin nada arrancan TODOS los comercios a la vez y en el login se elige en
+rem cuál entrar. Con un nombre (iniciar-slatt.bat globaltech) arranca solo ese.
+rem Cada comercio tiene su propia base (honeywhale: PosnicPro, la de siempre;
+rem los demás: Slatt_<comercio>). Los datos no se mezclan.
+set "SLATT_SOLO=%~1"
+if not "%SLATT_SOLO%"=="" if not exist "slatt\locales\%SLATT_SOLO%\local.json" (
+  echo  [ERROR] No existe el comercio "%SLATT_SOLO%" ^(falta slatt\locales\%SLATT_SOLO%\local.json^)
   pause
   exit /b 1
 )
-if /i not "%SLATT_LOCAL%"=="honeywhale" set "MONGODB_URI=mongodb://127.0.0.1:47017/Slatt_%SLATT_LOCAL%"
-title Slatt - %SLATT_LOCAL%
+if "%SLATT_SOLO%"=="" (title Slatt - todos los comercios) else (title Slatt - %SLATT_SOLO%)
 
 echo.
 echo  ===========================================
-echo    Slatt - iniciando servidor local: %SLATT_LOCAL%
+echo    Slatt - iniciando servidor local %SLATT_SOLO%
 echo  ===========================================
 echo.
 
@@ -58,20 +57,14 @@ if not exist "mongodb\bin\mongod.exe" (
   if not exist "mongodb\bin\mongod.exe" goto :fallo
 )
 
-rem La primera vez de un comercio nuevo: crea su base y pide el usuario administrador.
-if /i not "%SLATT_LOCAL%"=="honeywhale" (
-  call node slatt\herramientas\crear-comercio.js %SLATT_LOCAL%
-  if errorlevel 1 goto :fallo
-)
-
 echo.
-echo  Arrancando base de datos + API. Cuando diga que esta escuchando,
-echo  se abre solo http://localhost:3000/public/login.html en el navegador.
-echo  Para apagar el servidor: Ctrl+C en esta ventana.
+echo  Arrancando base de datos + comercios. Cuando esten listos se abre solo
+echo  el navegador en la pantalla de login, donde se elige el comercio.
+echo  Para apagar todo: Ctrl+C en esta ventana.
 echo.
 
-start "" cmd /c "timeout /t 30 >nul & start http://localhost:3000/public/login.html"
-call npm run dev
+rem La primera vez de un comercio nuevo pide el usuario administrador.
+call node slatt\herramientas\iniciar-locales.js %SLATT_SOLO%
 goto :eof
 
 :fallo

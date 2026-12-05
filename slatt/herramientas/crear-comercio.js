@@ -34,13 +34,14 @@ const archivo = path.join(RAIZ, "slatt", "locales", local, "local.json");
 if (!fs.existsSync(archivo)) salir(`No existe slatt/locales/${local}/local.json`);
 const datosLocal = JSON.parse(fs.readFileSync(archivo, "utf8"));
 
-// La misma base que usa iniciar-slatt.bat (puerto de MongoDB de npm run dev).
+// La misma base que usa iniciar-slatt.bat (slatt/herramientas/iniciar-locales.js) (puerto de MongoDB de npm run dev).
 require(path.join(API, "node_modules", "dotenv")).config({
   path: path.join(API, ".env"),
   quiet: true,
 });
 const puerto = process.env.POSNIC_MONGO_PORT || "47017";
-const base = local === "honeywhale" ? "PosnicPro" : "Slatt_" + local.replace(/-/g, "_");
+// local.json -> "base" (honeywhale: PosnicPro, la de siempre); si no, Slatt_<local>.
+const base = datosLocal.base || "Slatt_" + local.replace(/-/g, "_");
 process.env.MONGODB_URI =
   process.env.SLATT_MONGODB_URI || `mongodb://127.0.0.1:${puerto}/${base}`;
 process.chdir(API);
