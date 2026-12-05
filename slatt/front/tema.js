@@ -140,9 +140,12 @@
   }
 
   /* Una página de menú por cada pestaña con botones: PosnicPro.<id>.showDataTablePage */
-  /* Con varios comercios: un selector en la barra para pasar a otro. Lleva al
+  /* Con varios comercios: un selector en la barra para pasar a otro (solo para
+     el administrador; los empleados no lo ven). Lleva al
      login del otro comercio (si ya tenés sesión ahí, entra directo). */
   function ponerCambioDeLocal(div, local) {
+    // Solo el administrador pasa de un local a otro desde adentro.
+    if (!esAdmin()) return;
     fetch("/api/slatt/locales", { credentials: "same-origin" })
       .then(function (r) {
         return r.ok ? r.json() : null;
