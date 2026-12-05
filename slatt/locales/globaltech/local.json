@@ -18,6 +18,7 @@
     "cliente_venta",
     "importar_articulos",
     "venta_simple",
+    "carga_por_codigo",
     "personalizacion",
     "mejoras"
   ],
