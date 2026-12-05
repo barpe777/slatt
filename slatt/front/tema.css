@@ -247,9 +247,6 @@ body.slatt-simple .posnic-app-footer * {
 body.slatt-simple .posnic-app-footer a {
   color: var(--sl-sobre-oscuro) !important;
 }
-body.slatt-simple .rightbar {
-  padding-bottom: 44px !important;
-}
 
 /* ---- Pantallas de Posnic, con los colores del local ---- */
 body.slatt-simple {
