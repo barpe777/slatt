@@ -54,7 +54,7 @@ test('explicit configured zero rate is valid, but stale quotes are rejected', as
     )
   ).rejects.toThrow(/changed/);
 });
-test.each([0, -1, Infinity, 'bad', 1000001])(
+test.each([0, -1, Infinity, 'bad', 1000000001])(
   'rejects invalid entered amount %s',
   async (amount) => {
     await expect(applyDefaultTax({ items_selling_price: amount }, context)).rejects.toThrow(

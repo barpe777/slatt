@@ -1,4 +1,5 @@
 'use strict';
+const { MAX_UNIT_PRICE } = require('../constants/price-limits');
 const { ObjectId } = require('mongodb');
 const BaseModel = require('../models/base.model');
 const SettingsRepository = require('../repositories/settings.repository');
@@ -44,7 +45,7 @@ function validate(input) {
       seen.has(id) ||
       !Number.isFinite(price) ||
       price < 0 ||
-      price > 1000000
+      price > MAX_UNIT_PRICE
     )
       fail('Invalid or duplicate item price.');
     seen.add(id);
