@@ -1,0 +1,52 @@
+/* SLATT - selector de comercio en el login (slatt/front/login.js). */
+#slatt_elegir_local {
+  margin: 8px 0 4px;
+  text-align: left;
+}
+#slatt_elegir_local .sel-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-bottom: 8px;
+}
+#slatt_elegir_local .sel-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#slatt_elegir_local .sel-local {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid #e3e3e8;
+  border-radius: 10px;
+  background: #fff;
+  color: #2b2b2b;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+#slatt_elegir_local .sel-local:hover {
+  border-color: #8b5cf6;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+#slatt_elegir_local .sel-local.actual {
+  border-color: #6d28d9;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+  cursor: default;
+}
+#slatt_elegir_local .sel-local.actual::after {
+  content: "✓";
+  margin-left: auto;
+  color: #6d28d9;
+}
+#slatt_elegir_local .sel-local img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 6px;
+}

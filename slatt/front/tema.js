@@ -103,6 +103,7 @@
       "</div>";
     div.innerHTML = html;
     document.body.appendChild(div);
+    ponerCambioDeLocal(div, local);
 
     // La barra queda fija arriba: la página deja lugar según lo que mida
     // (con la ventana angosta las pestañas bajan a otra línea).
@@ -139,6 +140,34 @@
   }
 
   /* Una página de menú por cada pestaña con botones: PosnicPro.<id>.showDataTablePage */
+  /* Con varios comercios: un selector en la barra para pasar a otro. Lleva al
+     login del otro comercio (si ya tenés sesión ahí, entra directo). */
+  function ponerCambioDeLocal(div, local) {
+    fetch("/api/slatt/locales", { credentials: "same-origin" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (r) {
+        var lista = (r && r.data) || [];
+        if (lista.length < 2) return;
+        var sel = document.createElement("select");
+        sel.className = "sb-local";
+        sel.title = "Cambiar de local";
+        lista.forEach(function (l) {
+          var o = document.createElement("option");
+          o.value = l.actual ? "" : l.url + "/public/login.html";
+          o.textContent = l.nombre;
+          o.selected = !!l.actual;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", function () {
+          if (sel.value) window.location.href = sel.value;
+        });
+        div.insertBefore(sel, document.getElementById("slatt_usuario"));
+      })
+      .catch(function () {});
+  }
+
   function armarMenus(local) {
     var cont = document.getElementById("units");
     var padre = cont ? cont.parentNode : document.querySelector(".rightbar");

@@ -68,6 +68,49 @@ function conBase(local) {
   };
 }
 
+/* Todos los comercios, para elegir en qué local entrar (pantalla de login y barra).
+ *
+ * Cada comercio corre en su propio proceso y su propia base, en su puerto
+ * (local.json -> "puerto"). La dirección sale de la plantilla de base.json ->
+ * "direccion_locales" (o la variable SLATT_DIRECCION_LOCALES), con {id} y {puerto}.
+ * En la PC: http://{id}.localhost:{puerto}. Cada comercio en su propio nombre
+ * (honeywhale.localhost, globaltech.localhost) hace que el navegador guarde la
+ * sesión de cada uno por separado. En el servidor: https://{id}.slatt.com.ar. */
+function direccionLocales() {
+  const archivo = path.join(RAIZ, "base.json");
+  const base = fs.existsSync(archivo)
+    ? JSON.parse(fs.readFileSync(archivo, "utf8"))
+    : {};
+  return (
+    (process.env.SLATT_DIRECCION_LOCALES || "").trim() ||
+    base.direccion_locales ||
+    "http://{id}.localhost:{puerto}"
+  );
+}
+
+function todosLosLocales() {
+  const plantilla = direccionLocales();
+  return fs
+    .readdirSync(LOCALES)
+    .filter((d) => fs.existsSync(path.join(LOCALES, d, "local.json")))
+    .map((d) => {
+      const l = JSON.parse(
+        fs.readFileSync(path.join(LOCALES, d, "local.json"), "utf8"),
+      );
+      const id = l.id || d;
+      if (plantilla.includes("{puerto}") && !l.puerto) return null;
+      return {
+        id,
+        nombre: l.nombre || id,
+        logo: l.logo ? `/slatt/locales/${id}/${l.logo}` : null,
+        url: plantilla
+          .replace(/\{id\}/g, id)
+          .replace(/\{puerto\}/g, String(l.puerto || "")),
+      };
+    })
+    .filter(Boolean);
+}
+
 /* Lo que el navegador necesita saber del local: sin nada interno. */
 function localPublico(local) {
   return {
@@ -149,6 +192,18 @@ function montar(app, base) {
   api.get("/local", (req, res) =>
     res.json({ type: "success", data: localPublico(local) }),
   );
+  // Lista de comercios para el selector. No necesita sesión: se usa en el login.
+  api.get("/locales", (req, res) => {
+    try {
+      const lista = todosLosLocales().map((l) => ({
+        ...l,
+        actual: l.id === local.id,
+      }));
+      res.json({ type: "success", data: lista });
+    } catch (e) {
+      res.status(500).json({ type: "error", message: e.message });
+    }
+  });
   api.use("/aplicar", require("./aplicar")({ ...base, local }));
   for (const nombre of local.modulos || []) {
     const archivo = path.join(MODULOS, nombre, "api.js");
@@ -162,4 +217,4 @@ function montar(app, base) {
   );
 }
 
-module.exports = { montar, cargarLocal, localActivoId, conBase };
+module.exports = { montar, cargarLocal, localActivoId, conBase, todosLosLocales };

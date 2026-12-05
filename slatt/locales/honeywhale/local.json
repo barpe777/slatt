@@ -8,6 +8,8 @@
     "direccion": "Toscas Shopping · Formosa 635, Local 1048, Canning",
     "telefono": "11 4161-8872"
   },
+  "puerto": 3000,
+  "base": "PosnicPro",
   "moneda": "ARS",
   "zona_horaria": "America/Argentina/Buenos_Aires",
   "modulos": [

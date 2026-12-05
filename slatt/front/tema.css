@@ -142,6 +142,24 @@ body.slatt-simple .rightbar {
   background: var(--sl-sobre-barra);
   color: var(--sl-barra);
 }
+#slatt_barra .sb-local {
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto !important;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--sl-sobre-barra, #fff);
+  background: transparent !important;
+  color: var(--sl-sobre-barra, #fff);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+#slatt_barra .sb-local option {
+  color: #141414;
+  background: #fff;
+}
 #slatt_barra .sb-usuario {
   font-size: 13px;
   font-weight: 600;
