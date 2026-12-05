@@ -8,6 +8,12 @@ const UPI_COUNTRIES = new Set(['IN', 'AE', 'SG', 'BT', 'NP', 'LK', 'FR', 'MU', '
 function defaults(branch) {
   return ['Cash', 'Card', ...(UPI_COUNTRIES.has(countryCode(branch)) ? ['Upi'] : [])];
 }
+// Extra methods seeded as ordinary custom methods for markets where they are
+// how most customers pay. They stay editable and can be disabled like any other.
+const LOCAL_SEEDS = { AR: ['Transferencia', 'Mercado Pago'] };
+function seedNames(branch) {
+  return [...defaults(branch), ...(LOCAL_SEEDS[countryCode(branch)] || [])];
+}
 function canonical(value) {
   const key = String(value || '')
     .replace(/[\s_-]/g, '')
@@ -51,7 +57,7 @@ async function read(db, branch, custom = false) {
 }
 async function seed(collection, branch) {
   const now = new Date();
-  for (const name of defaults(branch)) {
+  for (const name of seedNames(branch)) {
     const id = new ObjectId();
     await collection.updateOne(
       { branch_id: branch._id, license: branch.license, payment_field: name },
@@ -70,4 +76,4 @@ async function seed(collection, branch) {
     );
   }
 }
-module.exports = { defaults, canonical, enabled, read, seed };
+module.exports = { defaults, seedNames, canonical, enabled, read, seed };

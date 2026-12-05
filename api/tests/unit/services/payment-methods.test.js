@@ -1,4 +1,4 @@
-const { defaults, enabled, seed, read } = require('../../../src/services/payment-methods');
+const { defaults, seedNames, enabled, seed, read } = require('../../../src/services/payment-methods');
 const { ObjectId } = require('mongodb');
 test.each(['India', 'IN', 'United Arab Emirates', 'Singapore', 'Cambodia'])(
   'UPI is seeded for %s',
@@ -80,4 +80,18 @@ test('desktop loads enabled custom methods while phone methods retain their supp
   expect(await read(db, branch)).toEqual(['Card']);
   expect(find).toHaveBeenCalledWith({ branch_id: branch._id, license: branch.license });
   expect(enabled([], branch, true)).toEqual([]);
+});
+
+test('Argentina seeds transfer and Mercado Pago as custom methods without changing the defaults', async () => {
+  expect(defaults({ country: 'Argentina' })).toEqual(['Cash', 'Card']);
+  expect(seedNames({ country: 'AR' })).toEqual(['Cash', 'Card', 'Transferencia', 'Mercado Pago']);
+  const collection = { updateOne: jest.fn().mockResolvedValue({}) };
+  await seed(collection, { _id: new ObjectId(), license: new ObjectId(), country: 'Argentina' });
+  expect(collection.updateOne.mock.calls.map(([filter]) => filter.payment_field)).toEqual([
+    'Cash', 'Card', 'Transferencia', 'Mercado Pago',
+  ]);
+  const rows = seedNames({ country: 'AR' }).map((payment_field) => ({ payment_field }));
+  expect(enabled(rows, { country: 'AR', payment_methods_initialized: true }, true)).toEqual([
+    'Cash', 'Card', 'Transferencia', 'Mercado Pago',
+  ]);
 });

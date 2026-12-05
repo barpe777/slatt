@@ -102,16 +102,16 @@
       "value": "Argentina",
       "tax" :  
         [{            
-            "tax_name" : "0% Tax",
+            "tax_name" : "IVA 0%",
             "tax_value" : 0.0
         },{            
-            "tax_name" : "21% Tax",
+            "tax_name" : "IVA 21%",
             "tax_value" : 21.0
         },{            
-            "tax_name" : "27% Tax",
+            "tax_name" : "IVA 27%",
             "tax_value" : 27.0
         },{            
-            "tax_name" : "10.5% Tax",
+            "tax_name" : "IVA 10,5%",
             "tax_value" : 10.5
         }]
     },
