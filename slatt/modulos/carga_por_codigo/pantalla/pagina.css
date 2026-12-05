@@ -1,0 +1,113 @@
+/*
+ * Módulo CARGA POR CÓDIGO: en la venta, en lugar de la grilla de artículos,
+ * un campo grande para pasar la hoja escrita a mano (código o nombre + Enter).
+ */
+#sales_new.cc-activo #items_view_hide .sales-search-toolbar,
+#sales_new.cc-activo #defaultTabJustified,
+#sales_new.cc-activo #sales_new_productList,
+#sales_new.cc-activo #sales_new_categoryList {
+  display: none !important;
+}
+.cc-caja {
+  margin: 0 18px 14px 0;
+  padding: 28px 24px 24px;
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
+  text-align: center;
+}
+.cc-titulo {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.cc-ayuda {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.cc-envolver {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+}
+#cc_codigo {
+  width: 100%;
+  height: 72px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  color: #141414;
+  border: 3px solid var(--sl-oscuro, #141414);
+  border-radius: 10px;
+  padding: 0 16px;
+}
+#cc_codigo:focus {
+  outline: none;
+  border-color: var(--sl-acento, #2563eb);
+  box-shadow: 0 0 0 4px var(--sl-foco, rgba(37, 99, 235, 0.3));
+}
+#cc_codigo:disabled {
+  background: #f3f4f6;
+}
+.cc-estado {
+  min-height: 28px;
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cc-estado.cc-ok {
+  color: #15803d;
+}
+.cc-estado.cc-error {
+  color: #b91c1c;
+}
+.cc-opciones {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 1500;
+  max-height: 50vh;
+  overflow: auto;
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+.cc-opciones[hidden] {
+  display: none;
+}
+.cc-opciones-titulo {
+  padding: 8px 14px;
+  color: #6b7280;
+  font-size: 13px;
+  border-bottom: 1px solid #eef0f3;
+}
+.cc-opcion {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid #eef0f3;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: left;
+}
+.cc-opcion:hover,
+.cc-opcion.cc-marcado {
+  background: var(--sl-acento-claro, #e0e7ff);
+}
+.cc-opcion small {
+  color: #6b7280;
+  font-size: 13px;
+}
+.cc-opcion .cc-precio {
+  font-weight: 800;
+  white-space: nowrap;
+}
