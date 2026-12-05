@@ -1,4 +1,20 @@
 const pricingAuthority = require('./pricing-authority');
+
+// An item line is validated before any sale, stock or payment write. When a
+// new sale fails here, tell the till it was not saved so the operator can
+// correct the cart and save again instead of being told to resolve the
+// previous submission.
+function notSaved(result, id, data) {
+  if (id !== '' || typeof data?.idempotencyKey !== 'string') return result;
+  return {
+    ...result,
+    data: {
+      ...(result.data || {}),
+      submission_outcome: 'not_saved',
+      request_id: data.idempotencyKey,
+    },
+  };
+}
 const mongoose = require('mongoose');
 const { ObjectId } = require('mongodb');
 const Sale = require('../models/sale.model');
@@ -528,7 +544,7 @@ const processSale = async (
           previousLine
         );
       } catch (error) {
-        return { status: false, message: error.message };
+        return notSaved({ status: false, message: error.message }, id, data);
       }
       if (unitConversion.factor !== 1 && (outlet || priceList || extensionStock))
         return {
@@ -598,7 +614,7 @@ const processSale = async (
             'Tax type changed. Refresh the item before saving.'
           );
       } catch (error) {
-        return pricingAuthority.failure(error);
+        return notSaved(pricingAuthority.failure(error), id, data);
       }
       const sellingPrice = pricing.selling_price;
       const itemAmount = sellingPrice * itemQuantity;
