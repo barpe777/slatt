@@ -46,9 +46,15 @@ slatt/
 
 ## Cómo se corre
 
-1. `iniciar-slatt.bat` (Honeywhale) o `iniciar-slatt.bat <local>` / `iniciar-globaltech.bat`. Abre http://localhost:3000.
-   Se corre un comercio por vez (mismo puerto).
-2. Cada comercio tiene su base: honeywhale usa `PosnicPro` (la de siempre) y los demás `Slatt_<local>`.
+1. `iniciar-slatt.bat` arranca TODOS los comercios a la vez (`slatt/herramientas/iniciar-locales.js`),
+   cada uno en su puerto (`local.json` -> `"puerto"`) y con su propia base, y abre el navegador.
+   Se entra por http://honeywhale.localhost:3000 o http://globaltech.localhost:3001: en el login se
+   elige el comercio ("¿En qué local entrás?") y adentro hay un selector en la barra para pasar al otro.
+   Cada comercio en su propio nombre (`<id>.localhost`) hace que la sesión de cada uno quede aparte.
+   `iniciar-slatt.bat <local>` (o `iniciar-globaltech.bat`) arranca uno solo.
+   Las direcciones salen de `base.json` -> `"direccion_locales"` (en el servidor: `SLATT_DIRECCION_LOCALES`,
+   por ejemplo `https://{id}.slatt.com.ar`).
+2. Cada comercio tiene su base (`local.json` -> `"base"`): honeywhale usa `PosnicPro` (la de siempre) y los demás `Slatt_<local>`.
    La primera vez de un comercio nuevo, el .bat pide el usuario y la clave del administrador
    (`slatt/herramientas/crear-comercio.js`) y lo crea vacío, sin datos de muestra.
 3. El local activo es `SLATT_LOCAL` (lo pone el .bat). Sin `SLATT_LOCAL`: el único local que haya o,
@@ -60,10 +66,10 @@ slatt/
 ## Local nuevo
 
 1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` (sin la carpeta `migracion`) y editar `local.json`:
-   nombre, logo (`logo`, y `logo_barra` si el logo no se ve sobre el color de la barra) y `colores`
+   nombre, `puerto` (uno libre: 3002, 3003...), logo (`logo`, y `logo_barra` si el logo no se ve sobre el color de la barra) y `colores`
    (ver `slatt/front/tema.js`; sin `colores` queda con los de Honey Whale).
 2. Si necesita algo que Posnic no tiene, crear `slatt/modulos/<modulo>/` y sumarlo a `"modulos"`.
-3. `iniciar-slatt.bat <nuevo>`: la primera vez pide el usuario administrador.
+3. `iniciar-slatt.bat`: la primera vez pide el usuario administrador del comercio nuevo. Aparece solo en el login.
 
 Ejemplo: `slatt/locales/globaltech` (mismas reglas que Honeywhale, vacío, violeta, blanco y azul).
 
