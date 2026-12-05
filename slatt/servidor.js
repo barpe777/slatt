@@ -9,8 +9,9 @@
  *   slatt/modulos/<nombre>/         módulos propios (api.js + archivos de pantalla)
  *   slatt/front/slatt.js            cargador que corre en el navegador
  *
- * El local activo sale de la variable SLATT_LOCAL (api/.env). Si no está, se usa
- * el único local que haya en slatt/locales.
+ * El local activo sale de la variable SLATT_LOCAL (api/.env o iniciar-slatt.bat <local>).
+ * Si no está, se usa el único local que haya en slatt/locales o, si hay varios, el de
+ * base.json -> "local_por_defecto".
  */
 const fs = require("fs");
 const path = require("path");
@@ -25,17 +26,46 @@ function localActivoId() {
   const hay = fs
     .readdirSync(LOCALES)
     .filter((d) => fs.existsSync(path.join(LOCALES, d, "local.json")));
-  return hay[0] || null;
+  if (hay.length <= 1) return hay[0] || null;
+  // Hay varios comercios y no se eligió ninguno: el de base.json -> "local_por_defecto".
+  const base = path.join(RAIZ, "base.json");
+  const defecto =
+    fs.existsSync(base) && JSON.parse(fs.readFileSync(base, "utf8")).local_por_defecto;
+  const elegido = hay.includes(defecto) ? defecto : hay[0];
+  console.warn(
+    `[slatt] hay ${hay.length} comercios (${hay.join(", ")}) y no se eligió ninguno con SLATT_LOCAL: se usa "${elegido}".`,
+  );
+  return elegido;
 }
 
+/* Sin ningún local configurado: Slatt neutro, solo con lo de base.json. */
+const LOCAL_NEUTRO = { id: "slatt", nombre: "Slatt", nombre_corto: "Slatt", modulos: [] };
+
 function cargarLocal(id = localActivoId()) {
-  if (!id) return null;
+  if (!id) return conBase({ ...LOCAL_NEUTRO });
   const archivo = path.join(LOCALES, id, "local.json");
   if (!fs.existsSync(archivo))
     throw new Error(`Slatt: no existe el local "${id}" (${archivo})`);
-  const local = JSON.parse(fs.readFileSync(archivo, "utf8"));
+  const local = conBase(JSON.parse(fs.readFileSync(archivo, "utf8")));
   local.id = local.id || id;
   return local;
+}
+
+/* slatt/base.json: lo que vale para todos los comercios (sacar lo de India y de
+   restaurante). Los ajustes del local pisan a los de la base; las listas se suman. */
+function conBase(local) {
+  const archivo = path.join(RAIZ, "base.json");
+  if (!fs.existsSync(archivo)) return local;
+  const base = JSON.parse(fs.readFileSync(archivo, "utf8"));
+  const juntar = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+  return {
+    ...local,
+    modulos: juntar(local.modulos, base.modulos),
+    ajustes_posnic: { ...(base.ajustes_posnic || {}), ...(local.ajustes_posnic || {}) },
+    menu_ocultar: juntar(base.menu_ocultar, local.menu_ocultar),
+    pestanas_ocultar: juntar(base.pestanas_ocultar, local.pestanas_ocultar),
+    funciones_ocultar: juntar(base.funciones_ocultar, local.funciones_ocultar),
+  };
 }
 
 /* Lo que el navegador necesita saber del local: sin nada interno. */
@@ -45,12 +75,18 @@ function localPublico(local) {
     nombre: local.nombre,
     nombre_corto: local.nombre_corto || local.nombre,
     logo: local.logo ? `/slatt/locales/${local.id}/${local.logo}` : null,
+    // Logo para la barra de arriba, si el normal no se ve sobre su color.
+    logo_barra: local.logo_barra
+      ? `/slatt/locales/${local.id}/${local.logo_barra}`
+      : null,
     tienda: local.tienda || {},
     modulos: local.modulos || [],
     categorias: local.categorias || [],
     menu_ocultar: local.menu_ocultar || [],
     pestanas_ocultar: local.pestanas_ocultar || [],
+    funciones_ocultar: local.funciones_ocultar || [],
     tema: local.tema || null,
+    colores: local.colores || null,
     nombre_barra: local.nombre_barra || null,
     inicio: local.inicio || null,
     barra: local.barra || [],
@@ -126,4 +162,4 @@ function montar(app, base) {
   );
 }
 
-module.exports = { montar, cargarLocal, localActivoId };
+module.exports = { montar, cargarLocal, localActivoId, conBase };

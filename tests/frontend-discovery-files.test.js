@@ -59,34 +59,30 @@ test('frontend source carries machine-readable discovery files for the app domai
   );
 });
 
-test('public app entry pages expose canonical POS metadata', () => {
+test('public app entry pages carry Slatt metadata and stay out of search engines', () => {
+  /* SLATT: each shop's login is private, so it is not indexed and does not
+     claim Posnic's website; the schema still names the AGPL source it is based on. */
   const index = read(FRONTEND, 'index.html');
   const login = read(FRONTEND, 'login.html');
-  const keywordContent = POSNIC_SEO_KEYWORDS.join(', ');
 
   for (const html of [index, login]) {
-    assert.match(html, new RegExp(`<title>${POSNIC_SEO_TITLE}</title>`));
-    assert.match(html, new RegExp(`<meta name="description" content="${POSNIC_SEO_DESCRIPTION}">`));
-    assert.match(html, new RegExp(`<meta name="keywords" content="${keywordContent}">`));
-    assert.match(html, /<meta name="robots" content="index, follow">/);
-    assert.match(html, /<link rel="canonical" href="https:\/\/www\.posnic\.com\/">/);
+    assert.match(html, /<title>Slatt<\/title>/);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+    assert.doesNotMatch(html, /<link rel="canonical"/);
     assert.doesNotMatch(html, /https?:\/\/(?:www\.)?posnic\.io(?:\/|["'])/);
   }
 
-  assert.match(login, /<meta property="og:title" content="Posnic POS - Offline POS & Billing Software">/);
-  assert.match(login, /<meta property="og:url" content="https:\/\/www\.posnic\.com\/">/);
-  assert.match(login, /<meta name="twitter:card" content="summary">/);
-  assert.match(login, /<meta name="twitter:title" content="Posnic POS - Offline POS & Billing Software">/);
+  assert.match(login, /<meta property="og:title" content="Slatt">/);
+  assert.match(login, /<meta name="twitter:title" content="Slatt">/);
 
   const softwareSchema = extractJsonLd(login, 'posnic-software-schema');
   assert.equal(softwareSchema['@context'], 'https://schema.org');
   assert.equal(softwareSchema['@type'], 'SoftwareApplication');
-  assert.equal(softwareSchema.name, 'Posnic POS');
-  assert.equal(softwareSchema.url, 'https://www.posnic.com/');
-  assert.equal(softwareSchema.codeRepository, 'https://github.com/Posnic/POS');
+  assert.equal(softwareSchema.name, 'Slatt');
+  assert.equal(softwareSchema.codeRepository, 'https://github.com/barpe777/slatt');
+  assert.equal(softwareSchema.isBasedOn, 'https://github.com/Posnic/POS');
   assert.equal(softwareSchema.applicationCategory, 'BusinessApplication');
   assert.equal(softwareSchema.softwareVersion, require('../package.json').version);
-  assert.deepEqual(softwareSchema.keywords, POSNIC_SEO_KEYWORDS);
 });
 
 test('gulp publishes discovery files into frontend/public', () => {

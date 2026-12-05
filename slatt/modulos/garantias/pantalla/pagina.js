@@ -553,4 +553,37 @@
   }
   window.addEventListener("hashchange", botonEnVenta);
   vigilarVentas();
+
+  /* Botón "Hacer garantía" en el cartel de venta terminada: arma la garantía con
+     el cliente y el producto de la venta recién guardada. Se escucha la respuesta
+     del guardado (POST "sales") sin tocar PosnicPro.post. */
+  var ultimaVenta = null;
+  $(document).ajaxSuccess(function (ev, xhr, opciones) {
+    if (
+      !opciones ||
+      !/^POST$/i.test(opciones.type || opciones.method || "") ||
+      !/(^|\/)sales(\?|$)/.test(opciones.url || "")
+    )
+      return;
+    var r = xhr && xhr.responseJSON;
+    var id = r && r.type === "success" && r.data && r.data.sales_id;
+    if (!id) return;
+    ultimaVenta = String(id);
+    botonEnVentaTerminada();
+  });
+  function botonEnVentaTerminada() {
+    var acciones = document.querySelector("#newsalespage .sale-done-actions");
+    if (!acciones || !ultimaVenta) return;
+    var a = acciones.querySelector("#slatt_btn_garantia_fin");
+    if (!a) {
+      a = document.createElement("a");
+      a.id = "slatt_btn_garantia_fin";
+      a.className = "btn btn-outline-success btn-block";
+      a.innerHTML =
+        '<i class="feather icon-shield mr-2"></i><span>Hacer garantía de esta venta</span>';
+      var imprimir = acciones.querySelector(".sale-done-print");
+      acciones.insertBefore(a, imprimir ? imprimir.nextSibling : null);
+    }
+    a.href = "#/garantias/" + ultimaVenta + "/sales";
+  }
 })();

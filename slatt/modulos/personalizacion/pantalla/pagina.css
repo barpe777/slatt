@@ -8,7 +8,7 @@
   font-weight: 700;
   text-align: center;
   padding-bottom: 10px;
-  border-bottom: 3px solid #ffd418;
+  border-bottom: 3px solid var(--sl-acento, #ffd418);
   margin-bottom: 24px;
 }
 .pz-subtitulo {
@@ -28,18 +28,19 @@
   gap: 4px;
   padding: 14px 8px;
   background: #fff;
-  border: 2px solid #141414;
+  border: 2px solid var(--sl-oscuro, #141414);
   border-radius: 10px;
-  box-shadow: 3px 3px 0 #141414;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;
 }
 .pz-opcion:hover {
-  background: #fff7d1;
+  background: var(--sl-acento-claro, #fff7d1);
 }
 .pz-opcion.activa {
-  background: #ffd418;
+  background: var(--sl-acento, #ffd418);
+  color: var(--sl-sobre-acento, #141414);
 }
 .pz-muestra {
   font-weight: 800;

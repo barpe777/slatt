@@ -1,46 +1,153 @@
-/* Barra del cliente en la venta: reemplaza el campo "Walk-in Customer" de Posnic. */
+/* Recuadro "¿Quién compra?" en la venta: reemplaza el campo "Walk-in Customer" de Posnic. */
 #sales_new .sales-customer-entry,
 #sales_new #sales_customer_btn,
 #sales_new .toggle-customer-user {
   display: none !important;
 }
-.cv-barra {
+.cv-caja {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-left: 8px solid var(--sl-acento, #ffd418);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
+}
+.cv-caja.cv-falta {
+  border-left-color: #f97316;
+  background: #fff7ed;
+}
+.cv-caja.cv-elegido {
+  border-left-color: #16a34a;
+}
+.cv-cab {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.cv-pregunta {
+  font-size: 20px;
+  font-weight: 800;
+}
+.cv-nota {
+  color: #6b7280;
+  font-size: 13px;
+}
+.cv-caja.cv-falta .cv-nota {
+  color: #c2410c;
+  font-weight: 700;
+}
+.cv-buscador {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  position: relative;
+}
+.cv-buscador .cv-buscar-envolver {
+  flex: 1;
+  position: relative;
+}
+#cv_buscar {
+  color: #141414;
+  height: 48px;
+  font-size: 17px;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 8px;
+}
+.cv-btn-nuevo {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.cv-resultados {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 1500;
+  max-height: 50vh;
+  overflow: auto;
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.cv-resultados[hidden] {
+  display: none;
+}
+.cv-resultado {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid #eef0f3;
+  background: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+.cv-resultado:hover,
+.cv-resultado:focus,
+.cv-resultado.cv-marcado {
+  background: var(--sl-acento-claro, #fff7d1);
+  outline: none;
+}
+.cv-resultado small {
+  color: #6b7280;
+  font-size: 13px;
+}
+.cv-vacio {
+  padding: 12px 14px;
+  color: #6b7280;
+  font-size: 14px;
+}
+.cv-vacio a {
+  font-weight: 700;
+}
+
+/* Cliente elegido */
+.cv-ficha {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
-  padding: 8px 12px;
-  background: #f7f8fa;
-  border: 1px solid #e3e6ea;
-  border-left: 4px solid #ffd418;
-  border-radius: 4px;
+  gap: 10px 16px;
 }
-.cv-barra .cv-actual {
+.cv-ficha .cv-icono {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.cv-ficha .cv-datos {
   flex: 1;
   min-width: 200px;
-  font-size: 14px;
 }
-.cv-barra .cv-actual b {
+.cv-ficha .cv-nombre {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.cv-ficha .cv-detalle {
+  font-size: 14px;
+  color: #374151;
+}
+.cv-ficha .cv-detalle .cv-falta-dato {
+  color: #c2410c;
+}
+.cv-ficha .btn {
   font-weight: 700;
 }
-.cv-barra .cv-actual .cv-sin {
-  color: #b45309;
-  font-weight: 600;
-}
-.cv-barra .cv-tipo {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: #e5e7eb;
-  font-size: 12px;
-}
-.cv-barra .cv-quitar {
-  margin-left: 8px;
-  font-size: 12px;
-}
 
+/* Ventana "Cliente nuevo" */
 .cv-fondo {
   position: fixed;
   inset: 0;
@@ -49,38 +156,50 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 8vh;
+  padding-top: 6vh;
 }
 .cv-fondo[hidden] {
   display: none;
 }
 .cv-ventana {
   background: #fff;
-  border-radius: 6px;
-  width: min(560px, 94vw);
-  padding: 18px 20px;
+  border-radius: 10px;
+  width: min(680px, 94vw);
+  padding: 20px 22px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-  border-top: 4px solid #ffd418;
+  border-top: 6px solid var(--sl-acento, #ffd418);
 }
 .cv-ventana label {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
   flex: 1;
 }
 .cv-ventana label .form-control {
   margin-top: 4px;
   font-weight: 400;
+  color: #141414;
 }
 .cv-titulo {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.cv-ayuda {
+  color: #6b7280;
+  font-size: 13px;
   margin-bottom: 14px;
 }
 .cv-fila {
   display: flex;
   gap: 12px;
+}
+@media (max-width: 600px) {
+  .cv-fila,
+  .cv-buscador {
+    flex-direction: column;
+  }
 }
 .cv-botones {
   display: flex;
@@ -90,39 +209,11 @@
 }
 .cv-error {
   color: #b91c1c;
-  font-size: 13px;
-}
-.cv-resultados {
-  margin-top: 10px;
-  max-height: 50vh;
-  overflow: auto;
-  border: 1px solid #e3e6ea;
-  border-radius: 4px;
-}
-.cv-resultado {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 9px 12px;
-  border: 0;
-  border-bottom: 1px solid #eef0f3;
-  background: #fff;
-  cursor: pointer;
-}
-.cv-resultado:hover,
-.cv-resultado:focus {
-  background: #fff6e6;
-}
-.cv-resultado small {
-  color: #6b7280;
-}
-.cv-vacio {
-  padding: 12px;
-  color: #6b7280;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Que el título "Nueva Venta" no quede pisado por la barra del cliente
+/* Que el título "Nueva Venta" no quede pisado por el recuadro del cliente
    (la fila de Posnic de abajo tiene margin-top: -10px). */
 #sales_new #touchsales_page {
   display: flow-root;

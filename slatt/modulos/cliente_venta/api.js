@@ -2,15 +2,18 @@
 /*
  * Módulo CLIENTE EN LA VENTA
  *
- * En la pantalla de venta, el cliente se elige primero con dos botones:
- *   - Crear cliente:   nombre, apellido, DNI, mail, teléfono y tipo de consumidor
- *   - Asociar cliente: buscar uno ya cargado
+ * En la pantalla de venta, el recuadro "¿Quién compra?" busca un cliente ya cargado
+ * o carga uno nuevo (nombre, apellido, DNI, celular, mail y dirección). La venta de
+ * Posnic queda guardada con ese cliente (customer_id), así se sabe quién compró cada
+ * producto y la garantía sale con sus datos.
  *
  *   GET  /api/slatt/cliente_venta/buscar?q=   clientes que coinciden (nombre, DNI, teléfono, mail)
+ *   GET  /api/slatt/cliente_venta/:id         un cliente (para mostrar su DNI y celular)
  *   POST /api/slatt/cliente_venta              crea el cliente (si el DNI ya existe, devuelve ese)
  *
  * Los clientes se guardan en la colección "customers" de Posnic, con:
- *   documento, nombre, apellido, tipo_consumidor (para saber qué factura hacer en ARCA).
+ *   documento, nombre, apellido y tipo_consumidor (hoy siempre "Consumidor final" si
+ *   no se elige otro: Slatt no factura, queda por si algún día se usa).
  */
 
 const TIPOS = ["Consumidor final", "Responsable inscripto", "Monotributista"];
@@ -99,6 +102,19 @@ module.exports = function clienteVenta({
     ok(res, filas.map(paraPantalla));
   });
 
+  router.get("/:id", async (req, res) => {
+    const id = ObjectId.isValid(String(req.params.id))
+      ? new ObjectId(String(req.params.id))
+      : null;
+    if (!id) return error(res, 400, "Cliente inválido.");
+    const c = await (await clientes()).findOne({
+      _id: id,
+      del_status: { $nin: [1, "1", true] },
+    });
+    if (!c) return error(res, 404, "No encontré ese cliente.");
+    ok(res, paraPantalla(c));
+  });
+
   router.post("/", async (req, res) => {
     const b = req.body || {};
     const nombre = texto(b.nombre, 60);
@@ -106,10 +122,12 @@ module.exports = function clienteVenta({
     const dni = texto(b.dni, 20);
     const email = texto(b.email, 100);
     const telefono = texto(b.telefono, 30);
-    const tipo = TIPOS.includes(b.tipo_consumidor) ? b.tipo_consumidor : null;
+    const direccion = texto(b.direccion, 150);
+    const tipo = TIPOS.includes(b.tipo_consumidor)
+      ? b.tipo_consumidor
+      : TIPOS[0];
     if (!nombre || !apellido)
       return error(res, 400, "Completá nombre y apellido.");
-    if (!tipo) return error(res, 400, "Elegí el tipo de consumidor.");
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       return error(res, 400, "El mail no es válido.");
 
@@ -147,7 +165,7 @@ module.exports = function clienteVenta({
       observaciones: "",
       email,
       phone: telefono,
-      address: "",
+      address: direccion,
       city: "",
       country: molde.country || "Argentina",
       country_id: molde.country_id || "",

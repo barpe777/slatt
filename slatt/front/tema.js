@@ -73,8 +73,10 @@
       '<a class="sb-marca" href="#/' +
       Slatt.escapar(local.inicio || "sales/new") +
       '">' +
-      (local.logo
-        ? '<img class="sb-logo" src="' + Slatt.escapar(local.logo) + '" alt="">'
+      (local.logo_barra || local.logo
+        ? '<img class="sb-logo" src="' +
+          Slatt.escapar(local.logo_barra || local.logo) +
+          '" alt="">'
         : "") +
       '<span class="sb-nombre">' +
       Slatt.escapar(local.nombre_barra || local.nombre_corto) +
@@ -171,6 +173,29 @@
     });
   }
 
+  /*
+   * Colores del local (local.json -> "colores"). Lo que no se indica queda con los
+   * de Honey Whale (tema.css). Claves:
+   *   barra, sobre_barra        fondo y letras de la barra de arriba
+   *   oscuro, oscuro_2          bordes, sombras, encabezados de tablas, botones
+   *   sobre_oscuro              letras sobre lo oscuro
+   *   acento, acento_fuerte,    resaltados y botón al pasar el mouse
+   *   acento_claro, sobre_acento
+   *   fondo, borde, texto, enlace
+   *   raya_1, raya_2            rayas abajo de la barra
+   *   foco                      sombra del campo con el cursor (rgba)
+   */
+  function ponerColores(colores) {
+    if (!colores) return;
+    var raiz = document.documentElement.style;
+    Object.keys(colores).forEach(function (k) {
+      var v = String(colores[k] || "");
+      // Solo colores (#hex, rgb/rgba/hsl): nada que pueda cerrar la regla.
+      if (!/^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla)\([\d\s.,%]+\))$/i.test(v)) return;
+      raiz.setProperty("--sl-" + k.replace(/_/g, "-"), v);
+    });
+  }
+
   Slatt.tema = {
     /* Rutas propias del tema, para volver a rutear si la página se abrió directo en una. */
     rutas: function (local) {
@@ -183,6 +208,7 @@
         });
     },
     iniciar: function (local) {
+      ponerColores(local.colores);
       document.body.classList.add("slatt-simple");
       armarBarra(local);
       armarMenus(local);

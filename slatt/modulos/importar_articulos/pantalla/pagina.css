@@ -6,7 +6,7 @@
   font-weight: 700;
   text-align: center;
   padding-bottom: 10px;
-  border-bottom: 3px solid #ffd418;
+  border-bottom: 3px solid var(--sl-acento, #ffd418);
   margin-bottom: 20px;
 }
 .ia-paso {

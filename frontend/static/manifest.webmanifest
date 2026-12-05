@@ -1,13 +1,13 @@
 {
-  "name": "Posnic POS",
-  "short_name": "Posnic",
-  "description": "Point of sale, inventory and billing",
+  "name": "Slatt",
+  "short_name": "Slatt",
+  "description": "Ventas, caja y stock",
   "start_url": "../dashboard.html",
   "scope": "../",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f2f3f7",
-  "theme_color": "#506fe4",
+  "theme_color": "#6d28d9",
   "icons": [
     {
       "src": "images/icons-pwa/icon-192.png",

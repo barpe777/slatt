@@ -53,6 +53,9 @@
     Paid: "Pagada",
     Unpaid: "Impaga",
     Partial: "Parcial",
+    // Ticket
+    "Leave blank to print nothing. Applies to all paper sizes.":
+      "Dejalo vacío para no imprimir nada. Vale para todos los tamaños de papel.",
     // Caja
     Resume: "Retomar",
     Open: "Abrir",
@@ -104,6 +107,9 @@
     },
   ]);
 
+  var MARCA = /\b(Posnic|POSNIC)\b(?! POS| Innovations)/;
+  var MARCA_TODAS = /\b(Posnic|POSNIC)\b(?! POS| Innovations)/g;
+
   function traducir(t) {
     var limpio = t.trim();
     if (!limpio) return null;
@@ -117,6 +123,13 @@
           limpio.replace(PATRONES[i][0], PATRONES[i][1]),
         );
       }
+    }
+    // La marca: cualquier "Posnic" que quede en pantalla dice "Slatt", menos el aviso
+    // de licencia ("Posnic POS", "Posnic Innovations"), que tiene que quedar.
+    if (MARCA.test(t)) {
+      return t.replace(MARCA_TODAS, function (m) {
+        return m === "POSNIC" ? "SLATT" : "Slatt";
+      });
     }
     return null;
   }

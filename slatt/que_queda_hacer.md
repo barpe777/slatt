@@ -17,19 +17,55 @@ slatt/
     pantalla/              pagina.html, pagina.js, pagina.css (+ otras páginas)
 ```
 
+## Marca, idioma y lo que Slatt no usa
+
+- **Marca:** en pantalla dice Slatt (títulos, ícono, logo, menú). El pie y "Acerca de" dicen que
+  Slatt está basado en Posnic POS (AGPL-3.0) y enlazan el código fuente: es obligatorio, no sacarlo.
+  `slatt/front/traducir.js` cambia cualquier "Posnic" que quede suelto en pantalla.
+- **Idioma:** arranca en castellano rioplatense (voseo). Solo se ofrecen castellano e inglés
+  (`SLATT_TODOS_LOS_IDIOMAS=1` al compilar trae todos). Después de traer cambios de Posnic, correr
+  `slatt/herramientas/voseo.py` (ver el encabezado del archivo) y revisar el diff.
+- **`slatt/base.json`:** vale para todos los comercios. Apaga y oculta lo de India (GST, reportes GSTR)
+  y de restaurante (mesas, comandas, mozos, kiosco, pedidos online, delivery), más los servicios de la
+  nube de Posnic. Cada `local.json` suma lo suyo encima. Sin ningún local, Slatt arranca neutro.
+- **Comercio nuevo:** moneda peso argentino, hora de Buenos Aires y pie de ticket "¡Gracias por tu compra!".
+  El ticket ya no imprime "Made with Posnic".
+
+## Para todos los comercios (slatt/front/slatt.js y base.json)
+
+- **Sin atajos de teclado:** las letras sueltas y Ctrl+número de Posnic (la "w" abría Usuarios)
+  están apagados. Las teclas F de la venta (F2, F4, F8, F9) siguen andando.
+- **La venta terminada no se cierra sola:** el cartel queda hasta "Nueva venta" o "Cerrar".
+- **Ocultos:** "Envíos pendientes", el contador de billetes (denominaciones) de la caja,
+  "Cajas que pueden imprimir facturas" (mozos), Configuración → Crédito de clientes y Dispositivos.
+- **Módulo `mejoras` (Mejoras y quejas):** va en todos los comercios (`base.json` -> `modulos`).
+  Los empleados escriben; el admin ve los mensajes de su comercio y los marca vistos/resueltos.
+  Colección `slatt_mejoras` en la base del comercio, con el id del local.
+- **Cliente en la venta:** recuadro grande "¿Quién compra?" con buscador y "Cliente nuevo". Al
+  terminar la venta aparece "Hacer garantía de esta venta" (arma la garantía con cliente y producto).
+
 ## Cómo se corre
 
-1. `iniciar-slatt.bat` (o `npm run dev` en la raíz). Abre http://localhost:3000.
-2. El local activo es el de la variable `SLATT_LOCAL` en `api/.env`; si no está, el primero de `slatt/locales`.
-3. Después de cambiar `local.json`: reiniciar el servidor y, como admin, `POST /api/slatt/aplicar`
-   (se puede correr las veces que haga falta, no borra nada).
-4. Cambios en `slatt/front` y `slatt/modulos/*/pantalla` no necesitan compilar; cambios en `frontend/` necesitan `npx gulp build` dentro de `frontend/`.
+1. `iniciar-slatt.bat` (Honeywhale) o `iniciar-slatt.bat <local>` / `iniciar-globaltech.bat`. Abre http://localhost:3000.
+   Se corre un comercio por vez (mismo puerto).
+2. Cada comercio tiene su base: honeywhale usa `PosnicPro` (la de siempre) y los demás `Slatt_<local>`.
+   La primera vez de un comercio nuevo, el .bat pide el usuario y la clave del administrador
+   (`slatt/herramientas/crear-comercio.js`) y lo crea vacío, sin datos de muestra.
+3. El local activo es `SLATT_LOCAL` (lo pone el .bat). Sin `SLATT_LOCAL`: el único local que haya o,
+   si hay varios, `base.json` -> `local_por_defecto` (honeywhale).
+4. La primera vez que entra un administrador (o cuando cambia `local.json`), la pantalla aplica sola
+   la configuración del local (`POST /api/slatt/aplicar`; no borra nada). Se puede volver a correr a mano.
+5. Cambios en `slatt/front` y `slatt/modulos/*/pantalla` no necesitan compilar; cambios en `frontend/` necesitan `npx gulp build` dentro de `frontend/`.
 
 ## Local nuevo
 
-1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` y editar `local.json` (sin la carpeta `migracion`).
+1. Copiar `slatt/locales/honeywhale` a `slatt/locales/<nuevo>` (sin la carpeta `migracion`) y editar `local.json`:
+   nombre, logo (`logo`, y `logo_barra` si el logo no se ve sobre el color de la barra) y `colores`
+   (ver `slatt/front/tema.js`; sin `colores` queda con los de Honey Whale).
 2. Si necesita algo que Posnic no tiene, crear `slatt/modulos/<modulo>/` y sumarlo a `"modulos"`.
-3. `SLATT_LOCAL=<nuevo>` en `api/.env`, instalar la tienda (pantalla de instalación de Posnic) y correr `aplicar`.
+3. `iniciar-slatt.bat <nuevo>`: la primera vez pide el usuario administrador.
+
+Ejemplo: `slatt/locales/globaltech` (mismas reglas que Honeywhale, vacío, violeta, blanco y azul).
 
 ## Esquema (lo pedido → dónde está en Posnic/Slatt)
 
@@ -90,3 +126,8 @@ El botón "Descargar los artículos actuales en Excel" da la plantilla ya cargad
 - `servidor.js`: de `/slatt/locales` solo se sirven imágenes; `local.json` y `migracion/` ya no salen por la web.
 - Usuarios vendedores de honeywhale creados con el rol Vendedor (las contraseñas no se guardan en el repo).
 - Artículos: cargados desde el Excel del local; ver `que_hacer.md`.
+
+## Pendiente: registro de movimientos
+
+Pedido para más adelante (controlar faltantes de plata o mercadería). La propuesta está en
+[docs/slatt/registro-movimientos.md](../docs/slatt/registro-movimientos.md).

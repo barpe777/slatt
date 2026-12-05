@@ -15,7 +15,8 @@
     "cliente_venta",
     "importar_articulos",
     "venta_simple",
-    "personalizacion"
+    "personalizacion",
+    "mejoras"
   ],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
@@ -101,6 +102,10 @@
           "ir": "personalizacion"
         },
         {
+          "texto": "Mejoras y quejas",
+          "ir": "mejoras"
+        },
+        {
           "texto": "Datos del local",
           "ir": "settings/general",
           "solo_admin": true
@@ -108,16 +113,6 @@
         {
           "texto": "Funciones",
           "ir": "settings/modules",
-          "solo_admin": true
-        },
-        {
-          "texto": "Crédito de clientes",
-          "ir": "settings/credit",
-          "solo_admin": true
-        },
-        {
-          "texto": "Dispositivos",
-          "ir": "settings/devices",
           "solo_admin": true
         }
       ]
