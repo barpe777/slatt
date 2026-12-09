@@ -1,0 +1,17 @@
+/*
+ * Módulo VENDER SIN STOCK: aviso en el renglón de la venta cuando lo que se
+ * vende supera el stock que figura en el sistema.
+ */
+.vss-aviso {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}

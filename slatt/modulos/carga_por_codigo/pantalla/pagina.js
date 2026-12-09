@@ -130,10 +130,14 @@
         var ahora = cantidadEnVenta(id);
         if (ahora > antes) {
           clearInterval(t);
+          // Con el módulo vender_sin_stock se puede pasar del stock: se avisa.
+          var controla = it.track_inventory === true || it.track_inventory === "true";
+          var sinStock = controla && ahora > (Number(it.available_quantity) || 0);
           estado(
-            "ok",
+            sinStock ? "aviso" : "ok",
             "✓ " + E(it.item_name) + " · " + E(precio(it)) +
-              (ahora > 1 ? " · ahora son " + E(ahora) : ""),
+              (ahora > 1 ? " · ahora son " + E(ahora) : "") +
+              (sinStock ? " · <b>Figura sin stock</b>" : ""),
           );
           resolve();
         } else if (vueltas > 20) {

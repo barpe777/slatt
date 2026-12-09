@@ -19,6 +19,7 @@
     "importar_articulos",
     "venta_simple",
     "carga_por_codigo",
+    "vender_sin_stock",
     "personalizacion",
     "mejoras"
   ],

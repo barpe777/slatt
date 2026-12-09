@@ -63,6 +63,9 @@
 .cc-estado.cc-error {
   color: #b91c1c;
 }
+.cc-estado.cc-aviso {
+  color: #b45309;
+}
 .cc-opciones {
   position: absolute;
   left: 0;
