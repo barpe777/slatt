@@ -13,6 +13,9 @@
  *   { "id": "ventas", "texto": "Ventas", "ir": "sales/new" }       (va directo, sin menú)
  *   { "id": "salir", "texto": "Salir", "accion": "salir" }
  *   "solo_admin": true en una pestaña o botón lo oculta para el resto.
+ *   "solo_jefes": true lo muestra solo a los jefes (el admin y la lista "jefes" de
+ *   base.json / local.json): queda oculto hasta que el módulo reporte_dia confirma
+ *   que el usuario es jefe y pone la clase "slatt-jefe" en <body>.
  */
 (function () {
   "use strict";
@@ -90,6 +93,7 @@
         '" href="' +
         href +
         '"' +
+        (tab.solo_jefes ? " data-solo-jefes" : "") +
         (tab.accion ? ' data-accion="' + Slatt.escapar(tab.accion) + '"' : "") +
         ">" +
         Slatt.escapar(tab.texto) +
@@ -186,7 +190,9 @@
         '</div><div class="sm-botones">';
       visibles(tab.botones).forEach(function (b) {
         html +=
-          '<a class="sm-boton" href="#/' +
+          '<a class="sm-boton"' +
+          (b.solo_jefes ? " data-solo-jefes" : "") +
+          ' href="#/' +
           Slatt.escapar(b.ir) +
           '">' +
           Slatt.escapar(b.texto) +
@@ -242,6 +248,7 @@
     iniciar: function (local) {
       ponerColores(local.colores);
       document.body.classList.add("slatt-simple");
+      if (esAdmin()) document.body.classList.add("slatt-jefe");
       armarBarra(local);
       armarMenus(local);
       // El panel de Posnic no se usa: la portada es la que diga el local.

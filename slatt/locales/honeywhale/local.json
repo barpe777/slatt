@@ -79,6 +79,11 @@
           "ir": "customerreport"
         },
         {
+          "texto": "Reporte del día",
+          "ir": "reporte_dia",
+          "solo_jefes": true
+        },
+        {
           "texto": "Reporte de ventas",
           "ir": "quickreport",
           "solo_admin": true

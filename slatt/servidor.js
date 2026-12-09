@@ -123,6 +123,7 @@ function localPublico(local) {
       ? `/slatt/locales/${local.id}/${local.logo_barra}`
       : null,
     tienda: local.tienda || {},
+    zona_horaria: local.zona_horaria || null,
     modulos: local.modulos || [],
     categorias: local.categorias || [],
     menu_ocultar: local.menu_ocultar || [],
