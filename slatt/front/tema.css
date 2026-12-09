@@ -331,3 +331,9 @@ html:has(body.slatt-simple),
 body.slatt-simple .rightbar {
   background: var(--sl-fondo) !important;
 }
+
+/* Botones "solo_jefes" de local.json -> barra: ocultos hasta que se sabe que el
+   usuario es jefe (tema.js / módulo reporte_dia ponen body.slatt-jefe). */
+body:not(.slatt-jefe) [data-solo-jefes] {
+  display: none !important;
+}

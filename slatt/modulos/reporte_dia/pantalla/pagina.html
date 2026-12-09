@@ -1,0 +1,51 @@
+<!-- Módulo REPORTE DEL DÍA (pantalla): #/reporte_dia. Solo para los jefes. -->
+<div class="vertical-layout page_loader" id="reporte_dia" style="display: none">
+  <div class="rd-pagina">
+    <div class="rd-titulo">Reporte del día</div>
+
+    <div class="rd-fecha">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="rd_antes" title="Día anterior">‹</button>
+      <input type="date" id="rd_dia" class="form-control form-control-sm" />
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="rd_despues" title="Día siguiente">›</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="rd_hoy">Hoy</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="rd_imprimir">
+        <i class="feather icon-printer mr-1"></i>Imprimir
+      </button>
+    </div>
+
+    <div id="rd_aviso" class="rd-aviso" hidden></div>
+
+    <div id="rd_contenido" hidden>
+      <div class="rd-numeros">
+        <div class="rd-numero">
+          <span>Ventas</span><b id="rd_cant"></b>
+        </div>
+        <div class="rd-numero">
+          <span>Total vendido</span><b id="rd_total"></b>
+        </div>
+        <div class="rd-numero">
+          <span>Cobrado</span><b id="rd_cobrado"></b>
+        </div>
+        <div class="rd-numero" id="rd_dif_caja">
+          <span>Diferencia de caja</span><b id="rd_dif"></b>
+        </div>
+      </div>
+      <div class="rd-nota" id="rd_nota"></div>
+
+      <div class="rd-seccion">
+        <div class="rd-subtitulo">Cobros por medio de pago</div>
+        <table class="rd-tabla" id="rd_cobros"></table>
+      </div>
+
+      <div class="rd-seccion">
+        <div class="rd-subtitulo">Caja</div>
+        <div id="rd_cajas"></div>
+      </div>
+
+      <div class="rd-seccion">
+        <div class="rd-subtitulo">Ventas por vendedor</div>
+        <table class="rd-tabla" id="rd_vendedores"></table>
+      </div>
+    </div>
+  </div>
+</div>

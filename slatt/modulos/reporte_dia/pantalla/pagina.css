@@ -1,0 +1,122 @@
+.rd-pagina {
+  padding: 14px 18px 40px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.rd-titulo {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--sl-acento, #ffd418);
+  margin-bottom: 16px;
+}
+.rd-fecha {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.rd-fecha input {
+  width: auto;
+  font-size: 15px;
+}
+.rd-aviso {
+  text-align: center;
+  font-size: 15px;
+  padding: 24px 10px;
+  color: #6b7280;
+}
+.rd-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.rd-numero {
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--sl-oscuro, #141414);
+  padding: 10px 12px;
+}
+.rd-numero span {
+  display: block;
+  font-size: 13px;
+  color: #6b7280;
+}
+.rd-numero b {
+  font-size: 22px;
+}
+.rd-numero.falta b {
+  color: #b91c1c;
+}
+.rd-numero.sobra b {
+  color: #15803d;
+}
+.rd-nota {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: 8px;
+}
+.rd-seccion {
+  margin-top: 22px;
+}
+.rd-subtitulo {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.rd-tabla {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #141414);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 15px;
+}
+.rd-tabla td,
+.rd-tabla th {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--sl-borde, #e5e7eb);
+}
+.rd-tabla tr:last-child td {
+  border-bottom: 0;
+}
+.rd-tabla .rd-monto {
+  text-align: right;
+  white-space: nowrap;
+}
+.rd-tabla tr.rd-total td {
+  font-weight: 700;
+  background: var(--sl-fondo, #f9fafb);
+}
+.rd-caja {
+  margin-bottom: 10px;
+}
+.rd-caja-cab {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.rd-caja-cab span {
+  font-weight: 400;
+  color: #6b7280;
+  margin-left: 6px;
+}
+.rd-falta {
+  color: #b91c1c;
+  font-weight: 700;
+}
+.rd-sobra {
+  color: #15803d;
+  font-weight: 700;
+}
+@media print {
+  .rd-fecha,
+  #slatt_barra {
+    display: none !important;
+  }
+}

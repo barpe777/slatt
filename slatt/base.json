@@ -2,7 +2,9 @@
   "_que_es": "Lo que vale para TODOS los comercios de Slatt. Cada local.json suma lo suyo encima: los ajustes del local pisan a estos y las listas se juntan. Acá va lo que Slatt no usa nunca: lo de India (GST, HSN, Thirukural), lo de restaurante (mesas, comandas, mozos, kiosco, pedidos online) y los servicios de la nube de Posnic.",
   "local_por_defecto": "honeywhale",
   "direccion_locales": "http://{id}.localhost:{puerto}",
-  "modulos": ["mejoras"],
+  "modulos": ["mejoras", "reporte_dia"],
+  "_jefes": "Usuarios (nombre de usuario) que ven el Reporte del día, además del administrador. Cada local.json puede sumar los suyos en \"jefes\".",
+  "jefes": ["yeye", "javier", "luca"],
   "ajustes_posnic": {
     "module_captain_enable": false,
     "module_kiosk_enable": false,
