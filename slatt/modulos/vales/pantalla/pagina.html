@@ -1,0 +1,45 @@
+<!-- Módulo VALES (pantalla): #/vales. Cambios con vale; el uso en la venta lo arma pagina.js. -->
+<div class="vertical-layout page_loader" id="vales" style="display: none">
+  <div class="va-pagina">
+    <div class="va-titulo">Vales por cambio</div>
+    <div class="va-pestanas">
+      <button type="button" class="va-pestana activa" data-va-vista="lista">Vales</button>
+      <button type="button" class="va-pestana" data-va-vista="nuevo">Hacer un vale (cambio)</button>
+    </div>
+
+    <section id="va_v_lista">
+      <input type="search" id="va_q" class="form-control va-buscar" placeholder="Número, clienta o teléfono" autocomplete="off" />
+      <div id="va_lista"></div>
+    </section>
+
+    <section id="va_v_nuevo" hidden>
+      <div class="va-ayuda">
+        1. Buscá la prenda que trae y tocá su talle y color: vuelve al stock.
+        2. Completá a nombre de quién. 3. “Hacer vale”. Después, en la venta, pagá con la forma de pago <b>Vale</b>.
+      </div>
+      <div class="va-fila">
+        <input type="text" id="va_codigo" class="form-control" placeholder="Artículo que devuelve: código + Enter" autocomplete="off" />
+      </div>
+      <div id="va_grilla"></div>
+      <div class="va-subtitulo">Devuelve</div>
+      <table class="va-tabla" id="va_devueltas"></table>
+      <div class="va-campos">
+        <label>Clienta<input type="text" id="va_clienta" class="form-control" maxlength="60" /></label>
+        <label>Teléfono<input type="text" id="va_telefono" class="form-control" maxlength="30" inputmode="tel" /></label>
+        <label>Motivo
+          <select id="va_motivo" class="form-control">
+            <option>Cambio de talle</option>
+            <option>Cambio de color</option>
+            <option>Cambio de modelo</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Monto del vale<input type="text" id="va_monto" class="form-control" inputmode="decimal" placeholder="$" /></label>
+      </div>
+      <div class="va-acciones">
+        <button type="button" class="btn btn-primary" id="va_hacer">Hacer vale</button>
+      </div>
+      <div class="va-estado" id="va_estado" role="status"></div>
+    </section>
+  </div>
+</div>

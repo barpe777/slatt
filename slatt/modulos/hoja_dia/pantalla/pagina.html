@@ -1,0 +1,54 @@
+<!-- Módulo HOJA DEL DÍA (pantalla): #/hoja_dia (solo la dueña) y #/hoja_dia_gasto (anotar gastos y retiros). -->
+<div class="vertical-layout page_loader" id="hoja_dia" style="display: none">
+  <div class="hd-pagina">
+    <div class="hd-pestanas">
+      <button type="button" class="hd-pestana activa" data-hd-vista="dia">Día</button>
+      <button type="button" class="hd-pestana" data-hd-vista="mes">Mes</button>
+    </div>
+
+    <section id="hd_v_dia">
+      <div class="hd-controles">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="hd_antes" title="Día anterior">‹</button>
+        <input type="date" id="hd_dia" class="form-control form-control-sm" />
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="hd_despues" title="Día siguiente">›</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="hd_hoy">Hoy</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary hd-imprimir">Imprimir</button>
+      </div>
+      <div id="hd_dia_aviso" class="hd-aviso" hidden></div>
+      <div id="hd_hoja" class="hd-hoja" hidden></div>
+    </section>
+
+    <section id="hd_v_mes" hidden>
+      <div class="hd-controles">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="hd_mes_antes" title="Mes anterior">‹</button>
+        <input type="month" id="hd_mes" class="form-control form-control-sm" />
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="hd_mes_despues" title="Mes siguiente">›</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary hd-imprimir">Imprimir</button>
+      </div>
+      <div id="hd_mes_aviso" class="hd-aviso" hidden></div>
+      <div id="hd_mes_cont" hidden></div>
+    </section>
+  </div>
+</div>
+
+<div class="vertical-layout page_loader" id="hoja_dia_gasto" style="display: none">
+  <div class="hd-pagina hd-angosta">
+    <div class="hd-titulo">Anotar gasto o retiro de caja</div>
+    <div class="hd-ayuda">
+      Plata que sale de la caja: un <b>gasto</b> (por ejemplo, el delivery o artículos de limpieza) o un
+      <b>retiro</b> (la dueña se lleva efectivo). Se descuenta del efectivo de la caja abierta.
+    </div>
+    <form id="hd_form" autocomplete="off">
+      <div class="hd-tipos">
+        <label><input type="radio" name="hd_tipo" value="gasto" checked /> Gasto</label>
+        <label class="hd-solo-jefe"><input type="radio" name="hd_tipo" value="retiro" /> Retiro</label>
+      </div>
+      <label>Monto<input type="text" id="hd_monto" class="form-control" inputmode="decimal" placeholder="$" required /></label>
+      <label>¿En qué?<input type="text" id="hd_detalle" class="form-control" maxlength="120" placeholder="Ej: bolsas, café, delivery" /></label>
+      <button type="submit" class="btn btn-primary" id="hd_anotar">Anotar</button>
+      <div class="hd-estado" id="hd_estado" role="status"></div>
+    </form>
+    <div class="hd-subtitulo">Anotados hoy</div>
+    <table class="hd-tabla" id="hd_movs"></table>
+  </div>
+</div>
