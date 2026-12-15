@@ -1,0 +1,736 @@
+/*
+ * SLATT - celular.
+ *
+ * Con la pantalla angosta (celular parado, hasta 767 px) el tema "simple" pasa a:
+ *   - una barra finita arriba: logo, nombre del local, quién está y "Salir"
+ *   - las pestañas de local.json -> "barra" como botonera fija abajo, con dibujitos
+ *   - las pantallas de Posnic en una sola columna, con tablas que se deslizan de
+ *     costado en vez de cortarse
+ *   - la venta con el total y "Cobrar" siempre a mano abajo (celular.js)
+ *
+ * Vale para todos los locales: los colores salen de las mismas variables del tema.
+ * En la PC nada de esto aplica.
+ */
+/* La barra de cobro de la venta existe solo en el celular. */
+#slatt_cobro {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Teclado abierto (celular.js): la botonera y el cobro no tapan el campo. */
+  body.slatt-teclado #slatt_barra .sb-pestanas,
+  body.slatt-teclado #slatt_cobro {
+    display: none !important;
+  }
+
+  /* ---- Lo de Posnic para celular que tapa la barra de Slatt ---- */
+  body.slatt-simple .topbar-mobile {
+    display: none !important;
+  }
+  body.slatt-simple .breadcrumbbar,
+  body.slatt-simple
+    .page_loader:not(.config-embedded-page)
+    > #containerbar
+    > .breadcrumbbar {
+    margin: 6px 0 0 0 !important;
+    padding: 8px 0 !important;
+  }
+  body.slatt-simple .breadcrumbbar .page-title {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  body.slatt-simple .contentbar {
+    padding: 0 10px 16px !important;
+  }
+  body.slatt-simple .rightbar {
+    padding-bottom: calc(var(--sl-alto-botonera, 64px) + 16px) !important;
+  }
+
+  /* ---- Barra de arriba: una sola línea ---- */
+  #slatt_barra {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 10px;
+    min-height: 0;
+  }
+  #slatt_barra::after {
+    height: 4px;
+  }
+  #slatt_barra .sb-marca {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+  }
+  #slatt_barra .sb-logo {
+    height: 30px;
+    width: 30px;
+    flex: 0 0 auto;
+  }
+  #slatt_barra .sb-nombre {
+    font-size: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Con varios locales (admin) el selector hace de nombre: tocás el nombre y
+     elegís el local, sin repetirlo dos veces en la barra. */
+  #slatt_barra:has(.sb-local) .sb-nombre {
+    display: none;
+  }
+  #slatt_barra .sb-local {
+    order: 1;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 46vw;
+    margin-right: auto;
+    padding: 4px 22px 4px 4px;
+    border: 0;
+    font-size: 17px !important;
+    font-weight: 800;
+    color: var(--sl-sobre-barra) !important;
+    text-overflow: ellipsis;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%) !important;
+    background-position:
+      right 9px center,
+      right 4px center !important;
+    background-size:
+      5px 5px,
+      5px 5px !important;
+    background-repeat: no-repeat !important;
+  }
+  #slatt_barra:has(.sb-local) .sb-marca {
+    flex: 0 0 auto;
+  }
+  #slatt_barra .sb-usuario {
+    order: 2;
+  }
+  #slatt_barra .sb-salir-movil {
+    order: 3;
+  }
+  #slatt_barra .sb-usuario {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.15;
+    font-size: 12px;
+  }
+  #slatt_barra .sb-usuario span {
+    margin: 0 0 2px 0;
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+  #slatt_barra .sb-nombre-usuario {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #slatt_barra .sb-salir-movil {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--sl-sobre-barra);
+    color: var(--sl-sobre-barra);
+  }
+  #slatt_barra .sb-salir-movil .sb-icono {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ---- Pestañas: botonera fija abajo ---- */
+  #slatt_barra .sb-pestanas {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 0;
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: var(--sl-oscuro);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #slatt_barra .sb-pestanas::-webkit-scrollbar {
+    display: none;
+  }
+  #slatt_barra .sb-pestana {
+    flex: 1 0 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--sl-sobre-oscuro);
+    opacity: 0.8;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #slatt_barra .sb-pestana:hover {
+    background: transparent;
+    color: var(--sl-sobre-oscuro);
+  }
+  #slatt_barra .sb-pestana.activa {
+    opacity: 1;
+    background: var(--sl-acento);
+    color: var(--sl-sobre-acento);
+  }
+  #slatt_barra .sb-pestana .sb-icono {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  #slatt_barra .sb-pestana .sb-texto {
+    white-space: nowrap;
+  }
+  /* "Plata" (Reporte del día) para los jefes: solo acá. Cuando está marcada, la
+     pestaña que la contiene (Caja) no se resalta también. */
+  body.slatt-jefe #slatt_barra .sb-pestana[data-solo-celular] {
+    display: flex;
+  }
+  #slatt_barra
+    .sb-pestanas:has([data-solo-celular].activa)
+    .sb-pestana.activa:not([data-solo-celular]) {
+    opacity: 0.8;
+    background: transparent;
+    color: var(--sl-sobre-oscuro);
+  }
+  /* "Salir" ya está arriba. */
+  #slatt_barra .sb-pestana[data-accion="salir"] {
+    display: none;
+  }
+
+  /* ---- Páginas de menú (Caja, ABM, Config.) ---- */
+  .slatt-menu-pagina {
+    padding: 0 12px 24px;
+  }
+  .slatt-menu-pagina .sm-titulo {
+    font-size: 18px;
+    padding: 12px 0 8px;
+    margin-bottom: 16px;
+  }
+  .slatt-menu-pagina .sm-botones {
+    gap: 10px;
+  }
+  .slatt-menu-pagina .sm-boton {
+    padding: 15px 12px;
+    font-size: 16px;
+  }
+
+  /* ---- Generales ---- */
+  /* iPhone agranda la pantalla al tocar un campo con letra menor a 16 px. */
+  body.slatt-simple input.form-control,
+  body.slatt-simple select.form-control,
+  body.slatt-simple textarea.form-control,
+  body.slatt-simple input[type="text"],
+  body.slatt-simple input[type="search"],
+  body.slatt-simple input[type="number"],
+  body.slatt-simple input[type="date"],
+  body.slatt-simple select {
+    font-size: 16px !important;
+  }
+  body.slatt-simple .card-body {
+    padding: 12px;
+  }
+  body.slatt-simple .card-header {
+    padding: 10px 12px;
+  }
+  body.slatt-simple .m-b-30 {
+    margin-bottom: 14px !important;
+  }
+  /* Tablas: se deslizan de costado en lugar de cortarse. */
+  body.slatt-simple .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.slatt-simple .table {
+    font-size: 14px;
+  }
+  body.slatt-simple .table th,
+  body.slatt-simple .table td {
+    padding: 8px 8px;
+  }
+  body.slatt-simple .table thead th {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  /* Ventanas (cobro, abrir caja, avisos) a lo ancho. */
+  body.slatt-simple .modal-dialog {
+    margin: 8px;
+    max-width: none;
+  }
+  body.slatt-simple .modal-content {
+    border-radius: 12px;
+  }
+  body.slatt-simple .modal-footer .btn {
+    min-height: 44px;
+  }
+  /* Los dibujos de "no hay datos" ocupan media pantalla. */
+  body.slatt-simple img[src*="no_data"],
+  body.slatt-simple img[src*="nodata"],
+  body.slatt-simple img[src*="no-data"] {
+    max-width: 140px !important;
+    height: auto !important;
+  }
+
+  /* ---- Venta (#/sales/new) ---- */
+  /* Arriba "¿Quién compra?" más chico. */
+  #sales_new .cv-caja {
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+  }
+  #sales_new .cv-nota {
+    display: none !important;
+  }
+  #sales_new .cv-buscador {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  #sales_new .cv-btn-nuevo {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap;
+    padding: 0 12px !important;
+  }
+  /* Buscador de artículos y el rayito en la misma línea. */
+  #sales_new .sales-search-toolbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px;
+    padding: 0 !important;
+    margin: 0 0 8px !important;
+  }
+  #sales_new .sales-search-toolbar #sales_new_item_name {
+    flex: 1 1 auto;
+    width: auto !important;
+    height: 44px;
+  }
+  #sales_new .sales-search-toolbar #quick_sale_btn {
+    flex: 0 0 48px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #sales_new #defaultTabJustified {
+    margin-bottom: 8px !important;
+  }
+  #sales_new #defaultTabJustified .nav-link {
+    padding: 8px 2px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  /* La lista de artículos no es una caja con su propio scroll: va con la página. */
+  #sales_new #sales_new_productList,
+  #sales_new #sales_new_categoryList,
+  #sales_new .scroll_width {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #sales_new .sale-tile-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 !important;
+  }
+  #sales_new .sale-tile-grid .wsk-cp {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #sales_new .wsk-cp-product {
+    margin: 0 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  #sales_new .wsk-cp-product .description-prod {
+    flex: 1 0 auto;
+    min-height: 0 !important;
+    padding: 8px 8px 0 !important;
+  }
+  #sales_new .wsk-cp-product .description-prod p {
+    font-size: 13px !important;
+    line-height: 1.25;
+    margin: 0;
+    white-space: normal;
+  }
+  /* El cuadrado con la letra no dice nada: se muestra solo si hay foto. */
+  #sales_new .wsk-cp-img:not(:has(img)) {
+    display: none !important;
+  }
+  #sales_new .wsk-cp-img img {
+    max-height: 90px;
+    object-fit: contain;
+  }
+  #sales_new .wsk-cp-text {
+    margin-top: 4px !important;
+    padding-bottom: 8px;
+  }
+  #sales_new .wsk-cp-text .price {
+    font-size: 16px !important;
+  }
+  #sales_new .wsk-cp-stock {
+    font-size: 12px;
+  }
+
+  /* Carrito: cada línea como una tarjetita (nombre, cantidad, total, borrar). */
+  #sales_new #instance-view {
+    margin-top: 10px;
+  }
+  #sales_new #sales_table .table-responsive {
+    overflow: visible;
+  }
+  #sales_new #sales_new_items_table {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #sales_new #sales_new_items_table thead {
+    display: none;
+  }
+  #sales_new #sales_new_items_table,
+  #sales_new #sales_new_items_table tbody {
+    display: block;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "nombre acciones"
+      "precio precio"
+      "cant total";
+    align-items: center;
+    gap: 2px 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--sl-borde);
+    background: #fff;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td {
+    padding: 0 !important;
+    border: 0 !important;
+    width: auto !important;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(1) {
+    grid-area: nombre;
+    font-weight: 700;
+    font-size: 15px !important;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(2) {
+    grid-area: cant;
+    justify-self: start;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(3),
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(5),
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(6) {
+    display: none !important;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(4) {
+    grid-area: precio;
+    font-size: 13px !important;
+    color: #6b7280;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(4)::before {
+    content: "c/u $ ";
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(7) {
+    grid-area: total;
+    justify-self: end;
+    font-weight: 800;
+    font-size: 17px !important;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(7)::before {
+    content: "$ ";
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] > td:nth-child(8) {
+    grid-area: acciones;
+    justify-self: end;
+    white-space: nowrap;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] .sale-line-act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] .input-group {
+    flex-wrap: nowrap;
+    width: auto;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] .button_qty_check {
+    width: 40px !important;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] .button_qty_check i {
+    margin: 0 !important;
+  }
+  #sales_new #sales_new_items_tbody tr[data-sale-edit] .cart-qty {
+    width: 56px !important;
+    max-width: 56px !important;
+    height: 40px;
+    padding: 0 4px;
+  }
+
+  /* Totales: debajo del carrito, a lo ancho. */
+  #sales_new #paymentdisplay,
+  #sales_new #paymentdisplay > tbody {
+    display: block;
+    width: 100% !important;
+  }
+  #sales_new #paymentdisplay > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  /* flow-root: adentro hay cosas flotando (pull-right) que si no se salen de la celda. */
+  #sales_new #paymentdisplay td {
+    display: flow-root;
+    height: auto !important;
+    line-height: 1.4 !important;
+    border: 0;
+    padding: 8px 10px !important;
+  }
+  #sales_new #paymentdisplay #return_disc {
+    flex: 0 0 auto;
+  }
+  #sales_new #paymentdisplay #payment_note {
+    flex: 1 0 100%;
+    order: 5;
+    height: auto !important;
+  }
+  #sales_new #paymentdisplay #sub_hide,
+  #sales_new #paymentdisplay #pay_hide {
+    flex: 1 1 auto;
+  }
+  #sales_new #paymentdisplay #sub_total_hide,
+  #sales_new #paymentdisplay #pay_total_hide {
+    flex: 0 0 auto;
+    text-align: right;
+  }
+  #sales_new #paymentdisplay #return_discount,
+  #sales_new #paymentdisplay #return_tax {
+    flex: 1 1 50%;
+  }
+  #sales_new #paymentdisplay #edit_style_button {
+    flex: 1 0 100%;
+    order: 10;
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  #sales_new #paymentdisplay #edit_style_button > * {
+    flex: 1 1 auto;
+  }
+  #sales_new #paymentdisplay #edit_style_button .btn {
+    width: 100%;
+    max-width: none;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* Barra de cobro fija abajo (celular.js), encima de la botonera. */
+  #slatt_cobro {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--sl-alto-botonera, 64px) + 8px);
+    z-index: 1029;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
+    background: #fff;
+    border: 2px solid var(--sl-oscuro);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  }
+  body.slatt-en-venta #slatt_cobro.hay {
+    display: flex;
+  }
+  #slatt_cobro .sc-resumen {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    color: var(--sl-texto);
+  }
+  #slatt_cobro .sc-cuantos {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  #slatt_cobro .sc-total {
+    display: block;
+    font-size: 21px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #slatt_cobro .sc-cobrar {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--sl-oscuro);
+    color: var(--sl-sobre-oscuro);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  /* Con la barra de cobro a la vista la página deja más lugar abajo. */
+  body.slatt-en-venta.slatt-cobro-visible .rightbar {
+    padding-bottom: calc(var(--sl-alto-botonera, 64px) + 90px) !important;
+  }
+
+  /* ---- Paneles que se abren de costado (cobro, detalle de venta, abrir caja) ----
+     En el celular ocupan toda la pantalla, por encima de las barras de Slatt. */
+  body.slatt-simple .infobar-settings-sidebar {
+    z-index: 1040 !important;
+    max-width: 100vw;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.slatt-simple .infobar-settings-sidebar.sidebarshow {
+    width: 100% !important;
+    overflow-y: auto;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body.slatt-simple .infobar-settings-sidebar-overlay {
+    z-index: 1039 !important;
+  }
+  body:has(.infobar-settings-sidebar.sidebarshow) #slatt_cobro,
+  body:has(.modal.show) #slatt_cobro {
+    display: none !important;
+  }
+  body.slatt-simple .modal {
+    z-index: 1050;
+  }
+
+  /* ---- Cobro (forma de pago) ---- */
+  /* Guardar y Cancelar grandes y a lo ancho. */
+  #tenderpage ~ * .btn,
+  .infobar-settings-sidebar .save_btn,
+  .infobar-settings-sidebar .infobar-tender-close {
+    min-height: 50px;
+    font-size: 17px;
+  }
+  .infobar-settings-sidebar .save_btn {
+    font-weight: 800;
+  }
+  #payment_id {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #payment_id .btn-payment-mode {
+    min-height: 52px !important;
+    font-size: 16px;
+  }
+
+  /* ---- Caja (#/settings/cashregister) ---- */
+  /* El menú de la izquierda de Configuración no entra: se va directo a la caja. */
+  #settings .settings-page-heading .settings-core-hint {
+    display: none;
+  }
+  #cashregisters_detail .register_details_visibledata .table th,
+  #cashregisters_detail .register_details_visibledata .table td {
+    float: none !important;
+  }
+  /* Cuadre de pagos: sin tantos márgenes para que entren las 4 columnas. */
+  /* Lista de cajas: sin la columna "#", y "Abrir"/"Retomar" en una línea. */
+  #register_overview_row th:first-child,
+  #register_overview_body td:first-child {
+    display: none;
+  }
+  #register_overview_body .register-open-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+  #cashregisters_detail .card-body {
+    padding: 10px 8px;
+  }
+  #cashregisters_detail .cart-container,
+  #cashregisters_detail .cart-head {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #cashregisters_detail #payment_tally_tbody th,
+  #cashregisters_detail #payment_tally_tbody td,
+  #cashregisters_detail .cart-head thead th {
+    white-space: normal;
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+  #cashregisters_detail .font_24 {
+    font-size: 17px !important;
+  }
+  #cashregisters_detail textarea {
+    min-height: 70px;
+    height: 70px;
+  }
+  #cashregisters_detail .btn,
+  #close_register_card .btn {
+    min-height: 44px;
+  }
+  /* "Cerrar caja" grande, a lo ancho. */
+  #cashregisters_detail #register_cloeButton {
+    width: 100%;
+    min-height: 52px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  /* ---- Listados e informes ---- */
+  /* Barras de botones de arriba de los listados (Ordenar, Exportar, Nuevo). */
+  body.slatt-simple .breadcrumbbar .widgetbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  body.slatt-simple .breadcrumbbar .widgetbar .btn {
+    margin: 0 !important;
+  }
+}
+
+/* Celular acostado o pantallas muy bajas: la botonera más finita. */
+@media (max-width: 767px) and (max-height: 500px) {
+  #slatt_barra .sb-pestana {
+    min-height: 40px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  #slatt_barra .sb-pestana .sb-icono {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -5753,6 +5753,56 @@ if (window.__mobileSafeMode) {
          'receivings', 'sales', 'offline_hash', 'queue', 'currentbranch', 'currentregister',
          'customerDisplay', 'saleAutoFocus', 'recevingAutoFocus', 'customerPlan',
          'printLableValues'].forEach(function (t) { stub[t] = tbl; });
+        /*
+         * currentregister is the one table a phone cannot do without: the
+         * Cash Register page reads it to decide whether this device holds an
+         * open session, and with the inert stand-in it always answered "no"
+         * - the open register's details and its Close button never showed on
+         * a phone. It is one small record, so it lives in localStorage.
+         */
+        stub.currentregister = (function () {
+            var KEY = 'posnic_currentregister';
+            var read = function () {
+                try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+            };
+            var write = function (all) {
+                try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { }
+            };
+            var list = function () {
+                var all = read();
+                return Object.keys(all).map(function (k) { return all[k]; });
+            };
+            var t = Object.create(tbl);
+            t.get = function (id) { return Promise.resolve(read()[String(id)]); };
+            t.put = function (rec) {
+                var all = read();
+                var id = String(rec && rec.id != null ? rec.id : '1');
+                all[id] = rec;
+                write(all);
+                return Promise.resolve(id);
+            };
+            t.add = t.put;
+            t.update = function (id, changes) {
+                var all = read();
+                if (!all[String(id)]) { return Promise.resolve(0); }
+                all[String(id)] = $.extend({}, all[String(id)], changes);
+                write(all);
+                return Promise.resolve(1);
+            };
+            t['delete'] = function (id) {
+                var all = read();
+                delete all[String(id)];
+                write(all);
+                return Promise.resolve();
+            };
+            t.clear = function () { write({}); return Promise.resolve(); };
+            t.toArray = function (cb) {
+                var rows = list();
+                if (typeof cb === 'function') { try { cb(rows); } catch (e) { } }
+                return Promise.resolve(rows);
+            };
+            return t;
+        })();
         return stub;
     })();
 } else {
