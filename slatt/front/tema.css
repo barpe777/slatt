@@ -151,7 +151,7 @@ body.slatt-simple .rightbar {
   border-radius: 8px;
   border: 1px solid var(--sl-sobre-barra, #fff);
   background: transparent !important;
-  color: var(--sl-sobre-barra, #fff);
+  color: var(--sl-sobre-barra, #fff) !important;
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -164,6 +164,15 @@ body.slatt-simple .rightbar {
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+}
+#slatt_barra .sb-nombre-usuario {
+  font-weight: inherit;
+}
+/* Íconos de las pestañas y "Salir" de arriba: solo en el celular (celular.css). */
+#slatt_barra .sb-icono,
+#slatt_barra .sb-salir-movil,
+#slatt_barra .sb-pestana[data-solo-celular] {
+  display: none;
 }
 #slatt_barra .sb-usuario span {
   display: inline-block;

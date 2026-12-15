@@ -12,6 +12,9 @@
  *   { "id": "abm", "texto": "ABM", "botones": [ { "texto": "Artículos", "ir": "items" } ] }
  *   { "id": "ventas", "texto": "Ventas", "ir": "sales/new" }       (va directo, sin menú)
  *   { "id": "salir", "texto": "Salir", "accion": "salir" }
+ *   "icono": "caja" (opcional) elige el dibujito de la pestaña en el celular; si no
+ *   está, sale del id (abm, articulos, ventas, caja, garantias, config, salir, stock,
+ *   reportes).
  *   "solo_admin": true en una pestaña o botón lo oculta para el resto.
  *   "solo_jefes": true lo muestra solo a los jefes (el admin y la lista "jefes" de
  *   base.json / local.json): queda oculto hasta que el módulo reporte_dia confirma
@@ -59,8 +62,60 @@
     return mejor;
   }
 
+  /* Dibujitos de las pestañas para la botonera de abajo del celular (trazos como
+     los íconos feather que ya usa Posnic). En la PC no se muestran. */
+  var ICONOS = {
+    abm: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    stock: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    ventas: '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>',
+    caja: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+    reportes: '<path d="M18 20V10M12 20V4M6 20v-6"/>',
+    garantias: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    salir: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    otro: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  };
+  ICONOS.articulos = ICONOS.productos = ICONOS.prendas = ICONOS.abm;
+  ICONOS.vender = ICONOS.ventas;
+  ICONOS.plata = ICONOS.reportes;
+  function icono(tab) {
+    var trazo = ICONOS[tab.icono] || ICONOS[tab.id] || ICONOS.otro;
+    return (
+      '<svg class="sb-icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
+      'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      trazo +
+      "</svg>"
+    );
+  }
+
+  /*
+   * En el celular, a los jefes les queda la plata a un toque: una pestaña más
+   * ("Plata") que abre el Reporte del día, si el local lo tiene en su barra. Va
+   * al lado de la pestaña que lo contiene y queda oculta hasta que se confirma que
+   * el usuario es jefe (igual que el botón). En la PC no se muestra.
+   */
+  function conPestanaPlata(barra) {
+    var contiene = null;
+    barra.forEach(function (tab) {
+      (tab.botones || []).forEach(function (b) {
+        if (b.ir === "reporte_dia" && !contiene) contiene = tab;
+      });
+    });
+    if (!contiene) return barra;
+    var copia = barra.slice();
+    copia.splice(copia.indexOf(contiene) + 1, 0, {
+      id: "plata",
+      texto: "Plata",
+      icono: "reportes",
+      ir: "reporte_dia",
+      solo_jefes: true,
+      solo_celular: true,
+    });
+    return copia;
+  }
+
   function armarBarra(local) {
-    var barra = visibles(local.barra);
+    var barra = conPestanaPlata(visibles(local.barra));
     var div = document.createElement("div");
     div.id = "slatt_barra";
     var nombre =
@@ -94,17 +149,34 @@
         href +
         '"' +
         (tab.solo_jefes ? " data-solo-jefes" : "") +
+        (tab.solo_celular ? " data-solo-celular" : "") +
         (tab.accion ? ' data-accion="' + Slatt.escapar(tab.accion) + '"' : "") +
         ">" +
+        icono(tab) +
+        '<span class="sb-texto">' +
         Slatt.escapar(tab.texto) +
-        "</a>";
+        "</span></a>";
     });
+    var salir = barra.filter(function (t) {
+      return t.accion === "salir";
+    })[0];
     html +=
       '</nav><div class="sb-usuario" id="slatt_usuario"><span>' +
       (esAdmin() ? "Administrador" : "Vendedor") +
-      "</span>" +
+      '</span><b class="sb-nombre-usuario">' +
       Slatt.escapar(nombre) +
-      "</div>";
+      "</b></div>" +
+      // En el celular "Salir" va arriba a la derecha, así la botonera de abajo
+      // queda para lo que se usa todo el día.
+      (salir
+        ? '<a class="sb-salir-movil" href="javascript:void(0)" data-accion="salir" title="' +
+          Slatt.escapar(salir.texto) +
+          '" aria-label="' +
+          Slatt.escapar(salir.texto) +
+          '">' +
+          icono(salir) +
+          "</a>"
+        : "");
     div.innerHTML = html;
     document.body.appendChild(div);
     ponerCambioDeLocal(div, local);
@@ -116,10 +188,20 @@
         "--sl-alto-barra",
         div.offsetHeight + "px",
       );
+      // En el celular las pestañas son una botonera fija abajo: la página deja
+      // ese lugar al final para que no tape nada.
+      var nav = div.querySelector(".sb-pestanas");
+      var abajo =
+        nav && getComputedStyle(nav).position === "fixed" ? nav.offsetHeight : 0;
+      document.body.style.setProperty("--sl-alto-botonera", abajo + "px");
     }
     medir();
-    if (window.ResizeObserver) new ResizeObserver(medir).observe(div);
-    else window.addEventListener("resize", medir);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(medir);
+      ro.observe(div);
+      ro.observe(div.querySelector(".sb-pestanas"));
+    }
+    window.addEventListener("resize", medir);
 
     div.addEventListener("click", function (e) {
       var a = e.target.closest("[data-accion]");
@@ -131,13 +213,27 @@
       }
     });
 
+    // La pestaña "Plata" del celular no compite con la de la PC: se busca entre
+    // las demás y, si la pantalla es la suya, se marca también (celular.css deja
+    // resaltada solo esa).
+    var deLaPc = barra.filter(function (t) {
+      return !t.solo_celular;
+    });
     function marcar() {
-      var tab = pestanaDe(barra, hashActual());
+      var h = hashActual();
+      var tab = pestanaDe(deLaPc, h);
       if (!tab) return; // pantalla sin pestaña: queda marcada la anterior
       $("#slatt_barra .sb-pestana").removeClass("activa");
       $('#slatt_barra .sb-pestana[data-pestana="' + tab.id + '"]').addClass(
         "activa",
       );
+      barra.forEach(function (t) {
+        if (t.solo_celular && (h === t.ir || h.indexOf(t.ir + "/") === 0)) {
+          $('#slatt_barra .sb-pestana[data-pestana="' + t.id + '"]').addClass(
+            "activa",
+          );
+        }
+      });
     }
     window.addEventListener("hashchange", marcar);
     marcar();

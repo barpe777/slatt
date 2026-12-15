@@ -289,11 +289,20 @@
     css.rel = "stylesheet";
     css.href = base + "tema.css"; // por ahora hay un solo tema: "simple"
     document.head.appendChild(css);
+    // Celular: barra compacta, botonera abajo y pantallas de una columna
+    // (solo cambia algo con la pantalla angosta; en la PC no hace nada).
+    var cel = document.createElement("link");
+    cel.rel = "stylesheet";
+    cel.href = base + "celular.css";
+    document.head.appendChild(cel);
     return new Promise(function (resolve) {
       var s = document.createElement("script");
       s.src = base + "tema.js";
       s.onload = function () {
         Slatt.tema.iniciar(local);
+        cargarScript(base + "celular.js").then(function () {
+          if (Slatt.celular) Slatt.celular.iniciar(local);
+        });
         resolve();
       };
       s.onerror = function () {

@@ -58,6 +58,10 @@
       "Dejalo vacío para no imprimir nada. Vale para todos los tamaños de papel.",
     // Caja
     Resume: "Retomar",
+    "Enter Cash Amount": "¿Cuánto efectivo hay?",
+    "Cash(Net Cash Payment)": "Efectivo",
+    "Cash(net cash payment)": "Efectivo",
+    IN: "ENTRADA",
     Open: "Abrir",
     Closed: "Cerrada",
   };
