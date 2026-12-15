@@ -13,7 +13,8 @@
  *   { "id": "ventas", "texto": "Ventas", "ir": "sales/new" }       (va directo, sin menú)
  *   { "id": "salir", "texto": "Salir", "accion": "salir" }
  *   "icono": "caja" (opcional) elige el dibujito de la pestaña en el celular; si no
- *   está, sale del id (abm, ventas, caja, garantias, config, salir, stock, reportes).
+ *   está, sale del id (abm, articulos, ventas, caja, garantias, config, salir, stock,
+ *   reportes).
  *   "solo_admin": true en una pestaña o botón lo oculta para el resto.
  *   "solo_jefes": true lo muestra solo a los jefes (el admin y la lista "jefes" de
  *   base.json / local.json): queda oculto hasta que el módulo reporte_dia confirma
@@ -74,6 +75,9 @@
     salir: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
     otro: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   };
+  ICONOS.articulos = ICONOS.productos = ICONOS.prendas = ICONOS.abm;
+  ICONOS.vender = ICONOS.ventas;
+  ICONOS.plata = ICONOS.reportes;
   function icono(tab) {
     var trazo = ICONOS[tab.icono] || ICONOS[tab.id] || ICONOS.otro;
     return (
