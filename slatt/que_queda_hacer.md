@@ -137,3 +137,35 @@ El botón "Descargar los artículos actuales en Excel" da la plantilla ya cargad
 
 Pedido para más adelante (controlar faltantes de plata o mercadería). La propuesta está en
 [docs/slatt/registro-movimientos.md](../docs/slatt/registro-movimientos.md).
+
+## Patitas Lencería (2026-12-15)
+
+Tercer local (`slatt/locales/patitas`, puerto 3002, base `Slatt_patitas`). Lencería: cada artículo
+(el código que la vendedora sabe de memoria, ej. 320) se vende por talle y color.
+
+- **`modulos/prendas`** (`#/prendas`): un artículo = un código con marca, tipo, precio y una grilla
+  talle × color; cada celda es un artículo de Posnic (`320-90B-NEGRO`, con `variant_*`), así la venta,
+  el stock y los reportes de Posnic siguen andando. Talles rápidos: corpiño contorno + copa (90B),
+  letras, números, único. "Conjunto con" une corpiño y bombacha (se venden juntos o separados).
+  Carga desde Excel/CSV (Artículo, Descripción, Marca, Tipo, Talle, Color, Stock, Precio, Costo,
+  Código de barras; fila sin artículo sigue el anterior). "Marcas y precio en efectivo" (dueña) guarda
+  el % de descuento en efectivo por marca (15 o 20): en la venta, el botón "Precio en efectivo" lo
+  pone como descuento de línea. En la venta: caja "Artículo" → código + Enter → grilla → clic suma.
+- **`modulos/vales`** (`#/vales`): cambio con vale. Lo devuelto vuelve al stock (con registro de
+  stock) y sale un vale numerado e imprimible. Se cobra con la forma de pago "Vale" + el número;
+  al guardar la venta se descuenta del saldo.
+- **`modulos/hoja_dia`** (`#/hoja_dia`, solo jefes): la hoja amarilla. Día: columnas efectivo /
+  tarjeta / transferencia / vale, VTA EFVO… TOTAL VENTAS, EFVO − GTOS = SUBTOTAL − RETIRO = SALDO y
+  "¿con qué se vende más?". Mes: totales por día, medios, más vendidos y por tipo.
+  `#/hoja_dia_gasto`: la vendedora anota gastos; los retiros solo la dueña (van como salida de
+  efectivo de la caja abierta).
+- **Vendedora:** rol vendedor; no ve hoja, historial de ventas, reportes ni totales. Cierre de caja
+  "a ciegas" (CSS de hoja_dia: cuenta el efectivo sin ver lo esperado ni el total vendido).
+- **Señas y apartados:** pago parcial de Posnic (queda en cuenta corriente de la clienta).
+- Dos cajas ("Caja 1" y "Caja dueña") porque en Posnic una caja abierta queda a nombre de quien la abrió.
+- **Ojo fecha de las ventas:** Posnic guarda `date` de la venta con la hora de la pantalla leída en la
+  zona del servidor. hoja_dia agrupa por día con `rangoVentas` (medianoche local del servidor).
+  `reporte_dia` todavía usa el rango real: en un servidor en UTC mezcla ventas de la noche. En el VPS
+  conviene `TZ=America/Argentina/Buenos_Aires`.
+- Falta: cargar la lista real (llega en fotos) y los usuarios reales (`crear-usuario.js patitas …`).
+  Los módulos de Slatt no se registran en la búsqueda universal (ningún módulo de Slatt lo hace aún).

@@ -1,0 +1,97 @@
+<!-- Módulo PRENDAS (pantalla): #/prendas. Artículos por talle y color. La caja de la venta la arma pagina.js. -->
+<div class="vertical-layout page_loader" id="prendas" style="display: none">
+  <div class="pr-pagina">
+    <div class="pr-titulo">Artículos por talle y color</div>
+
+    <div class="pr-pestanas" role="tablist">
+      <button type="button" class="pr-pestana activa" data-vista="lista">Buscar</button>
+      <button type="button" class="pr-pestana" data-vista="form" data-nuevo="1">Artículo nuevo</button>
+      <button type="button" class="pr-pestana" data-vista="importar">Cargar la lista (Excel)</button>
+      <button type="button" class="pr-pestana pr-solo-admin" data-vista="marcas">Marcas y precio en efectivo</button>
+    </div>
+
+    <!-- Lista -->
+    <section class="pr-vista" id="pr_v_lista">
+      <div class="pr-buscar">
+        <input type="search" id="pr_q" class="form-control" placeholder="Código, descripción o marca" autocomplete="off" />
+        <select id="pr_tipo" class="form-control"><option value="">Todos los tipos</option></select>
+      </div>
+      <div id="pr_lista" class="pr-lista"></div>
+    </section>
+
+    <!-- Detalle: grilla talle x color -->
+    <section class="pr-vista" id="pr_v_detalle" hidden>
+      <button type="button" class="btn btn-sm btn-outline-secondary pr-volver" data-vista="lista">‹ Volver</button>
+      <div id="pr_detalle"></div>
+    </section>
+
+    <!-- Alta / edición -->
+    <section class="pr-vista" id="pr_v_form" hidden>
+      <form id="pr_form" autocomplete="off">
+        <div class="pr-campos">
+          <label>Artículo (código)<input type="text" id="pr_f_codigo" class="form-control" required maxlength="30" placeholder="Ej: 1879" /></label>
+          <label>Descripción<input type="text" id="pr_f_nombre" class="form-control" maxlength="60" placeholder="Ej: Corpiño armado encaje" /></label>
+          <label>Tipo<select id="pr_f_tipo" class="form-control"></select></label>
+          <label>Marca<input type="text" id="pr_f_marca" class="form-control" list="pr_marcas_lista" maxlength="40" /></label>
+          <label>Precio de lista<input type="text" id="pr_f_precio" class="form-control" inputmode="decimal" placeholder="$" /></label>
+          <label class="pr-solo-admin">Costo<input type="text" id="pr_f_costo" class="form-control" inputmode="decimal" placeholder="$" /></label>
+          <label>Forma conjunto con (código)<input type="text" id="pr_f_conjunto" class="form-control" maxlength="30" placeholder="Ej: la bombacha 1880" /></label>
+        </div>
+        <datalist id="pr_marcas_lista"></datalist>
+
+        <div class="pr-bloque">
+          <div class="pr-subtitulo">Talles</div>
+          <div class="pr-ayuda">Tocá un grupo para sumar sus talles, o escribí uno y apretá Enter.</div>
+          <div id="pr_presets" class="pr-presets"></div>
+          <div id="pr_copas" class="pr-copas" hidden></div>
+          <div class="pr-chips" id="pr_talles"></div>
+          <input type="text" id="pr_talle_nuevo" class="form-control pr-agregar" placeholder="Otro talle + Enter" maxlength="20" />
+        </div>
+
+        <div class="pr-bloque">
+          <div class="pr-subtitulo">Colores</div>
+          <div class="pr-chips pr-sugeridos" id="pr_colores_sug"></div>
+          <div class="pr-chips" id="pr_colores"></div>
+          <input type="text" id="pr_color_nuevo" class="form-control pr-agregar" placeholder="Otro color + Enter" maxlength="30" />
+        </div>
+
+        <div class="pr-bloque">
+          <div class="pr-subtitulo">Stock de cada talle y color</div>
+          <div class="pr-ayuda">Lo que hay hoy en el local. Vacío = 0.</div>
+          <div id="pr_grilla_form" class="pr-scroll"></div>
+        </div>
+
+        <div class="pr-acciones">
+          <button type="submit" class="btn btn-primary" id="pr_guardar">Guardar artículo</button>
+          <button type="button" class="btn btn-outline-secondary" data-vista="lista">Cancelar</button>
+        </div>
+        <div class="pr-estado" id="pr_form_estado" role="status"></div>
+      </form>
+    </section>
+
+    <!-- Importar la lista -->
+    <section class="pr-vista" id="pr_v_importar" hidden>
+      <div class="pr-ayuda pr-ayuda-grande">
+        Un Excel o CSV con una fila por talle y color (o varios talles separados por coma en la misma celda).
+        Columnas: <b>Artículo</b>, Descripción, Marca, Tipo, <b>Talle</b>, <b>Color</b>, <b>Stock</b>, Precio, Costo, Código de barras.
+        Una fila sin artículo sigue al de arriba. Si el artículo ya existe, se le suman los talles y colores nuevos y se pone el stock que diga la lista.
+      </div>
+      <input type="file" id="pr_archivo" class="form-control" accept=".xlsx,.csv" />
+      <div id="pr_importar_vista"></div>
+    </section>
+
+    <!-- Marcas -->
+    <section class="pr-vista" id="pr_v_marcas" hidden>
+      <div class="pr-ayuda pr-ayuda-grande">
+        Cada marca con su descuento pagando en efectivo (por ejemplo 15 o 20). En la venta, el botón
+        <b>Precio en efectivo</b> lo aplica a cada prenda según su marca.
+      </div>
+      <table class="pr-tabla" id="pr_marcas_tabla"></table>
+      <div class="pr-acciones">
+        <button type="button" class="btn btn-outline-secondary" id="pr_marca_mas">+ Marca</button>
+        <button type="button" class="btn btn-primary" id="pr_marcas_guardar">Guardar marcas</button>
+      </div>
+      <div class="pr-estado" id="pr_marcas_estado" role="status"></div>
+    </section>
+  </div>
+</div>

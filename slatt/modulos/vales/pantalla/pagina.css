@@ -1,0 +1,120 @@
+/* Módulo VALES: vales por cambio y "Pagar con vale" en el cobro. */
+.va-pagina {
+  padding: 14px 16px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.va-titulo {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--sl-acento, #c9a96e);
+  margin-bottom: 14px;
+}
+.va-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.va-pestana {
+  border: 2px solid var(--sl-oscuro, #6f5530);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.va-pestana.activa {
+  background: var(--sl-oscuro, #6f5530);
+  color: var(--sl-sobre-oscuro, #fff);
+}
+.va-buscar {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+.va-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  background: #fff;
+}
+.va-tabla th,
+.va-tabla td {
+  border-bottom: 1px solid var(--sl-borde, #e8dcc6);
+  padding: 6px;
+  vertical-align: middle;
+}
+.va-tabla thead th {
+  background: var(--sl-acento-claro, #f6eedf);
+}
+.va-monto {
+  text-align: right;
+  white-space: nowrap;
+}
+.va-vacio {
+  color: #7c6a50;
+  text-align: center;
+  padding: 14px;
+}
+.va-ayuda {
+  font-size: 14px;
+  background: var(--sl-acento-claro, #f6eedf);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.va-ayuda-chica {
+  font-size: 12.5px;
+  color: #7c6a50;
+}
+.va-fila {
+  display: flex;
+  gap: 8px;
+}
+.va-fila input {
+  font-size: 16px;
+}
+.va-art {
+  margin-top: 8px;
+}
+.va-subtitulo {
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+.va-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.va-campos label {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.va-acciones {
+  margin-top: 14px;
+}
+.va-estado {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.va-ok {
+  color: #3f6212;
+}
+.va-error {
+  color: #b91c1c;
+}
+.va-cobro {
+  margin: 10px 0;
+  padding: 8px;
+  border: 1px dashed var(--sl-acento, #c9a96e);
+  border-radius: 8px;
+}
+.va-cobro label {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 4px;
+}

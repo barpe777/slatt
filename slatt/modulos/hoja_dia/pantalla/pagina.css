@@ -1,0 +1,298 @@
+/* Módulo HOJA DEL DÍA: la hoja amarilla del local, el mes y anotar gastos/retiros. */
+.hd-pagina {
+  padding: 14px 16px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.hd-angosta {
+  max-width: 560px;
+}
+.hd-titulo {
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--sl-acento, #c9a96e);
+  margin-bottom: 14px;
+}
+.hd-pestanas {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.hd-pestana {
+  border: 2px solid var(--sl-oscuro, #6f5530);
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hd-pestana.activa {
+  background: var(--sl-oscuro, #6f5530);
+  color: var(--sl-sobre-oscuro, #fff);
+}
+.hd-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.hd-controles input {
+  width: auto;
+  font-size: 15px;
+}
+.hd-aviso {
+  text-align: center;
+  color: #7c6a50;
+  padding: 20px;
+}
+/* La hoja: papel amarillo como la del local. */
+.hd-hoja {
+  background: #fdf3b3;
+  border: 2px solid #2f2416;
+  border-radius: 4px;
+  padding: 12px;
+  color: #1f1a12;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+}
+.hd-cab {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  border: 2px solid #2f2416;
+  padding: 6px 10px;
+  margin-bottom: -2px;
+  text-transform: uppercase;
+}
+.hd-cab b {
+  text-transform: none;
+}
+.hd-planilla {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12.5px;
+}
+.hd-planilla th {
+  border: 2px solid #2f2416;
+  text-align: left;
+  padding: 4px 8px;
+  font-size: 15px;
+}
+.hd-planilla td {
+  border: 1px solid #2f2416;
+  padding: 3px 6px;
+  height: 26px;
+  vertical-align: top;
+}
+.hd-planilla td.hd-det {
+  width: 22%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hd-planilla td.hd-monto {
+  width: 11%;
+  border-right: 2px solid #2f2416;
+}
+.hd-hora {
+  color: #6b5a3a;
+  font-size: 11px;
+}
+.hd-medio {
+  color: #6b5a3a;
+  font-size: 11px;
+}
+.hd-monto {
+  text-align: right;
+  white-space: nowrap;
+}
+.hd-pie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.hd-totales {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.hd-totales th,
+.hd-totales td {
+  border: 1px solid #2f2416;
+  padding: 4px 8px;
+}
+.hd-totales td {
+  text-align: right;
+  width: 45%;
+}
+.hd-totales .hd-fuerte th,
+.hd-totales .hd-fuerte td {
+  font-weight: 800;
+  border-width: 2px;
+}
+.hd-nota {
+  font-size: 13px;
+  color: #6b5a3a;
+  margin-top: 10px;
+}
+.hd-subtitulo {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 16px 0 6px;
+}
+.hd-barras {
+  display: grid;
+  gap: 5px;
+}
+.hd-barra {
+  display: grid;
+  grid-template-columns: 120px 1fr 52px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.hd-barra-fondo {
+  height: 14px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.hd-barra-fondo span {
+  display: block;
+  height: 100%;
+  background: var(--sl-acento-fuerte, #a8844c);
+}
+.hd-barra-pct {
+  text-align: right;
+  font-weight: 700;
+}
+.hd-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+}
+.hd-tabla th,
+.hd-tabla td {
+  border-bottom: 1px solid var(--sl-borde, #e8dcc6);
+  padding: 5px 6px;
+}
+.hd-tabla thead th,
+.hd-tabla tfoot th {
+  background: var(--sl-acento-claro, #f6eedf);
+}
+.hd-scroll {
+  overflow-x: auto;
+}
+.hd-numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.hd-numero {
+  background: #fff;
+  border: 2px solid var(--sl-oscuro, #6f5530);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.hd-numero span {
+  display: block;
+  font-size: 12px;
+  color: #7c6a50;
+}
+.hd-numero b {
+  font-size: 19px;
+}
+.hd-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.hd-ayuda {
+  font-size: 14px;
+  background: var(--sl-acento-claro, #f6eedf);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+#hd_form {
+  display: grid;
+  gap: 10px;
+}
+#hd_form label {
+  font-weight: 600;
+  font-size: 13px;
+  margin: 0;
+}
+#hd_form input[type="text"] {
+  font-size: 17px;
+  margin-top: 3px;
+}
+.hd-tipos {
+  display: flex;
+  gap: 18px;
+}
+.hd-tipos label {
+  font-size: 16px !important;
+}
+body:not(.slatt-jefe) .hd-solo-jefe {
+  display: none !important;
+}
+.hd-estado {
+  font-size: 14px;
+}
+.hd-ok {
+  color: #3f6212;
+}
+.hd-error {
+  color: #b91c1c;
+}
+
+/* Cierre de caja "a ciegas" para la vendedora: cuenta y anota, pero no ve lo que
+   tendría que haber, la diferencia ni el resumen de cobros (solo los jefes). */
+body:not(.slatt-jefe) #payment_tally_tbody td:nth-child(2),
+body:not(.slatt-jefe) #payment_tally_tbody td:nth-child(4),
+body:not(.slatt-jefe) table:has(#payment_tally_tbody) thead th:nth-child(2),
+body:not(.slatt-jefe) table:has(#payment_tally_tbody) thead th:nth-child(4),
+body:not(.slatt-jefe) .card:has(#payment_receive) {
+  visibility: hidden;
+}
+body:not(.slatt-jefe) .card:has(#payment_receive),
+body:not(.slatt-jefe) .card:has(#register_total_sales) {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .hd-pie,
+  .hd-dos {
+    grid-template-columns: 1fr;
+  }
+  .hd-planilla {
+    table-layout: auto;
+    font-size: 11.5px;
+  }
+  .hd-planilla td.hd-det {
+    max-width: 120px;
+  }
+  .hd-barra {
+    grid-template-columns: 90px 1fr 46px;
+  }
+}
+@media print {
+  .hd-controles,
+  .hd-pestanas,
+  #slatt_barra {
+    display: none !important;
+  }
+  .hd-hoja {
+    box-shadow: none;
+  }
+}

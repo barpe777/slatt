@@ -1,0 +1,373 @@
+{
+  "id": "patitas",
+  "nombre": "Patitas Lencería",
+  "nombre_corto": "Patitas",
+  "rubro": "Lencería y ropa interior femenina: corpiños (contorno y copa), bombachas, conjuntos, medias, pijamas",
+  "logo": "logo.svg",
+  "espera": "espera.svg",
+  "logo_barra": "icono.svg",
+  "tienda": {
+    "direccion": "Rojas 61, Local 12, Galería Unión, Monte Grande",
+    "telefono": "",
+    "instagram": "@patitaslenceriia"
+  },
+  "puerto": 3002,
+  "moneda": "ARS",
+  "zona_horaria": "America/Argentina/Buenos_Aires",
+  "modulos": [
+    "prendas",
+    "vales",
+    "hoja_dia",
+    "cliente_venta",
+    "vender_sin_stock",
+    "personalizacion",
+    "mejoras"
+  ],
+  "tema": "simple",
+  "colores": {
+    "barra": "#f3ebdd",
+    "sobre_barra": "#4a3920",
+    "oscuro": "#6f5530",
+    "oscuro_2": "#8a6b3d",
+    "sobre_oscuro": "#ffffff",
+    "acento": "#c9a96e",
+    "acento_fuerte": "#a8844c",
+    "acento_claro": "#f6eedf",
+    "sobre_acento": "#2f2416",
+    "fondo": "#fbf8f2",
+    "borde": "#e8dcc6",
+    "texto": "#2f2416",
+    "enlace": "#8a6b3d",
+    "raya_1": "#a8844c",
+    "raya_2": "#e8dcc6",
+    "foco": "rgba(168, 132, 76, 0.3)"
+  },
+  "nombre_barra": "Patitas",
+  "inicio": "sales/new",
+  "barra": [
+    {
+      "id": "ventas",
+      "texto": "Vender",
+      "ir": "sales/new"
+    },
+    {
+      "id": "articulos",
+      "texto": "Artículos",
+      "botones": [
+        {
+          "texto": "Artículos por talle y color",
+          "ir": "prendas"
+        },
+        {
+          "texto": "Clientas",
+          "ir": "customers"
+        },
+        {
+          "texto": "Categorías",
+          "ir": "categories",
+          "solo_admin": true
+        },
+        {
+          "texto": "Movimientos de stock",
+          "ir": "stocklogs"
+        }
+      ]
+    },
+    {
+      "id": "caja",
+      "texto": "Caja",
+      "botones": [
+        {
+          "texto": "Abrir / cerrar caja",
+          "ir": "settings/cashregister"
+        },
+        {
+          "texto": "Anotar gasto o retiro",
+          "ir": "hoja_dia_gasto"
+        },
+        {
+          "texto": "Vales por cambio",
+          "ir": "vales"
+        },
+        {
+          "texto": "Señas y apartados (cuenta corriente)",
+          "ir": "customerreport"
+        },
+        {
+          "texto": "Hoja del día y del mes",
+          "ir": "hoja_dia",
+          "solo_jefes": true
+        },
+        {
+          "texto": "Listado de ventas",
+          "ir": "sales",
+          "solo_jefes": true
+        },
+        {
+          "texto": "Reporte de ventas",
+          "ir": "quickreport",
+          "solo_admin": true
+        },
+        {
+          "texto": "Reporte de dinero",
+          "ir": "paymentreport",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "texto": "Config.",
+      "titulo": "Configuración",
+      "botones": [
+        {
+          "texto": "Tamaño de letras",
+          "ir": "personalizacion"
+        },
+        {
+          "texto": "Mejoras y quejas",
+          "ir": "mejoras"
+        },
+        {
+          "texto": "Usuarios",
+          "ir": "users",
+          "solo_admin": true
+        },
+        {
+          "texto": "Datos del local",
+          "ir": "settings/general",
+          "solo_admin": true
+        },
+        {
+          "texto": "Funciones",
+          "ir": "settings/modules",
+          "solo_admin": true
+        }
+      ]
+    },
+    {
+      "id": "salir",
+      "texto": "Salir",
+      "accion": "salir"
+    }
+  ],
+  "categorias": [
+    "Corpiño",
+    "Bombacha",
+    "Conjunto",
+    "Medias",
+    "Pijama",
+    "Camisón",
+    "Body",
+    "Malla",
+    "Boxer",
+    "Accesorio",
+    "Otro"
+  ],
+  "formas_de_pago": [
+    "Efectivo",
+    "Débito",
+    "Crédito",
+    "Transferencia",
+    "MercadoPago",
+    "Vale"
+  ],
+  "ajustes_posnic": {
+    "stock_management": true,
+    "stock_management_log": true,
+    "cash_register_enable": true,
+    "module_credit_enable": true,
+    "module_tax_enable": false,
+    "module_cashbook_enable": false,
+    "module_channels_enable": false,
+    "module_captain_enable": false,
+    "module_delivery_partners_enable": false,
+    "module_demo_data_enable": false,
+    "module_kiosk_enable": false,
+    "module_marketing_enable": false,
+    "module_messaging_enable": false,
+    "module_online_ordering_enable": false,
+    "module_recyclebin_enable": false,
+    "module_webshop_enable": false,
+    "module_themes_enable": false,
+    "module_billing_outlets_enable": false,
+    "quotes_enable": false,
+    "invoices_enable": false,
+    "staff_shifts_enable": false,
+    "table_options": "disable",
+    "ask_posnic_enabled": false
+  },
+  "menu_ocultar": [
+    "askposnic",
+    "kot_v2",
+    "onlineorders",
+    "invoices",
+    "quotes",
+    "purchaseorders",
+    "receivingreport",
+    "suppliers",
+    "variants",
+    "units",
+    "pricesettings",
+    "inventorycounts",
+    "expiryreport",
+    "customercategory",
+    "extensions",
+    "branches",
+    "billingoutlets",
+    "gstrOne",
+    "gstrTwo",
+    "gstrTwob",
+    "gstrThree",
+    "gstrNine",
+    "settings/ai",
+    "settings/branchpayments",
+    "settings/captainapp",
+    "settings/cashbook",
+    "settings/cloudsync",
+    "settings/deliverypartners",
+    "settings/demodata",
+    "settings/integrations",
+    "settings/kioskmachine",
+    "settings/marketingmodule",
+    "settings/messagingmodule",
+    "settings/mobilepos",
+    "settings/onlineordering",
+    "settings/quotes",
+    "settings/invoices",
+    "settings/recyclebin",
+    "settings/tableorder",
+    "settings/taxmodule",
+    "settings/theme",
+    "settings/webshop",
+    "settings/workforce",
+    "settings/updates"
+  ],
+  "pestanas_ocultar": [
+    "purchase"
+  ],
+  "prendas": {
+    "talles": {
+      "Corpiño (contorno y copa)": {
+        "contornos": [
+          "80",
+          "85",
+          "90",
+          "95",
+          "100",
+          "105",
+          "110"
+        ],
+        "copas": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "Letras": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "XXXL"
+      ],
+      "Números": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "Único": [
+        "Único"
+      ]
+    },
+    "colores": [
+      "Negro",
+      "Blanco",
+      "Natural",
+      "Piel",
+      "Nude",
+      "Rosa",
+      "Rojo",
+      "Bordó",
+      "Azul",
+      "Gris",
+      "Estampado",
+      "Surtido",
+      "Multicolor"
+    ],
+    "marcas": []
+  },
+  "roles": [
+    {
+      "nombre": "Vendedor",
+      "clave": "vendedor",
+      "descripcion": "Vendedora del mostrador: vende, carga clientas y da de alta artículos y stock. No ve el dinero del día ni los reportes.",
+      "access": {
+        "dashboard": {
+          "read": true,
+          "financials": false
+        },
+        "sales": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "customer": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "item": {
+          "read": true,
+          "write": true,
+          "delete": false
+        },
+        "category": {
+          "read": true,
+          "write": false,
+          "delete": false
+        },
+        "report": {
+          "read": false
+        },
+        "user": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "receiving": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "supplier": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "expense": {
+          "read": false,
+          "write": false,
+          "delete": false
+        },
+        "branch": {
+          "read": false,
+          "write": false,
+          "delete": false
+        }
+      }
+    }
+  ],
+  "cajas": [
+    "Caja 1",
+    "Caja dueña"
+  ]
+}
