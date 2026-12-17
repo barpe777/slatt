@@ -346,3 +346,28 @@ body.slatt-simple .rightbar {
 body:not(.slatt-jefe) [data-solo-jefes] {
   display: none !important;
 }
+
+/* Rayito de "Venta rápida" dentro de las cajas de la venta (carga por código, prendas). */
+.slatt-rapida {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  height: 44px;
+  padding: 0 14px;
+  background: #fbbf24;
+  color: #1f2937;
+  border: 2px solid #b45309;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.slatt-rapida:hover,
+.slatt-rapida:focus {
+  background: #f59e0b;
+  color: #111827;
+}
+.slatt-rapida .feather {
+  font-size: 18px;
+}

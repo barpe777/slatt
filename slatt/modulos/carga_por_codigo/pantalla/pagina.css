@@ -114,3 +114,8 @@
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* El rayito de venta rápida (el de Posnic quedó escondido con el buscador). */
+.cc-rapida {
+  margin-top: 14px;
+}

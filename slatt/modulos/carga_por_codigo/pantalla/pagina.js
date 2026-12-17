@@ -44,6 +44,10 @@
       '<div class="cc-opciones" id="cc_opciones" hidden></div>' +
       "</div>" +
       '<div class="cc-estado" id="cc_estado" role="status"></div>';
+    var rapida = document.createElement("div");
+    rapida.className = "cc-rapida";
+    rapida.appendChild(Slatt.botonVentaRapida());
+    caja.appendChild(rapida);
     columna.insertBefore(caja, columna.firstChild);
     enfocar();
   }
