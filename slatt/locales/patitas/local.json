@@ -173,6 +173,7 @@
     "Vale"
   ],
   "ajustes_posnic": {
+    "quick_sale_enable": true,
     "stock_management": true,
     "stock_management_log": true,
     "cash_register_enable": true,

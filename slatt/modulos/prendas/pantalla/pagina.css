@@ -314,6 +314,11 @@ body:not(.pr-admin) .pr-solo-admin {
 }
 
 /* ---- caja "Artículo" en la venta ---- */
+/* El rayito va en esta caja (bien a la vista); el de Posnic, casi invisible sobre el
+   beige, se esconde para que no haya dos. */
+#sales_new #quick_sale_btn {
+  display: none !important;
+}
 .pv-caja {
   background: #fff;
   border: 2px solid var(--sl-oscuro, #6f5530);

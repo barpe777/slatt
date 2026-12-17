@@ -696,6 +696,7 @@
       '<button type="button" class="btn pv-efectivo" id="pv_efectivo" title="Aplica el descuento en efectivo de cada marca">Precio en efectivo</button>' +
       "</div>" +
       '<div id="pv_resultado"></div>';
+    caja.querySelector(".pv-fila").appendChild(Slatt.botonVentaRapida());
     columna.insertBefore(caja, columna.firstChild);
   }
 

@@ -141,6 +141,28 @@
       $("#" + idPagina).show();
     },
 
+    /* El rayito de "Venta rápida" de Posnic (monto y listo), para que un módulo lo ponga
+       en su propia caja de la venta. Si al usuario le sacaron el permiso, no se muestra. */
+    botonVentaRapida: function () {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn slatt-rapida";
+      b.title = "Venta rápida: cargás solo el monto";
+      b.innerHTML = '<i class="feather icon-zap"></i><span>Venta rápida</span>';
+      b.addEventListener("click", function () {
+        if (window.PosnicPro && PosnicPro.sales && PosnicPro.sales.quickSale) {
+          PosnicPro.sales.quickSale.open();
+          // El título de esa ventana viene fijo en inglés ("Quick sale").
+          $("#quick_sale_modal .modal-title").html('<i class="feather icon-zap mr-2"></i>Venta rápida');
+        }
+      });
+      var pos = window.PosnicPro && PosnicPro.userACL && PosnicPro.userACL.pos;
+      if (pos && typeof pos === "object" && pos.quick_sale === false) {
+        b.style.display = "none";
+      }
+      return b;
+    },
+
     registrarModulo: function (m) {
       Slatt.agregarAlMenu({
         nombre: m.nombre,
@@ -339,6 +361,28 @@
       timer._slatt = true;
     }
   }
+
+  /*
+   * La lista de artículos de la venta: Posnic le da un alto fijo (alto de la ventana
+   * menos 270 px) sin contar las cajas que Slatt pone arriba (cliente, artículo, código).
+   * Así la página quedaba más alta que la pantalla y se podía bajar a un espacio vacío.
+   * Acá el alto se calcula para que la lista termine justo al pie de la pantalla.
+   * En el celular la lista va con la página (celular.css) y no se toca.
+   */
+  function altoListaVenta() {
+    if (!/^#\/sales\/new/.test(location.hash) || window.innerWidth <= 767) return;
+    $("#sales_new_productList:visible, #sales_new_categoryList:visible").each(function () {
+      var arriba = this.getBoundingClientRect().top + window.pageYOffset;
+      var alto = Math.max(160, Math.floor(window.innerHeight - arriba - 60));
+      if (Math.abs($(this).outerHeight() - alto) > 2) {
+        $(this).css({ height: alto, "max-height": alto, overflow: "auto" });
+      }
+    });
+  }
+  setInterval(altoListaVenta, 600);
+  window.addEventListener("resize", function () {
+    setTimeout(altoListaVenta, 0);
+  });
 
   /* Comercio recién creado o local.json cambiado: al entrar un admin se aplica solo. */
   function aplicarSiFalta(local) {
