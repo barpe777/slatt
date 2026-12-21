@@ -372,7 +372,7 @@
       '<div class="cv-caja-cab"><b>' + E(c.caja) + "</b> <span>" + E(c.estado) + (c.usuario ? " · " + E(c.usuario) : "") +
       " · abrió " + E(c.abrio) + (c.cerro ? " · cerró " + E(c.cerro) : "") + "</span></div>" +
       '<div class="cv-caja-numeros">' +
-      "<span>Apertura <b>" + plata(c.apertura) + "</b></span>" +
+      "<span>Apertura <b>" + plata(c.apertura) + '</b> <button type="button" class="btn btn-link cv-cambiar" data-cv-apertura="' + E(c.id) + '" data-monto="' + E(c.apertura) + '">cambiar</button></span>' +
       "<span>Tendría que haber <b>" + plata(c.esperado) + "</b></span>" +
       "<span>Contado <b>" + plata(c.contado) + "</b></span>" +
       "<span>Diferencia <b>" + diferencia(c.diferencia) + "</b></span>" +
@@ -393,8 +393,37 @@
       "</div></div>"
     );
   }
+  /* Cambiar la plata inicial: el número se vuelve un campo editable. */
+  $id("cv_ca_lista").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cv-apertura]");
+    if (!b) return;
+    var span = b.parentNode;
+    span.innerHTML =
+      'Apertura <form class="cv-form-apertura" data-cv-caja-apertura="' + E(b.dataset.cvApertura) + '">' +
+      '<input class="form-control form-control-sm" name="monto" inputmode="decimal" value="' + E(String(b.dataset.monto).replace(".", ",")) + '" required />' +
+      '<button type="submit" class="btn btn-sm btn-primary">Guardar</button></form>';
+    var campo = span.querySelector("input");
+    campo.focus();
+    campo.select();
+  });
+
   $id("cv_ca_lista").addEventListener("submit", function (e) {
     var f = e.target;
+    if (f.dataset.cvCajaApertura) {
+      e.preventDefault();
+      var bot = f.querySelector("button");
+      bot.disabled = true;
+      Slatt.api("POST", API + "/cajas/" + f.dataset.cvCajaApertura + "/apertura", { monto: f.elements.monto.value })
+        .then(function (r) {
+          Slatt.aviso("success", r.caja + ": ahora arranca con " + plata(r.apertura) + ".");
+          cargarCajas();
+        })
+        .catch(function (err) {
+          bot.disabled = false;
+          Slatt.aviso("error", err.message);
+        });
+      return;
+    }
     var id = f.dataset.cvCajaMov || f.dataset.cvCajaVenta;
     if (!id) return;
     e.preventDefault();

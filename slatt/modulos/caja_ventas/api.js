@@ -18,6 +18,7 @@
  *   GET  /cajas?desde&hasta              (jefes) cajas de esos días, con sus movimientos
  *   POST /cajas/:id/movimiento { tipo, monto, detalle }   (jefes) gasto, retiro o ingreso
  *        olvidado en una caja anterior (también cerrada)
+ *   POST /cajas/:id/apertura { monto }   (jefes) cambia la plata inicial de una caja
  *   POST /cajas/:id/venta { numero }     (jefes) pasa una venta a esa caja (la que se
  *        olvidaron de cargar ese día y se cargó después)
  *   GET  /libre                          la caja que se abrió sola y todavía no tomó nadie
@@ -615,6 +616,28 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
       ok(res, { caja: caja.register_name || "Caja", ...reporte.resumenCaja({ ...despues, ...recalculoCierre(despues) }) });
     } catch (e) {
       falla(res, e, "movimiento");
+    }
+  });
+
+  /* Cambiar con cuánta plata arrancó una caja (abierta o cerrada). */
+  router.post("/cajas/:id/apertura", soloJefes, async (req, res) => {
+    const monto = montoDe(req.body?.monto);
+    if (!(monto >= 0) || String(req.body?.monto ?? "").trim() === "") return error(res, 400, "Poné con cuánto arrancó la caja.");
+    try {
+      const col = (await db()).collection("cashregister");
+      const caja = await cajaDelComercio(req, req.params.id);
+      const antes = r2(num(caja.opening_float));
+      const despues = { ...caja, opening_float: monto };
+      await col.updateOne(
+        { _id: caja._id },
+        {
+          $set: { opening_float: monto, ...recalculoCierre(despues) },
+          $push: { slatt_cambios: nota(req, `Apertura: ${antes} -> ${monto}`) },
+        },
+      );
+      ok(res, { caja: caja.register_name || "Caja", ...reporte.resumenCaja({ ...despues, ...recalculoCierre(despues) }) });
+    } catch (e) {
+      falla(res, e, "apertura");
     }
   });
 
