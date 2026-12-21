@@ -75,8 +75,8 @@
           "ir": "listado_ventas"
         },
         {
-          "texto": "Cuenta corriente",
-          "ir": "customerreport"
+          "texto": "Cuentas corrientes",
+          "ir": "cuentas_corrientes"
         },
         {
           "texto": "Señas y reservas",
