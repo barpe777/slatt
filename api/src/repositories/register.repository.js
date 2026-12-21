@@ -612,6 +612,14 @@ class RegisterRepository {
               current_user_id: currentUserIdToSave,
               lock_device_id: deviceId,
               lock_acquired_at: document.lock_acquired_at || new Date(),
+              // A session left open with no owner (opened on its own when the
+              // previous one closed) takes the name of whoever picks it up.
+              ...(ownerId
+                ? {}
+                : {
+                    current_user:
+                      this.model.user?.username || this.model.user?.firstname || 'system',
+                  }),
             },
           }
         );

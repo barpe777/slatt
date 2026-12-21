@@ -1,0 +1,108 @@
+<!-- Módulo CAJA Y VENTAS (pantallas): #/listado_ventas, #/senas_reservas,
+     #/reporte_ventas, #/reporte_dinero (jefes) y #/cajas_anteriores (jefes). -->
+<div class="vertical-layout page_loader" id="listado_ventas" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Listado de ventas</div>
+    <div class="cv-controles" data-cv-fechas="listado_ventas"></div>
+    <div class="cv-buscar"><input type="search" id="cv_lv_buscar" class="form-control" placeholder="Buscar artículo, cliente, número o medio de pago" /></div>
+    <div class="cv-aviso" id="cv_lv_aviso" hidden></div>
+    <div id="cv_lv_resumen" class="cv-resumen"></div>
+    <div id="cv_lv_lista"></div>
+    <div class="cv-pie"><a href="#/sales">Ver el listado viejo (para devoluciones e imprimir)</a></div>
+  </div>
+</div>
+
+<div class="vertical-layout page_loader" id="senas_reservas" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Señas y reservas</div>
+    <div class="cv-ayuda">
+      <b>Señadas</b>: pagaron una parte y deben el resto. <b>Reservadas</b>: están pagas pero el producto
+      todavía no se lo llevaron. Cuando pagan el resto tocá <b>Cobrar</b>; cuando se lo llevan, <b>Entregado</b>.
+    </div>
+    <div class="cv-aviso" id="cv_sr_aviso" hidden></div>
+    <div class="cv-subtitulo">Señadas (deben plata)</div>
+    <div id="cv_sr_senadas"></div>
+    <div class="cv-subtitulo">Reservadas (pagas, sin entregar)</div>
+    <div id="cv_sr_reservadas"></div>
+  </div>
+</div>
+
+<div class="vertical-layout page_loader" id="reporte_ventas" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Reporte de ventas</div>
+    <div class="cv-controles" data-cv-fechas="reporte_ventas"></div>
+    <div class="cv-aviso" id="cv_rv_aviso" hidden></div>
+    <div id="cv_rv_contenido" hidden>
+      <div class="cv-numeros" id="cv_rv_numeros"></div>
+      <div class="cv-subtitulo">Completas <small>(pagas y entregadas, en estas fechas)</small></div>
+      <div id="cv_rv_completas"></div>
+      <div class="cv-subtitulo">Reservadas <small>(pagas pero sin entregar, de cualquier fecha)</small></div>
+      <div id="cv_rv_reservadas"></div>
+      <div class="cv-subtitulo">Señadas <small>(deben plata, de cualquier fecha)</small></div>
+      <div id="cv_rv_senadas"></div>
+      <div class="cv-subtitulo">Plata que entró de cuenta corriente <small>(en estas fechas)</small></div>
+      <div id="cv_rv_cc"></div>
+    </div>
+  </div>
+</div>
+
+<div class="vertical-layout page_loader" id="reporte_dinero" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Reporte de dinero</div>
+    <div class="cv-controles" data-cv-fechas="reporte_dinero"></div>
+    <div class="cv-filtros" id="cv_rd_filtros">
+      <button type="button" class="cv-filtro activo" data-origen="">Todo</button>
+      <button type="button" class="cv-filtro" data-origen="efectivo">Efectivo</button>
+      <button type="button" class="cv-filtro" data-origen="banco">Banco</button>
+      <button type="button" class="cv-filtro" data-origen="vale">Vales</button>
+    </div>
+    <div class="cv-aviso" id="cv_rd_aviso" hidden></div>
+    <div id="cv_rd_contenido" hidden>
+      <div class="cv-numeros" id="cv_rd_numeros"></div>
+      <div id="cv_rd_lista"></div>
+    </div>
+  </div>
+</div>
+
+<div class="vertical-layout page_loader" id="cajas_anteriores" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Cajas anteriores</div>
+    <div class="cv-ayuda">
+      Para corregir una caja de otro día: agregale un gasto, retiro o ingreso que no se anotó, o pasale una venta
+      que se olvidaron de cargar (primero cargala normal en <b>Vender</b> y después poné acá su número).
+    </div>
+    <div class="cv-controles" data-cv-fechas="cajas_anteriores"></div>
+    <div class="cv-aviso" id="cv_ca_aviso" hidden></div>
+    <div id="cv_ca_lista"></div>
+  </div>
+</div>
+
+<!-- Ventana para cobrar el saldo de una venta señada. -->
+<div class="cv-fondo" id="cv_cobrar" hidden>
+  <form class="cv-ventana" id="cv_cobrar_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Cobrar saldo <span id="cv_cobrar_numero"></span></div>
+    <div class="cv-ventana-info" id="cv_cobrar_info"></div>
+    <label>¿Cuánto paga?<input type="text" id="cv_cobrar_monto" class="form-control" inputmode="decimal" required /></label>
+    <label>¿Cómo paga?<select id="cv_cobrar_medio" class="form-control"></select></label>
+    <label class="cv-check"><input type="checkbox" id="cv_cobrar_lleva" checked /> Se lo lleva ahora</label>
+    <div class="cv-estado" id="cv_cobrar_estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" id="cv_cobrar_cancelar">Cancelar</button>
+      <button type="submit" class="btn btn-primary" id="cv_cobrar_ok">Cobrar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Después de cerrar la caja: se abre la siguiente sola. -->
+<div class="cv-fondo" id="cv_siguiente" hidden>
+  <form class="cv-ventana" id="cv_siguiente_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Caja cerrada</div>
+    <div class="cv-ventana-info" id="cv_siguiente_info"></div>
+    <label>¿Cuánto retirás ahora? <small>(dejalo vacío si no sacás nada)</small><input type="text" id="cv_siguiente_retiro" class="form-control" inputmode="decimal" placeholder="$ 0" /></label>
+    <div class="cv-ventana-info" id="cv_siguiente_queda"></div>
+    <div class="cv-estado" id="cv_siguiente_estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="submit" class="btn btn-primary" id="cv_siguiente_ok">Abrir la caja siguiente</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,97 @@
+/* Módulo CAJA Y VENTAS: listado, señas y reservas, reportes y cajas anteriores. */
+.cv-pagina { padding: 14px 18px 60px; max-width: 980px; margin: 0 auto; }
+.cv-titulo {
+  font-size: 19px; font-weight: 700; text-align: center; padding-bottom: 10px;
+  border-bottom: 3px solid var(--sl-acento, #ffd418); margin-bottom: 14px;
+}
+.cv-ayuda { font-size: 14px; color: #4b5563; background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.cv-controles { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.cv-controles input { width: auto; font-size: 15px; }
+.cv-buscar { margin-bottom: 10px; }
+.cv-aviso, .cv-vacio { text-align: center; font-size: 15px; padding: 18px 10px; color: #6b7280; }
+.cv-resumen { font-size: 14px; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cv-subtitulo { font-size: 16px; font-weight: 700; margin: 20px 0 8px; }
+.cv-subtitulo small { font-weight: 400; color: #6b7280; font-size: 13px; }
+.cv-pie { text-align: center; margin-top: 18px; font-size: 13px; }
+.cv-gris { color: #6b7280; }
+
+/* Una venta */
+.cv-venta { background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-left: 5px solid #16a34a; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
+.cv-venta.cv-est-senada { border-left-color: #d97706; }
+.cv-venta.cv-est-reservada { border-left-color: #2563eb; }
+.cv-venta.cv-est-sin_cobrar { border-left-color: #b91c1c; }
+.cv-venta-cab { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-size: 14px; }
+.cv-hora { font-weight: 700; }
+.cv-num, .cv-vendedor { color: #6b7280; font-size: 13px; }
+.cv-cliente { font-weight: 600; }
+.cv-total { margin-left: auto; font-weight: 700; font-size: 16px; }
+.cv-arts { font-size: 15px; margin: 3px 0; }
+.cv-pagos { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.cv-chip { display: inline-block; font-size: 12.5px; border-radius: 999px; padding: 1px 9px; background: #f3f4f6; border: 1px solid #e5e7eb; white-space: nowrap; }
+.cv-chip.cv-efectivo { background: #dcfce7; border-color: #bbf7d0; }
+.cv-chip.cv-banco { background: #dbeafe; border-color: #bfdbfe; }
+.cv-chip.cv-vale { background: #fef3c7; border-color: #fde68a; }
+.cv-estado-venta { font-size: 12.5px; color: #374151; font-weight: 600; }
+.cv-cobro { font-size: 13px; margin-top: 4px; }
+.cv-acciones { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* Números de arriba de los reportes */
+.cv-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 6px; }
+.cv-numero { background: #fff; border: 2px solid var(--sl-oscuro, #141414); border-radius: 10px; box-shadow: 3px 3px 0 var(--sl-oscuro, #141414); padding: 8px 12px; }
+.cv-numero span { display: block; font-size: 13px; color: #6b7280; }
+.cv-numero b { font-size: 21px; }
+.cv-numero small { display: block; font-size: 12px; color: #6b7280; }
+
+/* Tablas */
+.cv-tabla { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; margin-bottom: 8px; }
+.cv-tabla th, .cv-tabla td { padding: 6px 8px; border-bottom: 1px solid #eef0f3; text-align: left; vertical-align: top; }
+.cv-tabla th { font-size: 12.5px; color: #6b7280; font-weight: 600; }
+.cv-monto { text-align: right !important; white-space: nowrap; }
+.cv-fila-total td { font-weight: 700; border-top: 2px solid #d1d5db; }
+.cv-dinero .cv-entro .cv-monto { color: #15803d; font-weight: 600; }
+.cv-dinero .cv-salio .cv-monto { color: #b91c1c; font-weight: 600; }
+.cv-filtros { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px; }
+.cv-filtro { border: 1px solid var(--sl-borde, #d1d5db); background: #fff; border-radius: 999px; padding: 3px 14px; font-size: 14px; }
+.cv-filtro.activo { background: var(--sl-oscuro, #141414); color: #fff; border-color: var(--sl-oscuro, #141414); }
+
+/* Cajas anteriores */
+.cv-caja { background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.cv-caja-cab { font-size: 15px; margin-bottom: 6px; }
+.cv-caja-cab span { color: #6b7280; font-size: 13px; }
+.cv-caja-numeros { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; }
+.cv-detalle { margin: 8px 0; font-size: 14px; }
+.cv-detalle summary { cursor: pointer; color: var(--sl-enlace, #2563eb); }
+.cv-agregado { font-size: 11px; background: #fef3c7; border-radius: 4px; padding: 0 5px; }
+.cv-agregar form { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cv-agregar select, .cv-agregar input { width: auto; flex: 1 1 120px; }
+.cv-estado { font-size: 13px; margin-top: 4px; }
+.cv-estado.error { color: #b91c1c; }
+
+/* "Se lleva después" en la venta */
+.cv-reserva { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.cv-reserva input { width: 20px; height: 20px; }
+.cv-reserva small { font-weight: 400; color: #6b7280; }
+
+/* Ventanas (cobrar saldo, caja siguiente) */
+.cv-fondo { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 14px; }
+.cv-fondo[hidden] { display: none; }
+.cv-ventana { background: #fff; border-radius: 12px; padding: 16px 18px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.cv-ventana label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; margin: 0; }
+.cv-ventana label small { font-weight: 400; color: #6b7280; }
+.cv-ventana .cv-check { flex-direction: row; align-items: center; gap: 8px; }
+.cv-ventana .cv-check input { width: 18px; height: 18px; }
+.cv-ventana-titulo { font-size: 18px; font-weight: 700; }
+.cv-ventana-info { font-size: 14px; color: #374151; }
+.cv-botones { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (max-width: 767px) {
+  .cv-pagina { padding: 10px 8px 90px; }
+  .cv-controles .cv-imprimir { display: none; }
+  .cv-dinero th:nth-child(2), .cv-dinero td:nth-child(2) { display: none; }
+  .cv-tabla { font-size: 13px; }
+}
+@media print {
+  .cv-controles, .cv-buscar, .cv-acciones, .cv-agregar, .cv-filtros, .cv-pie { display: none !important; }
+  .cv-detalle[open] summary, .cv-detalle summary { display: none; }
+}
+.cv-acciones .btn-link { font-size: 13px; color: #6b7280; padding: 2px 4px; text-decoration: underline; }

@@ -90,8 +90,12 @@
           "ir": "vales"
         },
         {
-          "texto": "Señas y apartados (cuenta corriente)",
+          "texto": "Cuenta corriente de clientas",
           "ir": "customerreport"
+        },
+        {
+          "texto": "Señas y reservas",
+          "ir": "senas_reservas"
         },
         {
           "texto": "Hoja del día y del mes",
@@ -100,18 +104,23 @@
         },
         {
           "texto": "Listado de ventas",
-          "ir": "sales",
+          "ir": "listado_ventas",
           "solo_jefes": true
         },
         {
           "texto": "Reporte de ventas",
-          "ir": "quickreport",
+          "ir": "reporte_ventas",
           "solo_admin": true
         },
         {
           "texto": "Reporte de dinero",
-          "ir": "paymentreport",
+          "ir": "reporte_dinero",
           "solo_admin": true
+        },
+        {
+          "texto": "Cajas anteriores",
+          "ir": "cajas_anteriores",
+          "solo_jefes": true
         }
       ]
     },

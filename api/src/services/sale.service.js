@@ -1967,7 +1967,13 @@ const processSale = async (
         // Human-readable sale number for UI (e.g. SDS000123)
         sale_no: salePrefixedId,
         date: mongo_date,
-        register_amount: parseFloat(finalSaleTotAmount),
+        // A part-paid sale (deposit) only puts what was actually paid in the
+        // drawer; the rest is collected later. Counting the whole total made
+        // the expected cash at close too high.
+        register_amount:
+          String(partialCheck) === 'true'
+            ? Math.min(parseFloat(finalSaleTotAmount), Math.max(0, parseFloat(partialBalance) || 0))
+            : parseFloat(finalSaleTotAmount),
         register_discount: parseFloat(sale_discount_amount),
         register_tax: parseFloat(sale_tax_amount),
         registerItems_return_total: 0.0,

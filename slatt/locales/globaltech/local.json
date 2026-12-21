@@ -92,11 +92,15 @@
         },
         {
           "texto": "Listado de ventas",
-          "ir": "sales"
+          "ir": "listado_ventas"
         },
         {
           "texto": "Cuenta corriente",
           "ir": "customerreport"
+        },
+        {
+          "texto": "Señas y reservas",
+          "ir": "senas_reservas"
         },
         {
           "texto": "Reporte del día",
@@ -105,13 +109,18 @@
         },
         {
           "texto": "Reporte de ventas",
-          "ir": "quickreport",
+          "ir": "reporte_ventas",
           "solo_admin": true
         },
         {
           "texto": "Reporte de dinero",
-          "ir": "paymentreport",
+          "ir": "reporte_dinero",
           "solo_admin": true
+        },
+        {
+          "texto": "Cajas anteriores",
+          "ir": "cajas_anteriores",
+          "solo_jefes": true
         }
       ]
     },

@@ -274,7 +274,7 @@ $(document).on('click', '.mobile-inventory-close', function () {
         matches.slice(offset, offset + auditPageSize).forEach(function (r) {
             var tr = $('<tr>').appendTo(body);
             [r.sku, r.name, r.unit, r.quantity == null ? 'Invalid stock' : (r.quantity / 1000).toFixed(3)].forEach(function (v) { $('<td>').text(v).appendTo(tr); });
-            $('<td>').append($('<input class="form-control audit-new" type="number" min="0" step="0.001" placeholder="No change" data-t-placeholder="lang_no_change" style="width:110px">').attr('data-id', r.id).attr('aria-label', 'New stock for ' + r.name).val(edits[r.id] ?? '')).appendTo(tr);
+            $('<td>').append($('<input class="form-control audit-new" type="number" min="0" step="any" placeholder="No change" data-t-placeholder="lang_no_change" style="width:110px">').attr('data-id', r.id).attr('aria-label', 'New stock for ' + r.name).val(edits[r.id] ?? '')).appendTo(tr);
             $('<td>').append($('<input class="form-control audit-reason" list="audit_reasons" placeholder="Choose or type" data-t-placeholder="lang_choose_or_type" maxlength="500" style="width:200px">').attr('data-id', r.id).attr('aria-label', 'Reason for ' + r.name).val(reasons[r.id] || '')).appendTo(tr);
         });
         $('#audit_page_info').text((matches.length ? offset + 1 : 0) + '–' + Math.min(offset + auditPageSize, matches.length) + ' of ' + matches.length + ' products · Page ' + auditPage + ' of ' + pages);
@@ -491,7 +491,7 @@ $(document).on('click', '.mobile-inventory-close', function () {
     }
     function renderEntryRows(){
         var body=$('#sp_entry_rows').empty();selected.forEach(function(l){var tr=$('<tr>').attr('data-id',l.itemId).appendTo(body);[l.name,l.unit,(l.available/1000).toFixed(3)].forEach(function(v){$('<td>').text(v).appendTo(tr);});
-            $('<td>').append($('<input type="number" min="0.001" step="0.001" class="form-control sp_qty" style="width:120px">').attr('aria-label','Spoiled quantity for '+l.name).val(l.text??(l.quantity/1000||''))).appendTo(tr);
+            $('<td>').append($('<input type="number" min="0" step="any" class="form-control sp_qty" style="width:120px">').attr('aria-label','Spoiled quantity for '+l.name).val(l.text??(l.quantity/1000||''))).appendTo(tr);
             var reason=$('<select class="form-control sp_reason" style="width:170px">').attr('aria-label','Reason for '+l.name);info.reasons.forEach(function(v){reason.append($('<option>').val(v).text(v));});reason.val(l.reason||'Spoilage');$('<td>').append(reason).appendTo(tr);
             $('<td>').append($('<input maxlength="500" class="form-control sp_remarks" placeholder="Optional details" data-t-placeholder="lang_optional_details" style="min-width:180px">').attr('aria-label','Remarks for '+l.name).val(l.remarks||'')).appendTo(tr);
             $('<td>').append($('<button class="btn btn-sm btn-outline-danger sp_remove">').attr('data-id',l.itemId).text(PosnicPro.i18n.t('lang_remove', 'Remove'))).appendTo(tr);
