@@ -95,3 +95,6 @@
   .cv-detalle[open] summary, .cv-detalle summary { display: none; }
 }
 .cv-acciones .btn-link { font-size: 13px; color: #6b7280; padding: 2px 4px; text-decoration: underline; }
+.cv-cambiar { font-size: 12px; padding: 0 4px; vertical-align: baseline; }
+.cv-form-apertura { display: inline-flex; gap: 4px; align-items: center; }
+.cv-form-apertura input { width: 110px; display: inline-block; }
