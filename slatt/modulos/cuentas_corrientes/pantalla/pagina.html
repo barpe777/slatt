@@ -1,0 +1,86 @@
+<!-- Módulo CUENTAS CORRIENTES (pantalla): #/cuentas_corrientes. Lo ven todos. -->
+<div class="vertical-layout page_loader" id="cuentas_corrientes" style="display: none">
+  <div class="cv-pagina">
+    <!-- Lista de cuentas -->
+    <div id="cc_lista_vista">
+      <div class="cv-titulo">Cuentas corrientes</div>
+      <div class="cc-arriba">
+        <div class="cv-numero cc-total"><span>Te deben en total</span><b id="cc_total">—</b></div>
+        <button type="button" class="btn btn-primary cc-nueva" id="cc_nueva">+ Nueva cuenta</button>
+      </div>
+      <div class="cv-buscar"><input type="search" id="cc_buscar" class="form-control" placeholder="Buscar por nombre o teléfono" /></div>
+      <div class="cv-filtros" id="cc_filtros">
+        <button type="button" class="cv-filtro activo" data-cc-filtro="deben">Deben</button>
+        <button type="button" class="cv-filtro" data-cc-filtro="todas">Todas</button>
+      </div>
+      <div class="cv-aviso" id="cc_lista_aviso" hidden></div>
+      <div id="cc_lista"></div>
+      <div class="cv-pie">
+        Las ventas con cliente que quedan debiendo se suman solas a su cuenta.
+        <a href="#/senas_reservas">Ver Señas y reservas</a>
+      </div>
+    </div>
+
+    <!-- Una cuenta -->
+    <div id="cc_cuenta_vista" hidden>
+      <div class="cc-volver"><button type="button" class="btn btn-link" id="cc_volver">‹ Todas las cuentas</button></div>
+      <div class="cv-titulo" id="cc_nombre"></div>
+      <div class="cc-tel" id="cc_tel"></div>
+      <div class="cc-saldo" id="cc_saldo"></div>
+      <div class="cc-botones">
+        <button type="button" class="btn btn-success" id="cc_pago_boton">Anotar pago</button>
+        <button type="button" class="btn btn-outline-danger" id="cc_deuda_boton">Cargar deuda</button>
+      </div>
+      <div class="cv-aviso" id="cc_cuenta_aviso" hidden></div>
+      <div id="cc_movimientos"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Nueva cuenta -->
+<div class="cv-fondo" id="cc_nueva_ventana" hidden>
+  <form class="cv-ventana" id="cc_nueva_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Nueva cuenta</div>
+    <label>Nombre<input type="text" name="nombre" class="form-control" maxlength="80" required /></label>
+    <label>Teléfono <small>(opcional)</small><input type="tel" name="telefono" class="form-control" maxlength="30" /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-cc-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Crear</button>
+    </div>
+  </form>
+</div>
+
+<!-- Anotar pago -->
+<div class="cv-fondo" id="cc_pago_ventana" hidden>
+  <form class="cv-ventana" id="cc_pago_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Anotar pago</div>
+    <div class="cv-ventana-info" data-cc-quien></div>
+    <label>¿Cuánto pagó?<input type="text" name="monto" class="form-control" inputmode="decimal" required /></label>
+    <label>¿Cómo pagó?<select name="medio" class="form-control"></select></label>
+    <label>¿Cuándo pagó?<input type="date" name="fecha" class="form-control" required /></label>
+    <label>Nota <small>(opcional)</small><input type="text" name="detalle" class="form-control" maxlength="120" /></label>
+    <div class="cv-ventana-info cc-nota" data-cc-nota-fecha></div>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-cc-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-success">Anotar pago</button>
+    </div>
+  </form>
+</div>
+
+<!-- Cargar deuda a mano -->
+<div class="cv-fondo" id="cc_deuda_ventana" hidden>
+  <form class="cv-ventana" id="cc_deuda_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Cargar deuda</div>
+    <div class="cv-ventana-info" data-cc-quien></div>
+    <label>¿Cuánto debe?<input type="text" name="monto" class="form-control" inputmode="decimal" required /></label>
+    <label>¿De qué es?<input type="text" name="detalle" class="form-control" maxlength="120" placeholder="Ej.: conjunto rojo, deuda del sistema viejo" required /></label>
+    <label>¿Desde cuándo?<input type="date" name="fecha" class="form-control" required /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-cc-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-danger">Cargar deuda</button>
+    </div>
+  </form>
+</div>

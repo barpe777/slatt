@@ -33,6 +33,14 @@
  * Slatt no factura: esto es control interno.
  */
 const reporte = require("../reporte_dia/api.js")._interno;
+/* Pagos de las cuentas corrientes (si el local no tiene ese módulo, la colección está vacía). */
+async function pagosDeCuentas(base, filtro, inicio, fin) {
+  try {
+    return await require("../cuentas_corrientes/api.js").pagosDeCuentas(base, filtro, inicio, fin);
+  } catch (e) {
+    return [];
+  }
+}
 
 const PROCESOS_VENTA = ["Add", "Edit", "PartialReturn", "FullReturn"];
 const ABIERTA = ["Opened", "opened", "Open", "open"];
@@ -439,6 +447,7 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
         .toArray();
       for (const v of conCobros)
         for (const c of v.slatt_cobros || []) {
+          if (c.desde_cuenta) continue; // va abajo, como pago de la cuenta
           const f = new Date(c.fecha);
           if (f < r.reales.inicio || f >= r.reales.fin) continue;
           const clave = partesLocales(f, zona);
@@ -451,6 +460,11 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
       for (const t of cargas) {
         const clave = partesLocales(t.date, zona);
         cobrosCC.push({ clave, hora: corta(clave), numero: "", cliente: t.customer_name || "", medio: "Sin medio (cargado a la cuenta)", monto: r2(num(t.amount)), usuario: "" });
+      }
+      for (const m of await pagosDeCuentas(base, delComercio(req), r.reales.inicio, r.reales.fin)) {
+        const clave = partesLocales(m.fecha, zona);
+        const cuenta = (m.cuenta && m.cuenta[0]) || {};
+        cobrosCC.push({ clave, hora: corta(clave), numero: (m.aplicado || []).map((a) => a.numero).join(", "), cliente: cuenta.nombre || "", medio: m.medio, monto: r2(num(m.monto)), usuario: m.usuario || "" });
       }
       cobrosCC.sort((a, b) => (a.clave < b.clave ? 1 : -1));
 
@@ -495,10 +509,16 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
         .toArray();
       for (const v of conCobros)
         for (const c of v.slatt_cobros || []) {
+          if (c.desde_cuenta) continue; // va como pago de la cuenta
           const f = new Date(c.fecha);
           if (f < r.reales.inicio || f >= r.reales.fin) continue;
           agregar(partesLocales(f, zona), "entro", num(c.monto), c.medio, "Cobro de saldo " + (v.sales_id || ""), { usuario: c.usuario || "" });
         }
+      // Pagos anotados en las cuentas corrientes.
+      for (const m of await pagosDeCuentas(base, delComercio(req), r.reales.inicio, r.reales.fin)) {
+        const cuenta = (m.cuenta && m.cuenta[0]) || {};
+        agregar(partesLocales(m.fecha, zona), "entro", num(m.monto), m.medio, "Pago cuenta corriente · " + (cuenta.nombre || ""), { usuario: m.usuario || "" });
+      }
       // Gastos, retiros e ingresos de las cajas, y lo que se retiró al cerrar.
       for (const caja of await cajasEntre(req, r.reales)) {
         const nombre = caja.register_name || "Caja";
@@ -783,4 +803,4 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
   return router;
 };
 
-module.exports._interno = { montoDe, origenDe, estadoDe, pagosAlVender, partesVenta, corta };
+module.exports._interno = { montoDe, origenDe, estadoDe, pagosAlVender, partesVenta, partesLocales, corta, medioPosnic, nombreMedio };

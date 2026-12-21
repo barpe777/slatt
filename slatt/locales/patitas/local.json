@@ -90,8 +90,8 @@
           "ir": "vales"
         },
         {
-          "texto": "Cuenta corriente de clientas",
-          "ir": "customerreport"
+          "texto": "Cuentas corrientes",
+          "ir": "cuentas_corrientes"
         },
         {
           "texto": "Señas y reservas",
