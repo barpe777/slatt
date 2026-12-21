@@ -98,3 +98,41 @@
 .cv-cambiar { font-size: 12px; padding: 0 4px; vertical-align: baseline; }
 .cv-form-apertura { display: inline-flex; gap: 4px; align-items: center; }
 .cv-form-apertura input { width: 110px; display: inline-block; }
+
+/* Cajas: caja nueva, la abierta arriba y la lista */
+.cv-solo-jefes { display: none; }
+body.slatt-jefe .cv-solo-jefes { display: block; }
+.cv-ca-arriba { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.cv-ca-nueva { font-size: 16px; font-weight: 700; padding: 8px 18px; }
+.cv-ca-abierta {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+  background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-left: 5px solid #16a34a;
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 15px;
+}
+.cv-ca-abierta .cv-gris { font-size: 13.5px; }
+.cv-ca-abierta .cv-agregar { flex-basis: 100%; }
+.cv-ca-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.cv-ca-acciones .btn { font-weight: 700; }
+.cv-ca-chip { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 8px; background: #dcfce7; color: #166534; font-weight: 600; white-space: nowrap; }
+.cv-ca-chip.cv-ca-cerrada { background: #f3f4f6; color: #4b5563; }
+.cv-ca-chip.cv-ca-tuya { background: #dbeafe; color: #1e40af; }
+.cv-ca-tabla td { vertical-align: middle; }
+.cv-ca-num { font-weight: 700; }
+.cv-ca-fecha { white-space: nowrap; }
+.cv-ca-usuario, .cv-ca-dif { font-size: 12px; }
+.cv-ca-dif { color: #6b7280; font-weight: 400; }
+.cv-ca-botones { white-space: nowrap; text-align: right; }
+.cv-ca-botones .btn { margin-left: 4px; }
+.cv-ca-editar > td { background: #fafafa; }
+.cv-ca-editar .cv-caja { margin: 4px 0; }
+.cv-ca-ayuda { margin-top: 12px; }
+@media (max-width: 767px) {
+  .cv-ca-arriba .btn, .cv-ca-acciones, .cv-ca-acciones .btn { flex: 1 1 auto; width: 100%; }
+  .cv-ca-tabla th, .cv-ca-tabla td { padding: 5px 4px; }
+  .cv-ca-fecha { white-space: normal; font-size: 12px; }
+  .cv-ca-botones { white-space: normal; }
+  .cv-ca-botones .btn { display: block; width: 100%; margin: 0 0 4px; }
+}
+@media print {
+  .cv-ca-arriba, .cv-ca-acciones, .cv-ca-botones { display: none !important; }
+}
