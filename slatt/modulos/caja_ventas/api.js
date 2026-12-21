@@ -559,21 +559,75 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
     }
   });
 
-  /* -------------------------------------------------------- cajas anteriores */
-  router.get("/cajas", soloJefes, async (req, res) => {
+  /* ------------------------------------------------------------------ cajas */
+  /* Número correlativo de cada caja (1, 2, 3…), por orden de apertura. */
+  async function numerar(req) {
+    const base = await db();
+    const col = base.collection("cashregister");
+    const sin = await col
+      .find({ ...delComercio(req), slatt_numero: { $exists: false } }, { projection: { _id: 1, license: 1 } })
+      .sort({ register_opendate: 1, _id: 1 })
+      .toArray();
+    if (!sin.length) return;
+    const contadores = base.collection("slatt_contadores");
+    for (const c of sin) {
+      const clave = "cajas:" + String(c.license || "");
+      const r = await contadores.findOneAndUpdate({ _id: clave }, { $inc: { n: 1 } }, { upsert: true, returnDocument: "after" });
+      const doc = r && r.n != null ? r : r && r.value;
+      await col.updateOne({ _id: c._id, slatt_numero: { $exists: false } }, { $set: { slatt_numero: doc.n } });
+    }
+  }
+
+  /* Las cajas del local (Caja 1, Caja dueña…) que no están abiertas ahora. */
+  async function paraAbrir(req) {
+    const base = await db();
+    const sucursales = await base.collection("branches").find({ ...delComercio(req) }, { projection: { register: 1, name: 1 } }).toArray();
+    const abiertas = await base
+      .collection("cashregister")
+      .find({ ...delComercio(req), register_status: { $in: ABIERTA } }, { projection: { register_id: 1 } })
+      .toArray();
+    const ocupadas = new Set(abiertas.map((c) => String(c.register_id)));
+    const lista = [];
+    for (const b of sucursales)
+      for (const r of b.register || [])
+        if (r && r.register_id && !ocupadas.has(String(r.register_id))) lista.push({ register_id: String(r.register_id), register_name: r.register_name || "Caja" });
+    return lista;
+  }
+
+  /* Lista de cajas. Todos la ven; la plata y el detalle, solo los jefes. */
+  router.get("/cajas", async (req, res) => {
     try {
+      const esJefe = jefe(req);
+      const u = req.user || {};
+      await numerar(req);
       const r = rango(req.query, zona);
       const cajas = await cajasEntre(req, r.reales);
       ok(res, {
+        jefe: esJefe,
         desde: r.desde,
         hasta: r.hasta,
+        para_abrir: await paraAbrir(req),
         cajas: cajas.map((c) => {
           const x = reporte.resumenCaja(c);
-          return {
+          const abierta = x.estado === "Abierta";
+          const comun = {
             id: String(c._id),
-            ...x,
+            numero: c.slatt_numero || null,
+            caja: x.caja,
+            estado: x.estado,
+            abierta,
+            mia: abierta && (!c.current_user_id || String(c.current_user_id) === String(u._id)),
+            usuario: x.usuario,
             abrio: c.register_opendate ? corta(partesLocales(c.register_opendate, zona)) : "",
             cerro: x.cerro ? corta(partesLocales(x.cerro, zona)) : "",
+            cantidad_ventas: (c.register_sales || []).filter((s) => !s.slatt_cobro).length,
+          };
+          if (!esJefe) return comun;
+          return {
+            ...comun,
+            ...x,
+            abrio: comun.abrio,
+            cerro: comun.cerro,
             retiro_cierre: c.slatt_retiro_cierre ? r2(num(c.slatt_retiro_cierre.monto)) : 0,
             ventas: (c.register_sales || []).map((s) => ({
               numero: s.sale_no || "",
@@ -596,6 +650,24 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
     }
   });
 
+  /* Eliminar una caja: solo jefes y solo si no tiene ventas. Queda una copia en
+     slatt_cajas_borradas por si hay que recuperarla. */
+  router.post("/cajas/:id/eliminar", soloJefes, async (req, res) => {
+    try {
+      const base = await db();
+      const caja = await cajaDelComercio(req, req.params.id);
+      const ventas = (caja.register_sales || []).length;
+      const atadas = await base.collection("sales").countDocuments({ ...delComercio(req), cashregister_id: { $in: [String(caja._id), caja._id] }, ...ventaValida });
+      if (ventas || atadas)
+        return error(res, 409, "Esta caja tiene ventas: pasalas a otra caja (Modificar → Pasar a esta caja, en la otra) antes de eliminarla.");
+      await base.collection("slatt_cajas_borradas").insertOne({ ...caja, slatt_borrada: { fecha: new Date(), usuario: (req.user && req.user.username) || "" } });
+      await base.collection("cashregister").deleteOne({ _id: caja._id });
+      ok(res, { borrada: true, estaba_abierta: ABIERTA.includes(caja.register_status), caja: caja.register_name || "Caja", numero: caja.slatt_numero || null });
+    } catch (e) {
+      falla(res, e, "eliminar");
+    }
+  });
+
   async function cajaDelComercio(req, id) {
     const _id = idDe(id);
     if (!_id) throw Object.assign(new Error("Caja inválida."), { status: 400 });
@@ -605,7 +677,7 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
   }
   const nota = (req, que) => ({ fecha: new Date(), usuario: (req.user && req.user.username) || "", que });
 
-  router.post("/cajas/:id/movimiento", soloJefes, async (req, res) => {
+  router.post("/cajas/:id/movimiento", async (req, res) => {
     const tipo = String(req.body?.tipo || "").toLowerCase();
     const monto = montoDe(req.body?.monto);
     const detalle = String(req.body?.detalle || "").replace(/\s+/g, " ").trim().slice(0, 120);
@@ -615,6 +687,9 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
     try {
       const col = (await db()).collection("cashregister");
       const caja = await cajaDelComercio(req, req.params.id);
+      // Los que no son jefes solo pueden anotar un gasto en una caja abierta.
+      if (!jefe(req) && (tipo !== "gasto" || !ABIERTA.includes(caja.register_status)))
+        return error(res, 403, "Eso es solo para los jefes. Vos podés anotar un gasto en la caja abierta.");
       const titulo = { gasto: "Gasto", retiro: "Retiro", ingreso: "Ingreso" }[tipo];
       const mov = {
         cashin_amount: tipo === "ingreso" ? monto : 0,

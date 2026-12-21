@@ -67,8 +67,8 @@
       "texto": "Caja",
       "botones": [
         {
-          "texto": "Abrir / cerrar caja",
-          "ir": "settings/cashregister"
+          "texto": "Cajas",
+          "ir": "cajas"
         },
         {
           "texto": "Listado de ventas",
@@ -95,11 +95,6 @@
         {
           "texto": "Reporte de dinero",
           "ir": "reporte_dinero",
-          "solo_jefes": true
-        },
-        {
-          "texto": "Cajas anteriores",
-          "ir": "cajas_anteriores",
           "solo_jefes": true
         }
       ]

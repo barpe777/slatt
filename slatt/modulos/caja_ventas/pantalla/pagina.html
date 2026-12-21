@@ -1,5 +1,5 @@
 <!-- Módulo CAJA Y VENTAS (pantallas): #/listado_ventas, #/senas_reservas,
-     #/reporte_ventas, #/reporte_dinero (jefes) y #/cajas_anteriores (jefes). -->
+     #/reporte_ventas, #/reporte_dinero (jefes) y #/cajas (abrir, cerrar y corregir cajas). -->
 <div class="vertical-layout page_loader" id="listado_ventas" style="display: none">
   <div class="cv-pagina">
     <div class="cv-titulo">Listado de ventas</div>
@@ -64,17 +64,49 @@
   </div>
 </div>
 
-<div class="vertical-layout page_loader" id="cajas_anteriores" style="display: none">
+<div class="vertical-layout page_loader" id="cajas" style="display: none">
   <div class="cv-pagina">
-    <div class="cv-titulo">Cajas anteriores</div>
-    <div class="cv-ayuda">
-      Para corregir una caja de otro día: agregale un gasto, retiro o ingreso que no se anotó, o pasale una venta
-      que se olvidaron de cargar (primero cargala normal en <b>Vender</b> y después poné acá su número).
-    </div>
-    <div class="cv-controles" data-cv-fechas="cajas_anteriores"></div>
+    <div class="cv-titulo">Cajas</div>
+    <div class="cv-ca-arriba"><button type="button" class="btn btn-primary cv-ca-nueva" id="cv_ca_nueva">+ Caja nueva</button></div>
+    <div id="cv_ca_abiertas"></div>
+    <div class="cv-subtitulo">Lista de cajas</div>
+    <div class="cv-controles" data-cv-fechas="cajas"></div>
     <div class="cv-aviso" id="cv_ca_aviso" hidden></div>
     <div id="cv_ca_lista"></div>
+    <div class="cv-ayuda cv-solo-jefes cv-ca-ayuda">
+      <b>Modificar</b>: cambiar con cuánto arrancó, agregar un gasto, retiro o ingreso que no se anotó, o pasar una
+      venta olvidada (primero cargala en <b>Vender</b> y después poné su número). <b>Eliminar</b> solo se puede si la
+      caja no tiene ventas.
+    </div>
   </div>
+</div>
+
+<!-- Caja nueva -->
+<div class="cv-fondo" id="cv_ca_nueva_ventana" hidden>
+  <form class="cv-ventana" id="cv_ca_nueva_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Caja nueva</div>
+    <label>¿Qué caja abrís?<select name="caja" class="form-control" required></select></label>
+    <label>¿Con cuánta plata arranca?<input type="text" name="monto" class="form-control" inputmode="decimal" placeholder="$ 0" /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-cv-ca-cerrar-ventana>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Abrir caja</button>
+    </div>
+  </form>
+</div>
+
+<!-- Cerrar una caja -->
+<div class="cv-fondo" id="cv_ca_cierre_ventana" hidden>
+  <form class="cv-ventana" id="cv_ca_cierre_form" autocomplete="off">
+    <div class="cv-ventana-titulo">Cerrar <span data-cv-ca-nombre></span></div>
+    <div class="cv-ventana-info" data-cv-ca-esperado></div>
+    <label>¿Cuánta plata en efectivo hay en la caja?<input type="text" name="contado" class="form-control" inputmode="decimal" placeholder="$ contá los billetes" required /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-cv-ca-cerrar-ventana>Cancelar</button>
+      <button type="submit" class="btn btn-danger">Cerrar caja</button>
+    </div>
+  </form>
 </div>
 
 <!-- Ventana para cobrar el saldo de una venta señada. -->

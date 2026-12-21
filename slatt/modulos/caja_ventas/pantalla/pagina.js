@@ -5,7 +5,7 @@
  *   #/senas_reservas    señadas y reservadas: cobrar el resto y entregar
  *   #/reporte_ventas    completas, reservadas, señadas y cobros de cuenta corriente (jefes)
  *   #/reporte_dinero    cada movimiento de plata: hora, entró o salió, cuánto, de dónde (jefes)
- *   #/cajas_anteriores  agregar gastos, retiros, ingresos o ventas a una caja de otro día (jefes)
+ *   #/cajas             caja nueva, cerrar, y lista de cajas (N°, fecha, monto); modificar y eliminar (jefes)
  *
  * Además, en la venta: casilla "Se lleva después" (queda reservada). Y al cerrar la
  * caja se abre la siguiente sola, con lo contado menos lo que se retira.
@@ -331,19 +331,22 @@
     pintarDinero();
   });
 
-  /* ----------------------------------------------------- cajas anteriores */
+  /* ------------------------------------------------------------- cajas */
+  /* Una sola pantalla: caja nueva, cerrar la abierta, y la lista de cajas con
+     número, fecha y monto (lo que tendría que haber). Modificar y Eliminar: jefes. */
+  var ultCajas = { cajas: [], para_abrir: [] };
+  var editando = {}; // cajas con "Modificar" abierto
   function cargarCajas() {
     aviso("ca", "Cargando…");
-    $id("cv_ca_lista").innerHTML = "";
-    Slatt.api("GET", API + "/cajas", periodo("cajas_anteriores"))
+    Slatt.api("GET", API + "/cajas", periodo("cajas"))
       .then(function (r) {
+        ultCajas = r;
+        if (r.jefe) document.body.classList.add("slatt-jefe");
         aviso("ca", "");
-        $id("cv_ca_lista").innerHTML = r.cajas.length
-          ? r.cajas.map(tarjetaCaja).join("")
-          : '<div class="cv-vacio">No hubo cajas en estas fechas.</div>';
+        pintarCajas();
       })
       .catch(function (err) {
-        aviso("ca", err.status === 403 ? "Esto es solo para los jefes." : err.message);
+        aviso("ca", err.message);
       });
   }
   function diferencia(n) {
@@ -351,7 +354,74 @@
     if (Math.abs(n) < 0.005) return "Justo";
     return (n < 0 ? "Falta " : "Sobra ") + plata(Math.abs(n));
   }
-  function tarjetaCaja(c) {
+  function miCaja() {
+    return String(PosnicPro.local.get("cash_register_id") || "");
+  }
+  function pintarCajas() {
+    var r = ultCajas;
+    var nueva = $id("cv_ca_nueva");
+    nueva.disabled = !r.para_abrir.length;
+    nueva.title = r.para_abrir.length ? "" : "Todas las cajas ya están abiertas.";
+    // Las abiertas, arriba, con Cerrar.
+    var abiertas = r.cajas.filter(function (c) {
+      return c.abierta;
+    });
+    $id("cv_ca_abiertas").innerHTML = abiertas
+      .map(function (c) {
+        var puede = r.jefe || c.mia;
+        return (
+          '<div class="cv-ca-abierta">' +
+          '<div><b>' + E(c.caja) + "</b>" + (c.numero ? ' <span class="cv-gris">N° ' + E(c.numero) + "</span>" : "") +
+          ' <span class="cv-ca-chip">Abierta</span>' + (c.id === miCaja() ? ' <span class="cv-ca-chip cv-ca-tuya">La estás usando</span>' : "") +
+          '<div class="cv-gris">Desde ' + E(c.abrio) + (c.usuario ? " · " + E(c.usuario) : " · libre") + " · " + c.cantidad_ventas + " ventas" +
+          (r.jefe ? " · tendría que haber <b>" + plata(c.esperado) + "</b>" : "") + "</div></div>" +
+          '<div class="cv-ca-acciones">' +
+          (puede && !r.jefe ? '<button type="button" class="btn btn-outline-secondary" data-cv-ca-gasto="' + E(c.id) + '">Anotar gasto</button>' : "") +
+          (puede ? '<button type="button" class="btn btn-danger" data-cv-ca-cerrar="' + E(c.id) + '">Cerrar caja</button>' : "") +
+          "</div>" +
+          (puede && !r.jefe
+            ? '<div class="cv-agregar" hidden data-cv-ca-gasto-de="' + E(c.id) + '"><form data-cv-caja-mov="' + E(c.id) + '">' +
+              '<input type="hidden" name="tipo" value="gasto" />' +
+              '<input class="form-control form-control-sm" name="monto" inputmode="decimal" placeholder="$ monto" required />' +
+              '<input class="form-control form-control-sm" name="detalle" maxlength="120" placeholder="¿En qué? (ej: delivery)" required />' +
+              '<button type="submit" class="btn btn-sm btn-primary">Anotar</button></form><div class="cv-estado" role="status"></div></div>'
+            : "") +
+          "</div>"
+        );
+      })
+      .join("");
+    // La lista.
+    if (!r.cajas.length) {
+      $id("cv_ca_lista").innerHTML = '<div class="cv-vacio">No hubo cajas en estas fechas.</div>';
+      return;
+    }
+    var filas = r.cajas
+      .map(function (c) {
+        var fecha = E(c.abrio) + (c.cerro ? ' <span class="cv-gris">→</span> ' + E(c.cerro) : "");
+        var fila =
+          '<tr class="' + (c.abierta ? "cv-ca-fila-abierta" : "") + '">' +
+          '<td class="cv-ca-num">' + (c.numero ? E(c.numero) : "—") + "</td>" +
+          '<td class="cv-ca-fecha">' + fecha + "</td>" +
+          "<td>" + E(c.caja) + (c.usuario ? '<div class="cv-gris cv-ca-usuario">' + E(c.usuario) + "</div>" : "") + "</td>" +
+          (r.jefe ? '<td class="cv-monto"><b>' + plata(c.esperado) + "</b>" + (c.abierta ? "" : '<div class="cv-ca-dif">' + diferencia(c.diferencia) + "</div>") + "</td>" : "") +
+          '<td><span class="cv-ca-chip' + (c.abierta ? "" : " cv-ca-cerrada") + '">' + E(c.estado) + "</span></td>" +
+          (r.jefe
+            ? '<td class="cv-ca-botones">' +
+              '<button type="button" class="btn btn-sm btn-outline-secondary" data-cv-ca-modificar="' + E(c.id) + '">' + (editando[c.id] ? "Listo" : "Modificar") + "</button>" +
+              '<button type="button" class="btn btn-sm btn-outline-danger" data-cv-ca-eliminar="' + E(c.id) + '">Eliminar</button>' +
+              "</td>"
+            : "") +
+          "</tr>";
+        if (r.jefe && editando[c.id]) fila += '<tr class="cv-ca-editar"><td colspan="6">' + panelCaja(c) + "</td></tr>";
+        return fila;
+      })
+      .join("");
+    $id("cv_ca_lista").innerHTML =
+      '<table class="cv-tabla cv-ca-tabla"><thead><tr><th>N°</th><th>Fecha</th><th>Caja</th>' +
+      (r.jefe ? '<th class="cv-monto">Monto</th>' : "") + "<th>Estado</th>" + (r.jefe ? "<th></th>" : "") +
+      "</tr></thead><tbody>" + filas + "</tbody></table>";
+  }
+  function panelCaja(c) {
     var ventas = c.ventas.length
       ? c.ventas
           .map(function (s) {
@@ -369,8 +439,6 @@
       : '<tr><td colspan="3" class="cv-gris">Sin gastos ni retiros.</td></tr>';
     return (
       '<div class="cv-caja" data-cv-caja="' + E(c.id) + '">' +
-      '<div class="cv-caja-cab"><b>' + E(c.caja) + "</b> <span>" + E(c.estado) + (c.usuario ? " · " + E(c.usuario) : "") +
-      " · abrió " + E(c.abrio) + (c.cerro ? " · cerró " + E(c.cerro) : "") + "</span></div>" +
       '<div class="cv-caja-numeros">' +
       "<span>Apertura <b>" + plata(c.apertura) + '</b> <button type="button" class="btn btn-link cv-cambiar" data-cv-apertura="' + E(c.id) + '" data-monto="' + E(c.apertura) + '">cambiar</button></span>' +
       "<span>Tendría que haber <b>" + plata(c.esperado) + "</b></span>" +
@@ -393,21 +461,40 @@
       "</div></div>"
     );
   }
-  /* Cambiar la plata inicial: el número se vuelve un campo editable. */
-  $id("cv_ca_lista").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-cv-apertura]");
-    if (!b) return;
-    var span = b.parentNode;
-    span.innerHTML =
-      'Apertura <form class="cv-form-apertura" data-cv-caja-apertura="' + E(b.dataset.cvApertura) + '">' +
-      '<input class="form-control form-control-sm" name="monto" inputmode="decimal" value="' + E(String(b.dataset.monto).replace(".", ",")) + '" required />' +
-      '<button type="submit" class="btn btn-sm btn-primary">Guardar</button></form>';
-    var campo = span.querySelector("input");
-    campo.focus();
-    campo.select();
+  function cajaPorId(id) {
+    return ultCajas.cajas.filter(function (c) {
+      return c.id === id;
+    })[0];
+  }
+
+  $id("cajas").addEventListener("click", function (e) {
+    var b;
+    // Cambiar la plata inicial: el número se vuelve un campo editable.
+    if ((b = e.target.closest("[data-cv-apertura]"))) {
+      var span = b.parentNode;
+      span.innerHTML =
+        'Apertura <form class="cv-form-apertura" data-cv-caja-apertura="' + E(b.dataset.cvApertura) + '">' +
+        '<input class="form-control form-control-sm" name="monto" inputmode="decimal" value="' + E(String(b.dataset.monto).replace(".", ",")) + '" required />' +
+        '<button type="submit" class="btn btn-sm btn-primary">Guardar</button></form>';
+      var campo = span.querySelector("input");
+      campo.focus();
+      campo.select();
+    } else if ((b = e.target.closest("[data-cv-ca-modificar]"))) {
+      var id = b.dataset.cvCaModificar;
+      editando[id] = !editando[id];
+      pintarCajas();
+    } else if ((b = e.target.closest("[data-cv-ca-eliminar]"))) {
+      eliminarCaja(b);
+    } else if ((b = e.target.closest("[data-cv-ca-cerrar]"))) {
+      abrirCierre(b.dataset.cvCaCerrar);
+    } else if ((b = e.target.closest("[data-cv-ca-gasto]"))) {
+      var panel = document.querySelector('[data-cv-ca-gasto-de="' + b.dataset.cvCaGasto + '"]');
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) panel.querySelector("[name=monto]").focus();
+    }
   });
 
-  $id("cv_ca_lista").addEventListener("submit", function (e) {
+  $id("cajas").addEventListener("submit", function (e) {
     var f = e.target;
     if (f.dataset.cvCajaApertura) {
       e.preventDefault();
@@ -439,13 +526,178 @@
     estado.textContent = "Guardando…";
     Slatt.api("POST", url, datos)
       .then(function (r) {
-        Slatt.aviso("success", f.dataset.cvCajaMov ? "Agregado a " + r.caja + "." : "Venta " + r.numero + " pasada a " + r.caja + ".");
+        Slatt.aviso("success", f.dataset.cvCajaMov ? "Anotado en " + r.caja + "." : "Venta " + r.numero + " pasada a " + r.caja + ".");
         cargarCajas();
       })
       .catch(function (err) {
         boton.disabled = false;
         estado.className = "cv-estado error";
         estado.textContent = err.message;
+      });
+  });
+
+  /* Eliminar: segundo toque para confirmar (sin ventanas del navegador). */
+  function eliminarCaja(b) {
+    var c = cajaPorId(b.dataset.cvCaEliminar);
+    if (!c) return;
+    if (b.dataset.seguro !== "1") {
+      b.dataset.seguro = "1";
+      b.textContent = "¿Seguro? Tocá de nuevo";
+      return;
+    }
+    b.disabled = true;
+    Slatt.api("POST", API + "/cajas/" + c.id + "/eliminar")
+      .then(function (r) {
+        if (c.id === miCaja()) olvidarCaja();
+        Slatt.aviso("success", r.caja + (r.numero ? " N° " + r.numero : "") + " eliminada.");
+        delete editando[c.id];
+        cargarCajas();
+      })
+      .catch(function (err) {
+        b.disabled = false;
+        b.dataset.seguro = "";
+        b.textContent = "Eliminar";
+        Slatt.aviso("error", err.message);
+      });
+  }
+  /* Esta pantalla deja de usar la caja (cerrada o eliminada). */
+  function olvidarCaja() {
+    PosnicPro.local.set("cash_register_id", "");
+    PosnicPro.local.set("Registerstatus", "Closed");
+    PosnicPro.local.set("userRegisterStatus", "Closed");
+    try {
+      db.currentregister.put({ id: "1", register_id: PosnicPro.local.get("register_id"), register_name: PosnicPro.local.get("register_name"), register_status: "close" });
+    } catch (e) {
+      /* sin base local */
+    }
+  }
+  function ponerCaja(cashId, registerId, nombre) {
+    PosnicPro.local.set("cash_register_id", cashId);
+    PosnicPro.local.set("register_id", registerId);
+    PosnicPro.local.set("register_name", nombre);
+    PosnicPro.local.set("Registerstatus", "Opened");
+    PosnicPro.local.set("userRegisterStatus", "Open");
+    PosnicPro.local.set("hourAlertregister", "false");
+    try {
+      db.currentregister.put({ id: "1", register_id: registerId, register_name: nombre, register_status: "open" });
+    } catch (e) {
+      /* sin base local */
+    }
+    try {
+      if (PosnicPro.users && PosnicPro.users.registerMenuDetails) PosnicPro.users.registerMenuDetails();
+    } catch (e) {
+      /* nada */
+    }
+  }
+
+  /* Ventanas de caja nueva y de cierre. */
+  function ventana(id) {
+    var v = $id(id);
+    var f = v.querySelector("form");
+    f.reset();
+    var st = f.querySelector(".cv-estado");
+    st.className = "cv-estado";
+    st.textContent = "";
+    f.querySelector("[type=submit]").disabled = false;
+    v.hidden = false;
+    return f;
+  }
+  function falloVentana(f, texto) {
+    var st = f.querySelector(".cv-estado");
+    st.className = "cv-estado error";
+    st.textContent = texto;
+    f.querySelector("[type=submit]").disabled = false;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cv-ca-cerrar-ventana]");
+    if (b) b.closest(".cv-fondo").hidden = true;
+  });
+  function pedido(metodo, url, datos) {
+    return new Promise(function (ok, mal) {
+      PosnicPro.request(
+        { method: metodo, url: url, data: JSON.stringify(datos) },
+        function (r) {
+          if (r && r.type === "success") ok(r);
+          else mal(new Error((r && r.message) || "No se pudo."));
+        },
+        function (xhr) {
+          var m = "No se pudo.";
+          try {
+            m = JSON.parse(xhr.responseText).message || m;
+          } catch (e) {
+            /* nada */
+          }
+          mal(new Error(m));
+        },
+      );
+    });
+  }
+
+  $id("cv_ca_nueva").addEventListener("click", function () {
+    var f = ventana("cv_ca_nueva_ventana");
+    f.elements.caja.innerHTML = ultCajas.para_abrir
+      .map(function (c, i) {
+        return '<option value="' + i + '">' + E(c.register_name) + "</option>";
+      })
+      .join("");
+    f.elements.monto.focus();
+  });
+  $id("cv_ca_nueva_form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this;
+    var c = ultCajas.para_abrir[Number(f.elements.caja.value)];
+    if (!c) return;
+    f.querySelector("[type=submit]").disabled = true;
+    pedido("POST", "registers/registerAdd", { register_name: c.register_name, register_Id: c.register_id, opening_float: montoEscrito(f.elements.monto.value) })
+      .then(function (r) {
+        ponerCaja(r.data, c.register_id, c.register_name);
+        $id("cv_ca_nueva_ventana").hidden = true;
+        Slatt.aviso("success", "Abriste " + c.register_name + ".");
+        cargarCajas();
+      })
+      .catch(function (err) {
+        falloVentana(f, err.message);
+      });
+  });
+
+  var cerrando = null;
+  function abrirCierre(id) {
+    var c = cajaPorId(id);
+    if (!c) return;
+    cerrando = c;
+    var f = ventana("cv_ca_cierre_ventana");
+    f.querySelector("[data-cv-ca-nombre]").textContent = c.caja + (c.numero ? " N° " + c.numero : "");
+    f.querySelector("[data-cv-ca-esperado]").innerHTML = ultCajas.jefe
+      ? "Tendría que haber <b>" + plata(c.esperado) + "</b> en efectivo."
+      : "Contá los billetes y anotá cuánto hay.";
+    setTimeout(function () {
+      f.elements.contado.focus();
+    }, 50);
+  }
+  $id("cv_ca_cierre_form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = this;
+    var c = cerrando;
+    if (!c) return;
+    f.querySelector("[type=submit]").disabled = true;
+    var contado = montoEscrito(f.elements.contado.value);
+    var eraMia = c.id === miCaja();
+    pedido("POST", "registers/registerCountedAmount", { register_row_Id: c.id, payment_Type: "cash", countedAmount: contado })
+      .then(function () {
+        // Cerrar dispara la ventana de "caja siguiente" (despuesDeCerrar).
+        cerradaDeOtro = !eraMia;
+        if (eraMia) olvidarCaja();
+        return pedido("POST", "registers/registerClose", { cash_register_id: c.id });
+      })
+      .then(function () {
+        $id("cv_ca_cierre_ventana").hidden = true;
+        cerrando = null;
+        Slatt.aviso("success", c.caja + " cerrada.");
+        cargarCajas();
+      })
+      .catch(function (err) {
+        cerradaDeOtro = false;
+        falloVentana(f, err.message);
       });
   });
 
@@ -578,6 +830,7 @@
 
   /* ------------------------------------- al cerrar, abrir la siguiente */
   var cerrada = null;
+  var cerradaDeOtro = false; // un jefe cerró la caja de otro: no se la pone a él
   function despuesDeCerrar(id) {
     cerrada = id;
     if (!jefe) return abrirSiguiente(0);
@@ -620,24 +873,16 @@
       .then(function (r) {
         $id("cv_siguiente").hidden = true;
         cerrada = null;
-        // La caja nueva queda puesta en esta pantalla, igual que cuando se abre a mano.
-        PosnicPro.local.set("cash_register_id", r.id);
-        PosnicPro.local.set("register_id", r.register_id);
-        PosnicPro.local.set("register_name", r.register_name);
-        PosnicPro.local.set("Registerstatus", "Opened");
-        PosnicPro.local.set("userRegisterStatus", "Open");
-        PosnicPro.local.set("hourAlertregister", "false");
+        // La caja nueva queda puesta en esta pantalla, igual que cuando se abre a mano
+        // (salvo que un jefe haya cerrado la caja de otro).
+        if (!cerradaDeOtro) ponerCaja(r.id, r.register_id, r.register_name);
+        cerradaDeOtro = false;
         try {
-          db.currentregister.put({ id: "1", register_id: r.register_id, register_name: r.register_name, register_status: "open" });
-        } catch (e) {
-          /* sin base local */
-        }
-        try {
-          if (PosnicPro.users && PosnicPro.users.registerMenuDetails) PosnicPro.users.registerMenuDetails();
           if (PosnicPro.registers && PosnicPro.registers.renderOverview) PosnicPro.registers.renderOverview();
         } catch (e) {
           /* la pantalla de caja no está cargada */
         }
+        if (/#\/cajas/.test(location.hash)) cargarCajas();
         Slatt.aviso("success", "Se abrió " + r.register_name + (jefe ? " con " + plata(r.apertura) : "") + (r.retiro ? " (retiraste " + plata(r.retiro) + ")" : "") + ".");
       })
       .catch(function (err) {
@@ -725,5 +970,11 @@
   pagina("senas_reservas", "Señas y reservas", cargarSenas, false);
   pagina("reporte_ventas", "Reporte de ventas", cargarReporte, true);
   pagina("reporte_dinero", "Reporte de dinero", cargarDinero, true);
-  pagina("cajas_anteriores", "Cajas anteriores", cargarCajas, true);
+  pagina("cajas", "Cajas", cargarCajas, true);
+  // La dirección vieja lleva a la pantalla nueva.
+  PosnicPro.cajas_anteriores = {
+    showDataTablePage: function () {
+      location.replace("#/cajas");
+    },
+  };
 })();
