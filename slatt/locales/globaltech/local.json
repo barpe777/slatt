@@ -110,12 +110,12 @@
         {
           "texto": "Reporte de ventas",
           "ir": "reporte_ventas",
-          "solo_admin": true
+          "solo_jefes": true
         },
         {
           "texto": "Reporte de dinero",
           "ir": "reporte_dinero",
-          "solo_admin": true
+          "solo_jefes": true
         },
         {
           "texto": "Cajas anteriores",
