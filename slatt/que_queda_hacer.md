@@ -57,7 +57,8 @@ slatt/
 2. Cada comercio tiene su base (`local.json` -> `"base"`): honeywhale usa `PosnicPro` (la de siempre) y los demás `Slatt_<local>`.
    La primera vez de un comercio nuevo, el .bat pide el usuario y la clave del administrador
    (`slatt/herramientas/crear-comercio.js`) y lo crea vacío, sin datos de muestra.
-3. El local activo es `SLATT_LOCAL` (lo pone el .bat). Sin `SLATT_LOCAL`: el único local que haya o,
+3. El local activo es `SLATT_LOCAL` (lo pone el .bat; en el servidor, `slatt-alta`: un servicio
+   `slatt@<local>` por comercio, no `api/shard.js`, que muestra el mismo local en todos). Sin `SLATT_LOCAL`: el único local que haya o,
    si hay varios, `base.json` -> `local_por_defecto` (honeywhale).
 4. La primera vez que entra un administrador (o cuando cambia `local.json`), la pantalla aplica sola
    la configuración del local (`POST /api/slatt/aplicar`; no borra nada). Se puede volver a correr a mano.
@@ -165,7 +166,7 @@ Tercer local (`slatt/locales/patitas`, puerto 3002, base `Slatt_patitas`). Lence
 - Dos cajas ("Caja 1" y "Caja dueña") porque en Posnic una caja abierta queda a nombre de quien la abrió.
 - **Ojo fecha de las ventas:** Posnic guarda `date` de la venta con la hora de la pantalla leída en la
   zona del servidor. hoja_dia agrupa por día con `rangoVentas` (medianoche local del servidor).
-  `reporte_dia` todavía usa el rango real: en un servidor en UTC mezcla ventas de la noche. En el VPS
-  conviene `TZ=America/Argentina/Buenos_Aires`.
+  `reporte_dia` todavía usa el rango real: en un servidor en UTC mezcla ventas de la noche. El instalador
+  del VPS pone `TZ=America/Argentina/Buenos_Aires`.
 - Falta: cargar la lista real (llega en fotos) y los usuarios reales (`crear-usuario.js patitas …`).
   Los módulos de Slatt no se registran en la búsqueda universal (ningún módulo de Slatt lo hace aún).
