@@ -1,0 +1,858 @@
+{
+  "local": "honeywhale",
+  "productos": [
+    {
+      "codigo": "007C-AZUL",
+      "nombre": "007C TRICICLO ROJO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 2,
+      "descripcion": "El Honeywhale 007C es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con asiento con suspensión y batería de 36 V.\n\nSistema de Amortiguación: Suspensión trasera por resortes bajo el asiento\nSistema de Frenos: Freno de tambor mecánico\nAsiento: Ergonómico, ancho y reforzado\nConectividad y Funciones: Bluetooth para música, parlante, bocina y alerta de batería baja\nEfectos de Luz: Faros delanteros LED, luces inferiores de chasis y ruedas auxiliares luminosas\nPotencia indicada: 350 W\nBatería: 36 V / 3,6 Ah\nVelocidad máxima: 20 km/h\nModos de velocidad: 10 / 15 / 20 km/h\nAutonomía declarada: Hasta 15 km\nTiempo de uso estimado: 60 minutos\nTiempo de carga: 4 horas\nDimensiones (largo × ancho × alto): 94 × 59,5 × 68 cm\nLongitud regulable del chasis: 99–108 cm\nCarga máxima: 80 kg\nPeso neto: 12 kg\nEdad mínima recomendada: 8 años\nRueda delantera: 8 pulgadas\nRueda trasera: 3 pulgadas",
+      "fotos": [
+        "b143d4529d6925dfde370a7719990d58383c567fd0e8b95d997d28bc1ed5a84b.jpg"
+      ]
+    },
+    {
+      "codigo": "007C-ROJO",
+      "nombre": "007C TRICICL ROJO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 1,
+      "descripcion": "El Honeywhale 007C es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con asiento con suspensión y batería de 36 V.\n\nSistema de Amortiguación: Suspensión trasera por resortes bajo el asiento\nSistema de Frenos: Freno de tambor mecánico\nAsiento: Ergonómico, ancho y reforzado\nConectividad y Funciones: Bluetooth para música, parlante, bocina y alerta de batería baja\nEfectos de Luz: Faros delanteros LED, luces inferiores de chasis y ruedas auxiliares luminosas\nPotencia indicada: 350 W\nBatería: 36 V / 3,6 Ah\nVelocidad máxima: 20 km/h\nModos de velocidad: 10 / 15 / 20 km/h\nAutonomía declarada: Hasta 15 km\nTiempo de uso estimado: 60 minutos\nTiempo de carga: 4 horas\nDimensiones (largo × ancho × alto): 94 × 59,5 × 68 cm\nLongitud regulable del chasis: 99–108 cm\nCarga máxima: 80 kg\nPeso neto: 12 kg\nEdad mínima recomendada: 8 años\nRueda delantera: 8 pulgadas\nRueda trasera: 3 pulgadas",
+      "fotos": [
+        "b143d4529d6925dfde370a7719990d58383c567fd0e8b95d997d28bc1ed5a84b.jpg"
+      ]
+    },
+    {
+      "codigo": "007D-AAF",
+      "nombre": "007D TRICICLO AAF",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 3,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "007D-MARIPOSA",
+      "nombre": "007D TRICICLO MARIPOSA",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 4,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "007R-A",
+      "nombre": "007R TRICICLO INFANTIL AZUL GALAXIA",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 5,
+      "descripcion": "El Honeywhale 007R es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y batería de 36 V.\n\nSistema de Frenos: Freno de tambor mecánico\nAmortiguación: Suspensión trasera por resorte\nConectividad y Sonido: Bluetooth integrado, parlante y bocina de botón\nIluminación: Luz ambiental frontal y ruedas auxiliares luminosas LED\nBatería: 36 V / 3,6 Ah\nVelocidad máxima: 20 km/h\nModos de velocidad: 10 / 15 / 20 km/h\nAutonomía declarada: Hasta 15 km\nTiempo de uso estimado: 60 minutos\nTiempo de carga: 4 horas\nDimensiones (largo × ancho × alto): 94 × 59,5 × 68 cm\nLongitud regulable del chasis: 99–108 cm\nCarga máxima: 80 kg\nPeso neto: 12 kg\nEdad mínima recomendada: 8 años\nRueda delantera: 8 pulgadas\nRueda trasera: 3 pulgadas",
+      "fotos": [
+        "3de67c6b0f600a881325763159136bd2da6f9309840046f5819249d9883289fb.jpg"
+      ]
+    },
+    {
+      "codigo": "007R-N",
+      "nombre": "007R TRICCLO ELECTRICO INFANTIL NEGRO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 459000,
+      "orden": 6,
+      "descripcion": "El Honeywhale 007R es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y batería de 36 V.\n\nSistema de Frenos: Freno de tambor mecánico\nAmortiguación: Suspensión trasera por resorte\nConectividad y Sonido: Bluetooth integrado, parlante y bocina de botón\nIluminación: Luz ambiental frontal y ruedas auxiliares luminosas LED\nBatería: 36 V / 3,6 Ah\nVelocidad máxima: 20 km/h\nModos de velocidad: 10 / 15 / 20 km/h\nAutonomía declarada: Hasta 15 km\nTiempo de uso estimado: 60 minutos\nTiempo de carga: 4 horas\nDimensiones (largo × ancho × alto): 94 × 59,5 × 68 cm\nLongitud regulable del chasis: 99–108 cm\nCarga máxima: 80 kg\nPeso neto: 12 kg\nEdad mínima recomendada: 8 años\nRueda delantera: 8 pulgadas\nRueda trasera: 3 pulgadas",
+      "fotos": [
+        "3de67c6b0f600a881325763159136bd2da6f9309840046f5819249d9883289fb.jpg"
+      ]
+    },
+    {
+      "codigo": "008P-A",
+      "nombre": "008P TRICICLO AMARILLO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 329000,
+      "orden": 7,
+      "descripcion": "El Honeywhale 008P es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y ruedas traseras pivotantes.\n\nPotencia Máxima del Motor: 240 W\nVelocidades: 3 modos (8 km/h / 15 km/h / 18 km/h)\nAutonomía Máxima: Hasta 12 km (aproximadamente 40 minutos de uso continuo)\nBatería: 36 V / 3 Ah (tiempo de recarga: 4 a 5 horas)\nCapacidad de Carga Máxima: Hasta 50 kg\nEstatura Recomendada: 110 cm a 140 cm\nLongitud Regulable del Chasis: 74 cm / 80 cm / 85 cm / 90 cm\nDimensiones: Altura total 54,5 cm | Altura del apoyapiés 13 cm\nSistema de Frenado: Freno electrónico (corte automático al soltar el acelerador)\nRuedas Traseras: Rotación de 360° para drift y giros cerrados\nConectividad y Extras: Bluetooth integrado, parlante, faros LED y neumáticos sólidos",
+      "fotos": [
+        "1009e9f998548fbc34d9f622d48062323fb25b9b480db471dbdf99cd24b39ca3.jpg"
+      ]
+    },
+    {
+      "codigo": "008P-GRAFITI",
+      "nombre": "008P TRICICLO GRAFITI",
+      "categoria": "Triciclo eléctrico",
+      "precio": 349000,
+      "orden": 8,
+      "descripcion": "El Honeywhale 008P es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y ruedas traseras pivotantes.\n\nPotencia Máxima del Motor: 240 W\nVelocidades: 3 modos (8 km/h / 15 km/h / 18 km/h)\nAutonomía Máxima: Hasta 12 km (aproximadamente 40 minutos de uso continuo)\nBatería: 36 V / 3 Ah (tiempo de recarga: 4 a 5 horas)\nCapacidad de Carga Máxima: Hasta 50 kg\nEstatura Recomendada: 110 cm a 140 cm\nLongitud Regulable del Chasis: 74 cm / 80 cm / 85 cm / 90 cm\nDimensiones: Altura total 54,5 cm | Altura del apoyapiés 13 cm\nSistema de Frenado: Freno electrónico (corte automático al soltar el acelerador)\nRuedas Traseras: Rotación de 360° para drift y giros cerrados\nConectividad y Extras: Bluetooth integrado, parlante, faros LED y neumáticos sólidos",
+      "fotos": [
+        "1009e9f998548fbc34d9f622d48062323fb25b9b480db471dbdf99cd24b39ca3.jpg"
+      ]
+    },
+    {
+      "codigo": "008U-CARA",
+      "nombre": "008U TRICICLO CARA SONRIENTE",
+      "categoria": "Triciclo eléctrico",
+      "precio": 349000,
+      "orden": 9,
+      "descripcion": "El Honeywhale 008U es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y luces RGB.\n\nRueda Delantera: Rueda maciza resistente\nRuedas Traseras: Ruedas pivotantes con rotación de 360° para derrape\nSistema de Frenado: Freno eléctrico con corte automático de energía\nConectividad y Audio: Audio Bluetooth y parlante integrado\nIluminación: Luces LED RGB multicolor frontales e inferiores\nPotencia nominal: 150 W\nPotencia máxima: 250 W\nBatería: 36 V / 3 Ah\nTiempo de carga: 4–5 horas\nVelocidad máxima: 18 km/h\nModos de velocidad: 8 / 15 / 18 km/h\nAutonomía declarada: Hasta 12 km\nRueda delantera (diámetro × ancho): 6,3 × 2,8 pulgadas\nRueda trasera (diámetro × ancho): 1,8 × 0,9 pulgadas\nCarga máxima: 50 kg\nDimensiones (largo × ancho × alto): 74 × 47 × 54,5 cm\nPeso neto: 9 kg\nEdad mínima recomendada: 10 años",
+      "fotos": [
+        "0d61c0fbbfba086a415503d076664bcd70907b2fb88fa026400a2d4c39b32630.png"
+      ]
+    },
+    {
+      "codigo": "008U-PERIODICO",
+      "nombre": "008U TRICICLO PERIODICO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 349000,
+      "orden": 10,
+      "descripcion": "El Honeywhale 008U es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y luces RGB.\n\nRueda Delantera: Rueda maciza resistente\nRuedas Traseras: Ruedas pivotantes con rotación de 360° para derrape\nSistema de Frenado: Freno eléctrico con corte automático de energía\nConectividad y Audio: Audio Bluetooth y parlante integrado\nIluminación: Luces LED RGB multicolor frontales e inferiores\nPotencia nominal: 150 W\nPotencia máxima: 250 W\nBatería: 36 V / 3 Ah\nTiempo de carga: 4–5 horas\nVelocidad máxima: 18 km/h\nModos de velocidad: 8 / 15 / 18 km/h\nAutonomía declarada: Hasta 12 km\nRueda delantera (diámetro × ancho): 6,3 × 2,8 pulgadas\nRueda trasera (diámetro × ancho): 1,8 × 0,9 pulgadas\nCarga máxima: 50 kg\nDimensiones (largo × ancho × alto): 74 × 47 × 54,5 cm\nPeso neto: 9 kg\nEdad mínima recomendada: 10 años",
+      "fotos": [
+        "0d61c0fbbfba086a415503d076664bcd70907b2fb88fa026400a2d4c39b32630.png"
+      ]
+    },
+    {
+      "codigo": "008V-HIERROFUEGO",
+      "nombre": "008V TRICICLO HIERRO Y FUEGO",
+      "categoria": "Triciclo eléctrico",
+      "precio": 349000,
+      "orden": 11,
+      "descripcion": "El Honeywhale 008V es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y tres modos de velocidad.\n\nPotencia del Motor: 240 W\nModos de Velocidad: 3 niveles (8 km/h / 15 km/h / 18 km/h)\nAutonomía Máxima: Hasta 12 km (aprox. 40 min de uso continuo)\nBatería: 36 V / 3 Ah\nTiempo de Carga: 4 a 5 horas\nCapacidad de Carga Máxima: Hasta 50 kg\nEdad Recomendada: 5 a 8 años\nEstatura Recomendada: 110 cm a 140 cm\nLongitud Regulable del Chasis: 74 cm / 80 cm / 85 cm / 90 cm\nAltura Total: 54,5 cm (altura del apoyapiés: 13 cm)\nSistema de Frenado: Freno electrónico automático al soltar el acelerador\nTipo de Ruedas: Rueda delantera sólida y ruedas traseras 360° para derrape\nConectividad y Extras: Conexión Bluetooth para audio, parlante y luces LED frontales",
+      "fotos": [
+        "80765a6ed1358a422247b217573375c9395e079e496bad4820c123772c5839da.jpg"
+      ]
+    },
+    {
+      "codigo": "008V-NFC",
+      "nombre": "008V TRICICLO NFC",
+      "categoria": "Triciclo eléctrico",
+      "precio": 329000,
+      "orden": 12,
+      "descripcion": "El Honeywhale 008V es un triciclo eléctrico infantil para familias que buscan recreación supervisada, con chasis regulable y tres modos de velocidad.\n\nPotencia del Motor: 240 W\nModos de Velocidad: 3 niveles (8 km/h / 15 km/h / 18 km/h)\nAutonomía Máxima: Hasta 12 km (aprox. 40 min de uso continuo)\nBatería: 36 V / 3 Ah\nTiempo de Carga: 4 a 5 horas\nCapacidad de Carga Máxima: Hasta 50 kg\nEdad Recomendada: 5 a 8 años\nEstatura Recomendada: 110 cm a 140 cm\nLongitud Regulable del Chasis: 74 cm / 80 cm / 85 cm / 90 cm\nAltura Total: 54,5 cm (altura del apoyapiés: 13 cm)\nSistema de Frenado: Freno electrónico automático al soltar el acelerador\nTipo de Ruedas: Rueda delantera sólida y ruedas traseras 360° para derrape\nConectividad y Extras: Conexión Bluetooth para audio, parlante y luces LED frontales",
+      "fotos": [
+        "80765a6ed1358a422247b217573375c9395e079e496bad4820c123772c5839da.jpg"
+      ]
+    },
+    {
+      "codigo": "B20",
+      "nombre": "B20",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 899000,
+      "orden": 13,
+      "descripcion": "La Honeywhale B20 es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con rodado 14 y cuadro plegable.\n\nPotencia del Motor: 350 W Nominal / 440 W Máxima\nVelocidad Máxima: Hasta 25 km/h\nCapacidad de la Batería: 36 V / 7,8 Ah (litio)\nAutonomía Máxima: Hasta 35 km por carga completa\nTiempo de Carga: Menos de 7 horas (&lt; 7 h)\nTipo de Neumáticos: 14 pulgadas (Neumático inflable con cámara)\nSistema de Frenos: Doble freno a disco (delantero y trasero)\nCapacidad Máxima de Carga: Hasta 120 kg\nPeso Neto del Vehículo: 21 kg\nÁngulo Máximo de Inclinación: Hasta 15°\nEstatura Recomendada: 1,40 m a 1,90 m",
+      "fotos": [
+        "91b0db98abbc9460fb20e2a6b74270fb371065d21d9da8974da2910ac61f17a7.webp"
+      ]
+    },
+    {
+      "codigo": "BK05-B",
+      "nombre": "BK05 BICICLETA BLANCA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1699000,
+      "orden": 14,
+      "descripcion": "La Honeywhale BK05 es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con batería extraíble y cubiertas Fat.\n\nModos de Funcionamiento: 3 modos (Manual, Asistido PAS y 100% Eléctrico)\nPanel de Instrumentos: Pantalla LCD inteligente multifunción\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nIluminación Integrada: Faro frontal LED de alta luminosidad y luz trasera\nMecanismo de Plegado: Cuadro plegable compacto de liberación rápida\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 48 V / 10,4 Ah\nTiempo de carga: 6–8 horas\nVelocidad máxima: 38 km/h\nAutonomía declarada en modo eléctrico: Hasta 40 km\nNeumáticos: 16 pulgadas\nGrado de protección indicado: IPX5\nCarga máxima: 130 kg\nDimensiones desplegado (largo × ancho × alto): 130 × 26 × 120 cm\nDimensiones plegado (largo × ancho × alto): 87 × 45 × 66 cm\nAltura regulable del asiento: 80–100 cm\nAltura regulable del manubrio: 103–120 cm\nPeso neto: 37 kg",
+      "fotos": [
+        "23601aedebd186aed577ee76e051c222db5e770a2800d20f0b9fb017e01666aa.webp"
+      ]
+    },
+    {
+      "codigo": "BK05-NEGRA",
+      "nombre": "BK05 BICICLETA NEGRA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1699000,
+      "orden": 15,
+      "descripcion": "La Honeywhale BK05 es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con batería extraíble y cubiertas Fat.\n\nModos de Funcionamiento: 3 modos (Manual, Asistido PAS y 100% Eléctrico)\nPanel de Instrumentos: Pantalla LCD inteligente multifunción\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nIluminación Integrada: Faro frontal LED de alta luminosidad y luz trasera\nMecanismo de Plegado: Cuadro plegable compacto de liberación rápida\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 48 V / 10,4 Ah\nTiempo de carga: 6–8 horas\nVelocidad máxima: 38 km/h\nAutonomía declarada en modo eléctrico: Hasta 40 km\nNeumáticos: 16 pulgadas\nGrado de protección indicado: IPX5\nCarga máxima: 130 kg\nDimensiones desplegado (largo × ancho × alto): 130 × 26 × 120 cm\nDimensiones plegado (largo × ancho × alto): 87 × 45 × 66 cm\nAltura regulable del asiento: 80–100 cm\nAltura regulable del manubrio: 103–120 cm\nPeso neto: 37 kg",
+      "fotos": [
+        "23601aedebd186aed577ee76e051c222db5e770a2800d20f0b9fb017e01666aa.webp"
+      ]
+    },
+    {
+      "codigo": "BK07-N",
+      "nombre": "BK07 BICICLETA NEGRA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 3599000,
+      "orden": 16,
+      "descripcion": "La Honeywhale BK07 es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con doble motor y cubiertas Fat de rodado 26.\n\nPotencia Motor: 2000 W Máx. (Delantero 500 W / Trasero 750 W)\nVelocidad Máxima: Hasta 53 km/h\nPar Máximo (Torque): 90 N·m\nBatería: 48 V 20 Ah Litio (Extraíble, Tensión máx. 54,6 V)\nAutonomía: Hasta 90 km (Modo Eléctrico)\nNeumáticos: 26\" x 4,0\" Fat Bike\nFrenos: Hidráulicos (Delanteros y Traseros)\nCapacidad de Carga: 220 kg",
+      "fotos": [
+        "814f885040758ecc1aa952a3c1222709ec9adb919d98e857768bdc7dd0c13002.jpg"
+      ]
+    },
+    {
+      "codigo": "BK08",
+      "nombre": "BK08 BICICLETA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 3399000,
+      "orden": 17,
+      "descripcion": "La Honeywhale BK08 es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con doble motor y cubiertas Fat de rodado 26.\n\nConfiguración del Motor: 1050 W × 2 (Doble motor sin escobillas / 2100 W total)\nEspecificación de la Batería: 48 V / 23,5 Ah (Iones de litio / Extraíble)\nVelocidad Máxima: Hasta 55 km/h\nAutonomía Máxima: Hasta 65 km por carga completa\nDimensiones de Neumáticos: 26\" × 4\" pulgadas (Fat Bike Chao Yang)\nTransmisión / Cambios: 21 velocidades (Sistema Shimano)\nNiveles de Velocidad en Pantalla: 5 niveles (10 km/h - 20 km/h - 30 km/h - 40 km/h - 55 km/h)\nInclinación Máxima: Hasta 25°\nTiempo de Carga: Menos de 11 horas (&lt; 11 h)\nCapacidad Máxima de Carga: Hasta 150 kg\nEstatura Recomendada: A partir de 160 cm en adelante\nPeso Neto del Vehículo: 38,5 kg\nDimensiones del Vehículo: 195 cm (largo) × 114 cm (alto total)",
+      "fotos": [
+        "05d62557579159c73fd786f82d26d25f585476f0e01e6fb300b99d0bc093bf67.webp"
+      ]
+    },
+    {
+      "codigo": "BK10",
+      "nombre": "BK10 BICICLETA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 5299000,
+      "orden": 18,
+      "descripcion": "La Honeywhale BK10 es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con batería de 60 V y 45 Ah y doble suspensión.\n\nPotencia máxima: 3500 W\nTensión máxima: 67,2 V\nPar máximo (Torque): 120 N.m\nVelocidad máxima: 65 km/h\nPendiente máxima: 30°\nBatería: Litio 60 V 45 Ah (Extraíble)\nAutonomía máxima: Hasta 170 km en modo asistido\nTiempo de carga: &lt; 10 horas\nTamaño de cubiertas: 20\" x 4,0\" Todoterreno\nMaterial de llantas: Aluminio (Delanteros y Traseros)\nSistema de suspensión: Horquilla delantera + suspensión trasera de resorte\nCarga máxima: 150 kg\nDimensiones del producto: 167 cm (L) x 111 cm (Alto total) x 87 cm (Alto del asiento)",
+      "fotos": [
+        "5b001196b5ad66e2cd96addb00a62ee64a68f7a4a203070d534a165cc8c195b8.jpg"
+      ]
+    },
+    {
+      "codigo": "E2-AZ",
+      "nombre": "E2 MONOPATIN AZUL",
+      "categoria": "Monopatín eléctrico",
+      "precio": 359000,
+      "orden": 21,
+      "descripcion": "El Honeywhale E2 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y Bluetooth.\n\nFunciones Digitales: Parlante Bluetooth y pantalla LCD digital\nSistema de Frenado: Freno de mano en manubrio + Freno mecánico de pie trasero\nPotencia nominal: 100 W\nPotencia máxima: 138 W\nBatería: 24 V / 2,5 Ah\nTiempo de carga: 3 horas\nVelocidad máxima: 15 km/h\nModos de velocidad: 8 / 12 / 15 km/h\nAutonomía declarada: Hasta 6 km\nNeumáticos: 6,3 pulgadas\nCarga máxima: 65 kg\nDimensiones (largo × ancho × alto): 82 × 35 × 89 cm\nPeso neto: 6,9 kg\nEdad mínima recomendada: 8 años",
+      "fotos": [
+        "96bed03f57e03a6423c1531aa37fc1536cbbfa68601486c8a1aa34a30d1a8db4.png"
+      ]
+    },
+    {
+      "codigo": "E2-NAR",
+      "nombre": "E2 MONOPATIN NARANJA",
+      "categoria": "Monopatín eléctrico",
+      "precio": 359000,
+      "orden": 22,
+      "descripcion": "El Honeywhale E2 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y Bluetooth.\n\nFunciones Digitales: Parlante Bluetooth y pantalla LCD digital\nSistema de Frenado: Freno de mano en manubrio + Freno mecánico de pie trasero\nPotencia nominal: 100 W\nPotencia máxima: 138 W\nBatería: 24 V / 2,5 Ah\nTiempo de carga: 3 horas\nVelocidad máxima: 15 km/h\nModos de velocidad: 8 / 12 / 15 km/h\nAutonomía declarada: Hasta 6 km\nNeumáticos: 6,3 pulgadas\nCarga máxima: 65 kg\nDimensiones (largo × ancho × alto): 82 × 35 × 89 cm\nPeso neto: 6,9 kg\nEdad mínima recomendada: 8 años",
+      "fotos": [
+        "96bed03f57e03a6423c1531aa37fc1536cbbfa68601486c8a1aa34a30d1a8db4.png"
+      ]
+    },
+    {
+      "codigo": "E2-NEG",
+      "nombre": "E2 MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 359000,
+      "orden": 23,
+      "descripcion": "El Honeywhale E2 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y Bluetooth.\n\nFunciones Digitales: Parlante Bluetooth y pantalla LCD digital\nSistema de Frenado: Freno de mano en manubrio + Freno mecánico de pie trasero\nPotencia nominal: 100 W\nPotencia máxima: 138 W\nBatería: 24 V / 2,5 Ah\nTiempo de carga: 3 horas\nVelocidad máxima: 15 km/h\nModos de velocidad: 8 / 12 / 15 km/h\nAutonomía declarada: Hasta 6 km\nNeumáticos: 6,3 pulgadas\nCarga máxima: 65 kg\nDimensiones (largo × ancho × alto): 82 × 35 × 89 cm\nPeso neto: 6,9 kg\nEdad mínima recomendada: 8 años",
+      "fotos": [
+        "96bed03f57e03a6423c1531aa37fc1536cbbfa68601486c8a1aa34a30d1a8db4.png"
+      ]
+    },
+    {
+      "codigo": "E2-ROSA",
+      "nombre": "E2 MONOPATIN ROSA",
+      "categoria": "Monopatín eléctrico",
+      "precio": 359000,
+      "orden": 24,
+      "descripcion": "El Honeywhale E2 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y Bluetooth.\n\nFunciones Digitales: Parlante Bluetooth y pantalla LCD digital\nSistema de Frenado: Freno de mano en manubrio + Freno mecánico de pie trasero\nPotencia nominal: 100 W\nPotencia máxima: 138 W\nBatería: 24 V / 2,5 Ah\nTiempo de carga: 3 horas\nVelocidad máxima: 15 km/h\nModos de velocidad: 8 / 12 / 15 km/h\nAutonomía declarada: Hasta 6 km\nNeumáticos: 6,3 pulgadas\nCarga máxima: 65 kg\nDimensiones (largo × ancho × alto): 82 × 35 × 89 cm\nPeso neto: 6,9 kg\nEdad mínima recomendada: 8 años",
+      "fotos": [
+        "96bed03f57e03a6423c1531aa37fc1536cbbfa68601486c8a1aa34a30d1a8db4.png"
+      ]
+    },
+    {
+      "codigo": "E2-VERDE",
+      "nombre": "E2 MONOPATIN VERDE",
+      "categoria": "Monopatín eléctrico",
+      "precio": 359000,
+      "orden": 25,
+      "descripcion": "El Honeywhale E2 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con tres modos de velocidad y Bluetooth.\n\nFunciones Digitales: Parlante Bluetooth y pantalla LCD digital\nSistema de Frenado: Freno de mano en manubrio + Freno mecánico de pie trasero\nPotencia nominal: 100 W\nPotencia máxima: 138 W\nBatería: 24 V / 2,5 Ah\nTiempo de carga: 3 horas\nVelocidad máxima: 15 km/h\nModos de velocidad: 8 / 12 / 15 km/h\nAutonomía declarada: Hasta 6 km\nNeumáticos: 6,3 pulgadas\nCarga máxima: 65 kg\nDimensiones (largo × ancho × alto): 82 × 35 × 89 cm\nPeso neto: 6,9 kg\nEdad mínima recomendada: 8 años",
+      "fotos": [
+        "96bed03f57e03a6423c1531aa37fc1536cbbfa68601486c8a1aa34a30d1a8db4.png"
+      ]
+    },
+    {
+      "codigo": "E9MAX-N",
+      "nombre": "E9MAX-N",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1299000,
+      "orden": 26,
+      "descripcion": "El Honeywhale E9 Max-N es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 15 Ah y suspensión de balancín.\n\nPotencia del Motor: 650 W (potencia máxima)\nVelocidad Máxima: Hasta 32 km/h\nCapacidad de la Batería: 36 V / 15 Ah\nAutonomía Máxima: Hasta 40 km por carga completa\nTiempo de Carga: Aproximadamente 8 horas\nTamaño de Neumáticos: 10 pulgadas (neumáticos inflables )\nSistema de Suspensión: Amortiguación avanzada de balancín\nSistema de Frenos: Freno doble (tambor delantero + disco trasero)\nModos de Velocidad: 4 modos (6 km/h, 15 km/h, 25 km/h y 32 km/h)\nConectividad Inteligente: Aplicación vía Bluetooth + Pantalla LCD digital\nGrado de Protección: IPX4 (resistente a salpicaduras)\nÁngulo Máximo de Inclinación: Hasta 15°\nSistema de Iluminación: 4 efectos (Faro LED, direccionales, LED lateral y luz de freno)\nMecanismo de Plegado: Diseño de plegado rápido en 3 segundos",
+      "fotos": [
+        "af2f9e971c79dbdaaedad7e786abca5f329e5321a146dda2a70bc6133832879d.webp"
+      ]
+    },
+    {
+      "codigo": "F50",
+      "nombre": "F50 MONOPATIN",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1799000,
+      "orden": 27,
+      "descripcion": "El Honeywhale F50 es un monopatín eléctrico para quienes buscan movilidad personal para sus trayectos, con pantalla táctil y cubiertas sin cámara.\n\nPotencia del Motor: 800 W (potencia máxima)\nVelocidad Máxima: Hasta 45 km/h\nCapacidad de Batería: Litio 48 V / 15 Ah\nAutonomía Máxima: Hasta 50 km por carga completa\nTiempo de Carga: 6 a 8 horas\nPendiente Máxima: Hasta 15°\nTamaño de Neumáticos: 10 pulgadas (sin cámara)\nSistema de Suspensión: Doble suspensión de espirales (delantera y trasera)\nSistema de Frenos: Doble freno a disco mecánico\nPanel y Conectividad: Pantalla táctil digital multifunción y app para celular vía Bluetooth\nDimensiones Desplegado: 115 cm (largo) × 64,5 cm (ancho de manubrio) × 129 cm (alto)\nDimensiones Plegado: 115 cm (largo) × 53,5 cm (alto)",
+      "fotos": [
+        "c085fba10559ee9d1f086845b8a7b8bcebc4022fb0fdf69bc0eedebad73a9364.jpg"
+      ]
+    },
+    {
+      "codigo": "F50D-N",
+      "nombre": "F50D MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2299000,
+      "orden": 28,
+      "descripcion": "El Honeywhale F50D es un monopatín eléctrico para quienes buscan movilidad personal para sus trayectos, con doble motor y desbloqueo por NFC.\n\nPotencia del Motor: Doble motor (2 × 1200 W / 2400 W total)\nVelocidad Máxima: Hasta 55 km/h\nCapacidad de la Batería: Litio 48 V / 15 Ah\nAutonomía Máxima: Hasta 50 km por carga completa\nCapacidad Máxima de Carga: Hasta 120 kg\nPendiente Máxima: Hasta 15°\nTipo de Neumáticos: 10 pulgadas todoterreno sin cámara (sin cámara)\nSistema de Suspensión: Doble amortiguación por espirales delantera y trasera\nSistema de Frenos: Frenos a disco mecánicos (delantero y trasero)\nPanel y Encendido: Pantalla LED digital con lector de desbloqueo NFC\nIluminación Integrada: Faro LED frontal, luces de giro (guiños) y luz de freno trasera\nDimensiones del Vehículo: 115 cm (largo) × 64,5 cm (ancho) × 129,5 cm (alto)\nPeso Neto del Vehículo: 30 kg\nEstatura Recomendada: Desde 140 cm en adelante",
+      "fotos": [
+        "58fa9b4e7c326558afac5c8f1cea8ba5b7b3387f219c3b65d0a443dc0ee81a9b.png"
+      ]
+    },
+    {
+      "codigo": "G2PRO-A",
+      "nombre": "G2PRO MONOPATIN AMARILLO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1999000,
+      "orden": 29,
+      "descripcion": "El Honeywhale G2 Pro es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y batería de 16 Ah.\n\nMaterial del Cuadro: Aluminio\nSistema de Amortiguación: Doble suspensión (delantera y trasera)\nSistema de Frenos: Freno a disco mecánico\nPotencia nominal: 800 W\nPotencia máxima: 1200 W\nBatería: 48 V / 16 Ah\nTiempo de carga: 6 horas\nVelocidad máxima: 50 km/h\nModos de velocidad: 25 / 35 / 50 km/h\nAutonomía declarada: Hasta 50 km\nPendiente máxima: 15°\nNeumáticos: 10 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nPantalla: 4 pulgadas\nDimensiones desplegado (largo × ancho × alto): 125 × 58 × 130 cm\nDimensiones plegado (largo × ancho × alto): 125 × 58 × 56 cm\nAltura regulable: 130–145 cm\nPeso neto: 24,5 kg",
+      "fotos": [
+        "bfe96ab6c23c9daf234f6081a8662f38ea12260f396b81c3445952b7331111c4.webp"
+      ]
+    },
+    {
+      "codigo": "G2PRO-VERDE",
+      "nombre": "G2PRO MONOPATIN VERDE",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1999000,
+      "orden": 30,
+      "descripcion": "El Honeywhale G2 Pro es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y batería de 16 Ah.\n\nMaterial del Cuadro: Aluminio\nSistema de Amortiguación: Doble suspensión (delantera y trasera)\nSistema de Frenos: Freno a disco mecánico\nPotencia nominal: 800 W\nPotencia máxima: 1200 W\nBatería: 48 V / 16 Ah\nTiempo de carga: 6 horas\nVelocidad máxima: 50 km/h\nModos de velocidad: 25 / 35 / 50 km/h\nAutonomía declarada: Hasta 50 km\nPendiente máxima: 15°\nNeumáticos: 10 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nPantalla: 4 pulgadas\nDimensiones desplegado (largo × ancho × alto): 125 × 58 × 130 cm\nDimensiones plegado (largo × ancho × alto): 125 × 58 × 56 cm\nAltura regulable: 130–145 cm\nPeso neto: 24,5 kg",
+      "fotos": [
+        "bfe96ab6c23c9daf234f6081a8662f38ea12260f396b81c3445952b7331111c4.webp"
+      ]
+    },
+    {
+      "codigo": "G3PRO-B",
+      "nombre": "G3PRO MONOPATIN BORDO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2159000,
+      "orden": 31,
+      "descripcion": "El Honeywhale G3 Pro es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 12 pulgadas y batería de 18 Ah.\n\nPotencia del Motor: 1640 W (potencia máxima)\nVelocidad Máxima: Hasta 60 km/h\nCapacidad de la Batería: 48 V / 18 Ah (Iones de litio)\nAutonomía Máxima: Hasta 56 km por carga completa\nTamaño de los Neumáticos: 12 pulgadas (Neumáticos )\nSistema de Frenos: Freno a disco mecánico delantero y trasero\nTiempo de Carga: Aproximadamente 9 horas\nCapacidad Máxima de Carga: Hasta 150 kg\nDimensiones del Vehículo: 58 cm (ancho) × 133 cm (alto)",
+      "fotos": [
+        "d963e928ac853d23ddbed0923e7be71e9295eb215f0807859898fb7183603353.webp"
+      ]
+    },
+    {
+      "codigo": "G3PRO-N",
+      "nombre": "G3PRO MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2159000,
+      "orden": 32,
+      "descripcion": "El Honeywhale G3 Pro es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 12 pulgadas y batería de 18 Ah.\n\nPotencia del Motor: 1640 W (potencia máxima)\nVelocidad Máxima: Hasta 60 km/h\nCapacidad de la Batería: 48 V / 18 Ah (Iones de litio)\nAutonomía Máxima: Hasta 56 km por carga completa\nTamaño de los Neumáticos: 12 pulgadas (Neumáticos )\nSistema de Frenos: Freno a disco mecánico delantero y trasero\nTiempo de Carga: Aproximadamente 9 horas\nCapacidad Máxima de Carga: Hasta 150 kg\nDimensiones del Vehículo: 58 cm (ancho) × 133 cm (alto)",
+      "fotos": [
+        "d963e928ac853d23ddbed0923e7be71e9295eb215f0807859898fb7183603353.webp"
+      ]
+    },
+    {
+      "codigo": "G3PRO-V",
+      "nombre": "G3PRO MONOPATIN VERDE",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2159000,
+      "orden": 33,
+      "descripcion": "El Honeywhale G3 Pro es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 12 pulgadas y batería de 18 Ah.\n\nPotencia del Motor: 1640 W (potencia máxima)\nVelocidad Máxima: Hasta 60 km/h\nCapacidad de la Batería: 48 V / 18 Ah (Iones de litio)\nAutonomía Máxima: Hasta 56 km por carga completa\nTamaño de los Neumáticos: 12 pulgadas (Neumáticos )\nSistema de Frenos: Freno a disco mecánico delantero y trasero\nTiempo de Carga: Aproximadamente 9 horas\nCapacidad Máxima de Carga: Hasta 150 kg\nDimensiones del Vehículo: 58 cm (ancho) × 133 cm (alto)",
+      "fotos": [
+        "d963e928ac853d23ddbed0923e7be71e9295eb215f0807859898fb7183603353.webp"
+      ]
+    },
+    {
+      "codigo": "GT1-NEGRO",
+      "nombre": "GT1 MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 4999000,
+      "orden": 34,
+      "descripcion": "El Honeywhale GT1 es un monopatín eléctrico plegable para usuarios experimentados que buscan doble motor, con doble motor y encendido por NFC.\n\nConfiguración del Motor: Doble motor de 2000 W × 2 (4000 W nominal total)\nVelocidad Máxima: Hasta 100 km/h\nTorque / Par Máximo: 35 N·m\nCapacidad de la Batería: 60 V / 29,4 Ah (litio)\nAutonomía Máxima: Hasta 100 km por carga completa\nTiempo de Carga: Aproximadamente 8 horas\nTipo de Neumáticos: 12 pulgadas (Neumáticos sin cámara todoterreno )\nGrado de Protección: IPX4 (Resistente a salpicaduras)\nÁngulo Máximo de Inclinación: Hasta 25°\nSistema de Suspensión: Amortiguación hidráulica doble + Estabilizador de dirección\nSistema de Encendido: Desbloqueo por tarjeta NFC inteligente\nModos de Conducción: 4 niveles de velocidad (Modo motor único / doble)",
+      "fotos": [
+        "8bad33e16934e5b214863a7ba2c9f4d305534628bd23d8c39e4f9c3672c056f9.png"
+      ]
+    },
+    {
+      "codigo": "GT1MINI-NEGRO",
+      "nombre": "GT1MINI MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 3299000,
+      "orden": 35,
+      "descripcion": "El Honeywhale GT1 MINI es un monopatín eléctrico plegable para usuarios experimentados que buscan doble motor, con doble motor y batería de 52 V.\n\nMaterial del Cuadro: Aleación de aluminio\r\nSistema de Iluminación: Faro delantero LED y luz trasera de freno\r\nPanel de Control: Pantalla LED digital multifuncional en el manubrio\r\nPotencia nominal: 2 × 1200 W\r\nPotencia máxima: 2 × 1500 W (3000 W total)\r\nBatería: 52 V / 18,2 Ah\r\nVelocidad estándar indicada: 32 km/h\r\nVelocidad máxima en configuración desbloqueada: Hasta 65 km/h\r\nAutonomía declarada: Hasta 70 km; ensayo con un motor, 25 km/h y carga de 65 kg\r\nTiempo de carga: 8 horas\r\nEntrada del cargador: 100–240 V CA\r\nPendiente máxima: 15°\r\nAltura máxima de obstáculo declarada: 20 cm\r\nDimensiones desplegado (largo × ancho × alto): 116 × 61,8 × 129 cm\r\nDimensiones plegado (largo × ancho × alto): 116 × 28,5 × 58,3 cm\r\nAncho del manubrio: 63,6 cm\r\nAncho de la plataforma: 22,4 cm\r\nDistancia al suelo: 20 cm\r\nPeso neto: 34,75 kg\r\nCarga máxima: 120 kg\r\nGrado de protección indicado: IPX4\r\nNeumáticos: 11 pulgadas\r\nPresión recomendada indicada: 50 PSI\r\nEdad mínima recomendada: 16 años\r\nEstatura mínima recomendada: 140 cm",
+      "fotos": [
+        "8bad33e16934e5b214863a7ba2c9f4d305534628bd23d8c39e4f9c3672c056f9.png"
+      ]
+    },
+    {
+      "codigo": "H2DUAL",
+      "nombre": "H2DUAL MONOPATIN",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2499000,
+      "orden": 36,
+      "descripcion": "El Honeywhale H2-Dual es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble motor y ruedas de 10 pulgadas.\n\nMaterial del Chasis: Aleación de aluminio\nSistema de Frenos: Frenos a disco mecánicos\nIluminación Integrada: Sistema de luces LED frontales y de posición\nPotencia nominal: 2 × 800 W (1600 W total)\nPotencia máxima: 2 × 1200 W (2400 W total)\nBatería: 48 V / 18 Ah\nVelocidad máxima: 55 km/h\nModos de velocidad: 25 / 35 / 55 km/h\nAutonomía declarada: Hasta 65 km\nPendiente máxima: 15°\nNeumáticos: 10 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 150 kg\nDimensiones desplegado (largo × ancho × alto): 125,8 × 66 × 126 cm\nDimensiones plegado (largo × ancho × alto): 125,8 × 66 × 54 cm\nPeso neto: 28,5 kg\nEdad mínima recomendada: 18 años",
+      "fotos": [
+        "ced893f65ee776d283f85098ce68dbb104ad129de567bc95cc1c8e9cc7bffc37.webp"
+      ]
+    },
+    {
+      "codigo": "H3",
+      "nombre": "H3 MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2099000,
+      "orden": 37,
+      "descripcion": "El Honeywhale H3 es un monopatín eléctrico plegable para personas que prefieren viajar sentadas, con asiento ajustable y baúl trasero.\n\nMaterial del Chasis: Aleación de aluminio\nEquipamiento Especial: Asiento ergonómico ajustable + Baúl portaobjetos trasero\nSistema de Suspensión: Suspensión delantera hidráulica + Trasera a resorte\nSistema de Frenos: Frenos a disco mecánicos\nIluminación Integrada: Faro frontal LED y luz de freno trasera\nPotencia nominal: 800 W\nPotencia máxima: 1000 W\nBatería: 48 V / 15 Ah\nTiempo de carga: 6 horas\nVelocidad máxima: 55 km/h\nModos de velocidad: 25 / 38 / 55 km/h\nAutonomía declarada: Hasta 60 km; con carga de 65 kg y velocidad constante de 30 km/h\nNeumático delantero: 11 pulgadas\nNeumático trasero: 10 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nPantalla: 3 pulgadas\nDimensiones (largo × ancho × alto): 128 × 60 × 126 cm\nAltura de la plataforma: 14,5 cm\nAncho de la plataforma: 25,5 cm\nAltura regulable del manubrio: 101–126 cm\nAltura regulable del asiento: 70–82 cm\nPeso neto: 35 kg",
+      "fotos": [
+        "0b4a3a2f3a71f721cadd3e5f7eaa6e3bd8e33ab60dec8eea8e715521e420007a.png"
+      ]
+    },
+    {
+      "codigo": "H4",
+      "nombre": "H4 MONOPATIN",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2699000,
+      "orden": 38,
+      "descripcion": "El Honeywhale H4 es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 60 V y cubiertas de 11 pulgadas.\n\nPotencia del Motor: 2400 W (potencia máxima)\nVelocidad Máxima: Hasta 70 km/h\nCapacidad de la Batería: 60 V / 20,8 Ah (Iones de litio)\nAutonomía Máxima: Hasta 75 km por carga completa\nTiempo de Carga: Aproximadamente 11 horas\nTamaño de los Neumáticos: 11 pulgadas (Todoterreno / todoterreno)\nSistema de Frenos: Freno a disco delantero y trasero\nCapacidad Máxima de Carga: Hasta 150 kg\nPeso Neto del Vehículo: 41 kg\nDimensiones del Vehículo: 133 cm (largo) × 66 cm (ancho) × 129 cm (alto)\nEdad Recomendada: A partir de 18 años (18+)",
+      "fotos": [
+        "c969a27b05c84ffcf335a6d3b7e25522b29c4616de7c5d8cd7621fe3fcbe76c6.webp"
+      ]
+    },
+    {
+      "codigo": "HW-008",
+      "nombre": "Honeywhale E9T",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 8,
+      "descripcion": "El Honeywhale E9T es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con suspensión trasera y peso de 13,2 kg.\n\nMaterial del Cuadro: Aleación de aluminio\nSistema de Suspensión: Suspensión trasera integrada\nSistema de Frenos: Freno a disco trasero + sistema EABS\nConectividad: Bluetooth integrado con aplicación móvil\nIluminación Integrada: Sistema de luces LED frontales y de posición\nPeso Neto del Vehículo: 13,2 kg\nDimensiones del Vehículo: 1,13 m (largo) × 55 cm (ancho) × 1,15 m (alto)\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 36 V / 7,8 Ah\nTiempo de carga: 6–8 horas\nVelocidad máxima: 32 km/h\nAutonomía declarada: Hasta 22 km\nNeumáticos: 8,5 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg",
+      "fotos": [
+        "63e9ba9851aaf81f2cce479a6cb0709cc264c12d0a274f38a58f69afbd1355ab.webp"
+      ]
+    },
+    {
+      "codigo": "HW-010",
+      "nombre": "Honeywhale G4 Max",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 10,
+      "descripcion": "El Honeywhale G4 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble motor y batería de 60 V.\n\nSistema de Frenos: Frenos a disco delantero y trasero\nIluminación Integrada: Sistema LED de alta visibilidad nocturna\nPotencia nominal por motor: 1000 W (2 motores; 2000 W total)\nPotencia máxima por motor: 1640 W (3280 W total)\nBatería: 60 V / 20,8 Ah\nTiempo de carga: Menos de 10 horas\nVelocidad máxima: Hasta 72 km/h\nAutonomía declarada: 60–70 km\nNeumáticos: 12 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 150 kg\nAltura regulable del manubrio: 125–135 cm\nDimensiones desplegado (largo × ancho × alto): 129 × 58 × 133 cm\nDimensiones plegado (largo × ancho × alto): 129 × 58 × 59 cm\nPeso neto: 36 kg\nEdad mínima recomendada: 16 años",
+      "fotos": [
+        "09d0bedc72fc3c4a0fb662d69d6182f7ac2e56b5652f0e1febec11f40c08a205.webp"
+      ]
+    },
+    {
+      "codigo": "HW-014",
+      "nombre": "Honeywhale JL005",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 14,
+      "descripcion": "El Honeywhale JL005 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con asiento y tres modos de velocidad.\n\nPotencia del Motor: 350 W (Motor trasero de alto rendimiento)\nCapacidad de la Batería: 3,6 Ah (litio)\nAutonomía Máxima: Hasta 10 km por carga completa\nTiempo de Carga: 4 horas\nModos de Velocidad: 3 modos (8 km/h / 13 km/h / 18 km/h)\nEntretenimiento: Parlante integrado con conexión Bluetooth\nSistema de Frenos: Freno electrónico + Freno trasero de tambor\nIluminación: Faro LED delantero de alta visibilidad\nEdad Recomendada: A partir de 5 años (5+)\nEstatura Adecuada: De 80 cm a 120 cm\nCapacidad Máxima de Carga: Hasta 80 kg\nDimensiones del Vehículo: 86 cm (largo) × 105 cm (altura del manubrio)",
+      "fotos": [
+        "4d5bdccdfda3a17e7cb42313dfed89d43af436ff2047d13c304387db25f8b31c.webp"
+      ]
+    },
+    {
+      "codigo": "HW-019",
+      "nombre": "Honeywhale M1 Lite",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 19,
+      "descripcion": "El Honeywhale M1 Lite es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con Bluetooth y hasta 16 km de autonomía.\n\nPotencia del Motor: 500 W\nVelocidad Máxima: Hasta 25 km/h\nCapacidad de la Batería: 36 V / 5,2 Ah (Iones de litio)\nAutonomía Máxima: Hasta 16 km por carga completa\nTiempo de Carga: Aproximadamente 7 horas\nTamaño de Neumáticos: 8,5 pulgadas\nSistema de Frenos: Frenos electrónicos\nConectividad: Bluetooth integrado con Aplicación Móvil\nCapacidad Máxima de Carga: Hasta 120 kg\nIluminación Integrada: Faro LED frontal de alta visibilidad\nEdad Recomendada: A partir de 16 años (16+)",
+      "fotos": [
+        "83861c8dc25729b6ab966021dc57ab96195bf6a1d253546d575789e8be008736.webp"
+      ]
+    },
+    {
+      "codigo": "HW-021",
+      "nombre": "Honeywhale S2",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 21,
+      "descripcion": "El Honeywhale S2 es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con cuatro modos y un peso de 13 kg.\n\nPotencia del Motor: 500 W (potencia de pico)\nCapacidad de la Batería: 36 V / 6,6 Ah (litio)\nAutonomía Máxima: Hasta 20 km por carga completa\nModos de Velocidad: 4 modos (6 km/h, 13 km/h, 20 km/h y 25 km/h)\nTiempo de Carga: Menos de 6 horas (&lt; 6 h)\nÁngulo Máximo de Inclinación: Hasta 15°\nTamaño de Neumáticos: 8,5 pulgadas (neumáticos inflables con cámara)\nSistema de Frenos: Freno electrónico E-ABS (delantero) + Freno a disco (trasero)\nSistema de Iluminación: Faro LED delantero, luz trasera de freno y plataforma LED de 7 colores\nCapacidad Máxima de Carga: Hasta 120 kg\nPeso Neto del Vehículo: 13 kg\nDimensiones del Vehículo: Desplegado: 106 cm (largo) × 110 cm (alto) | Plegado: 43 cm (alto)",
+      "fotos": [
+        "e58ca1d5f7b9e0ace5495a4a6edadc3559094ed095b61faaecfaeb56f1671dfe.webp"
+      ]
+    },
+    {
+      "codigo": "HW-037",
+      "nombre": "Honeywhale MT4",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 0,
+      "orden": 37,
+      "descripcion": "La Honeywhale MT4 es una bicicleta eléctrica para usuarios que buscan una configuración recreativa con motor central, con motor central y frenos hidráulicos.\n\nPotencia del Motor: Motor central (máximo 2000 W)\nBatería: Litio extraíble 48 V / 20,8 Ah\nTiempo de Carga: Aproximadamente 8 horas\nAutonomía Máxima: Hasta 50 km por carga completa\nTamaño de Ruedas: Delantera 14\" / Trasera 12\" (todoterreno)\nSistema de Suspensión: Doble suspensión (delantera y trasera)\nSistema de Frenos: Frenos a disco hidráulicos (delantero y trasero)\nCarga Máxima Soportada: Hasta 120 kg\nDistancia al Suelo: 30 cm",
+      "fotos": [
+        "29c8104c1f86a1e4630c640f7bf527aa737ead443d91e7d79e0dd5966cf71235.webp"
+      ]
+    },
+    {
+      "codigo": "HW-038",
+      "nombre": "Honeywhale S6 PRO-S",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 0,
+      "orden": 38,
+      "descripcion": "La Honeywhale S6 PRO-S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con batería extraíble y cuadro plegable.\n\nPotencia del Motor: 350 W nominal / 750 W pico (Torque: 27 N·m)\nBatería: Litio extraíble 48 V / 15 Ah\nTiempo de Carga: 6 a 8 horas\nVelocidad Máxima: Hasta 35 km/h\nAutonomía Máxima: Hasta 45 km por carga completa\nGrado de protección declarado: IPX5 (resistente a salpicaduras)\nCarga Máxima Soportada: Hasta 125 kg\nPeso del Vehículo: 28 kg\nSistema de Frenos: Frenos a disco delantero y trasero\nDimensiones Desplegada: 128 cm × 53,2 cm × 101 cm\nDimensiones Plegada: 75 cm × 33 cm × 63 cm",
+      "fotos": [
+        "7718588b57b481c41bf80bcf7f17cd09116f144d0bcca64dd188fb929258e8f5.jpg"
+      ]
+    },
+    {
+      "codigo": "HW-040",
+      "nombre": "Honeywhale F6 PRO-S",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 0,
+      "orden": 40,
+      "descripcion": "La Honeywhale F6 PRO-S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con cubiertas Fat y batería extraíble.\n\nPotencia Máxima del Motor: 900 W (500 W nominal)\nTorque Máximo: 70 N·m\nEspecificación de la Batería: 48 V / 10,4 Ah (litio, extraíble)\nVelocidad Máxima: Hasta 45 km/h\nAutonomía Máxima: Hasta 50 km por carga completa\nDimensiones de Neumáticos: 20\" × 4\" pulgadas (Fat Bike inflables)\nModos de Velocidad: 5 niveles seleccionables\nÁngulo Máximo de Inclinación: Hasta 15°\nTiempo de Carga: Menos de 7 horas (&lt; 7 h)\nCapacidad Máxima de Carga: Hasta 120 kg\nEstatura Recomendada: 160 cm a 190 cm\nPeso Neto del Vehículo: 33,9 kg\nDimensiones Desplegado: 171 cm (largo) × 125 cm (alto total)\nDimensiones Plegado: 89 cm (largo) × 84 cm (alto plegado)",
+      "fotos": [
+        "3c8b0ee2f7f85f0d7ec0e08c8903e62ed91bb6b2e475e52845eea46d01a60977.webp"
+      ]
+    },
+    {
+      "codigo": "HW-042",
+      "nombre": "Honeywhale BW02",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 0,
+      "orden": 42,
+      "descripcion": "La Honeywhale BW02 es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con cubiertas de 20 × 3 pulgadas.\n\nPotencia Máxima del Motor: 790 W\nCapacidad de la Batería: 48 V / 10,4 Ah (Iones de litio)\nVelocidad Máxima: Hasta 40 km/h\nAutonomía Máxima: Hasta 45 km por carga completa\nDimensiones de Neumáticos: 20\" × 3,0\" pulgadas (todoterreno)\nTiempo de Carga: Menos de 6 horas (&lt; 6 h)\nÁngulo Máximo de Inclinación: Hasta 15°\nSistema de Amortiguación: Suspensión delantera de horquilla\nSistema de Frenos: Frenos a disco mecánicos (delantero y trasero)\nDimensiones del Vehículo: 140 cm (largo) × 73 cm (altura del cuadro)",
+      "fotos": [
+        "34d20ff7459ee25aa8661e553225bc3cf80b0aa067d20c85f04ce1de4809195d.webp"
+      ]
+    },
+    {
+      "codigo": "HW-045",
+      "nombre": "Honeywhale F6",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 0,
+      "orden": 45,
+      "descripcion": "La Honeywhale F6 es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con cubiertas Fat y siete cambios.\n\nPotencia Máxima del Motor: 790 W (sin escobillas)\nEspecificación de la Batería: 48 V / 10,4 Ah (litio, extraíble)\nVelocidad Máxima: Hasta 40 km/h\nAutonomía Máxima: Hasta 45 km por carga completa\nDimensiones de Neumáticos: 20\" × 4,0\" pulgadas (Fat Bike inflables)\nSistema de Suspensión: Horquilla delantera amortiguada + Asiento con suspensión\nTransmisión Mecánica: Sistema de cambios de 7 velocidades\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nPanel de Instrumentos: Pantalla LED inteligente de alta visibilidad",
+      "fotos": [
+        "98dca70978b6ea79c8b98863b5fa5fcefc687537518a060f324789f05b97d870.webp"
+      ]
+    },
+    {
+      "codigo": "JL006-A",
+      "nombre": "JL006 MONOPATIN AMRILLO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 479000,
+      "orden": 39,
+      "descripcion": "El Honeywhale JL006 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con asiento, luces RGB y ruedas de 8 pulgadas.\n\nEfectos visuales y de audio: Luces LED RGB en el manubrio/plataforma + Parlante Bluetooth\nSistema de frenos: Freno electrónico delantero + Freno de disco trasero\nPotencia nominal: 250 W\nPotencia máxima: 300 W\nBatería: 36 V / 3,6 Ah\nTiempo de carga: Menos de 4 horas\nVelocidad máxima: 18 km/h\nModos de velocidad: 8 / 13 / 18 km/h\nAutonomía declarada: Menos de 10 km\nNeumáticos: 8 pulgadas\nCarga máxima: 80 kg\nDimensiones indicadas (largo × ancho × alto): 86 × 19 × 105 cm\nPeso neto: 13,3 kg\nEdad mínima recomendada: 6 años",
+      "fotos": [
+        "be36054b940321b507a226c79aeaa1e893bc055bdb1c2b05cfeb8f93ca41add7.webp"
+      ]
+    },
+    {
+      "codigo": "JL006-N",
+      "nombre": "JL006 MONOPATIN NEGRPO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 479000,
+      "orden": 40,
+      "descripcion": "El Honeywhale JL006 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con asiento, luces RGB y ruedas de 8 pulgadas.\n\nEfectos visuales y de audio: Luces LED RGB en el manubrio/plataforma + Parlante Bluetooth\nSistema de frenos: Freno electrónico delantero + Freno de disco trasero\nPotencia nominal: 250 W\nPotencia máxima: 300 W\nBatería: 36 V / 3,6 Ah\nTiempo de carga: Menos de 4 horas\nVelocidad máxima: 18 km/h\nModos de velocidad: 8 / 13 / 18 km/h\nAutonomía declarada: Menos de 10 km\nNeumáticos: 8 pulgadas\nCarga máxima: 80 kg\nDimensiones indicadas (largo × ancho × alto): 86 × 19 × 105 cm\nPeso neto: 13,3 kg\nEdad mínima recomendada: 6 años",
+      "fotos": [
+        "be36054b940321b507a226c79aeaa1e893bc055bdb1c2b05cfeb8f93ca41add7.webp"
+      ]
+    },
+    {
+      "codigo": "JL006-R",
+      "nombre": "JL006 MONOPATIN ROSA",
+      "categoria": "Monopatín eléctrico",
+      "precio": 479000,
+      "orden": 41,
+      "descripcion": "El Honeywhale JL006 es un monopatín eléctrico infantil para familias que buscan recreación supervisada, con asiento, luces RGB y ruedas de 8 pulgadas.\n\nEfectos visuales y de audio: Luces LED RGB en el manubrio/plataforma + Parlante Bluetooth\nSistema de frenos: Freno electrónico delantero + Freno de disco trasero\nPotencia nominal: 250 W\nPotencia máxima: 300 W\nBatería: 36 V / 3,6 Ah\nTiempo de carga: Menos de 4 horas\nVelocidad máxima: 18 km/h\nModos de velocidad: 8 / 13 / 18 km/h\nAutonomía declarada: Menos de 10 km\nNeumáticos: 8 pulgadas\nCarga máxima: 80 kg\nDimensiones indicadas (largo × ancho × alto): 86 × 19 × 105 cm\nPeso neto: 13,3 kg\nEdad mínima recomendada: 6 años",
+      "fotos": [
+        "be36054b940321b507a226c79aeaa1e893bc055bdb1c2b05cfeb8f93ca41add7.webp"
+      ]
+    },
+    {
+      "codigo": "K6E",
+      "nombre": "K6E BICICLETA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1999000,
+      "orden": 42,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "K6PRO-N",
+      "nombre": "K6PRO BICICLETA NEGRA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 2599000,
+      "orden": 43,
+      "descripcion": "La Honeywhale K6 Pro es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con cubiertas Fat y encendido NFC.\n\nPotencia del Motor: 850 W Sin escobillas (Alta potencia)\nBatería: 48 V / 15,6 Ah (Extraíble con llave)\nVelocidad Máxima: Hasta 55 km/h\nAutonomía Máxima: Hasta 62 km por carga completa\nTransmisión: 7 velocidades mecánicas\nDimensiones de Neumáticos: 20\" × 4,0\" Pulgadas (Ruedas Anchas Fat todoterreno)\nArranque: Desbloqueo inteligente por proximidad NFC\nÁngulo Máximo de Inclinación: 20°\nCapacidad de Carga Máxima: Hasta 120 kg\nSistema de Suspensión: Doble amortiguación delantera y trasera\nDimensiones del Vehículo: 170 cm (largo) × 113 cm (alto) × 85 cm (altura del asiento)",
+      "fotos": [
+        "2880e7608dcb83e1e46d3f92af967fd51b84cad5fd7952d21d0e8765191995ac.webp"
+      ]
+    },
+    {
+      "codigo": "K6S",
+      "nombre": "K6S BICICLETA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 2199000,
+      "orden": 44,
+      "descripcion": "La Honeywhale K6S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con doble suspensión y frenos hidráulicos.\n\nPotencia Máxima del Motor: 1080 W\nEspecificación de la Batería: 48 V / 15,6 Ah (Litio ternario)\nVelocidad Máxima: Hasta 55 km/h\nAutonomía Máxima: Hasta 90 km (Modo asistido) / Hasta 65 km (Modo 100% eléctrico)\nDimensiones de Neumáticos: 20\" × 4\" pulgadas (Fat Bike inflables)\nSistema de Suspensión: Doble amortiguación (Horquilla delantera + Resorte trasero)\nSistema de Frenos: Frenos a disco hidráulicos delanteros y traseros\nTransmisión Mecánica: Sistema de 7 velocidades\nCapacidad Máxima de Carga: Hasta 150 kg\nGrado de Protección: IP54 (resistente a salpicaduras y polvo)",
+      "fotos": [
+        "72ec95197aa1701779a988dadedd5e4c3c8d0ecb9b7d4e0a118bc2ef320a68dc.webp"
+      ]
+    },
+    {
+      "codigo": "M1MAX-N",
+      "nombre": "M1MAX MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 860000,
+      "orden": 45,
+      "descripcion": "El Honeywhale M1 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y conexión Bluetooth.\n\nPotencia del Motor: 500 W (potencia máxima)\nVelocidad Máxima: Hasta 32 km/h\nCapacidad de Batería: 36 V / 7,8 Ah\nAutonomía Máxima: Hasta 22 km\nTiempo de Carga: 6 a 8 horas\nTamaño de Neumáticos: 10 pulgadas (neumáticos inflables )\nSistema de Suspensión: Doble suspensión de espirales (delantera y trasera)\nSistema de Frenos: Sistema doble (freno a disco + freno electrónico)\nConectividad: Bluetooth con aplicación inteligente para celular\nGrado de Protección: IPX4 (resistente a salpicaduras)\nÁngulo de Inclinación: Hasta 15°\nIluminación Integrada: Faro LED frontal, luz de freno trasera, luces de giro y LED ambiental\nMecanismo de Plegado: Diseño de plegado rápido en 2 etapas",
+      "fotos": [
+        "ef28a6916b5d1c8c4d00af5136ed0cb2aa389f433e3cbf074a8e69cfc1928cf9.webp"
+      ]
+    },
+    {
+      "codigo": "M2MAX-B",
+      "nombre": "M2MAX B MONOPATIN",
+      "categoria": "Monopatín eléctrico",
+      "precio": 999000,
+      "orden": 46,
+      "descripcion": "El Honeywhale M2 MAX-B es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 10 pulgadas y batería de 10 Ah.\n\nSistema de Frenos: Freno a disco trasero + Freno electrónico delantero\nConectividad: Bluetooth integrado con aplicación móvil para celular\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 36 V / 10 Ah\nTiempo de carga: 7 horas\nVelocidad máxima: 32 km/h\nModos de velocidad: 6 / 15 / 25 / 32 km/h\nAutonomía declarada: Hasta 32 km\nNeumáticos: 10 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nDimensiones desplegado (largo × ancho × alto): 113 × 49,3 × 122 cm\nDimensiones plegado (largo × ancho × alto): 113 × 49,3 × 54,2 cm\nPeso neto: 20 kg\nEdad mínima recomendada: 16 años",
+      "fotos": [
+        "c27f6da727fc0d308bad3587971d33ccad2f4b8dc56e8b170f5754db2c551c91.jpg"
+      ]
+    },
+    {
+      "codigo": "M2MAX-BLANCO",
+      "nombre": "M2MAX BLANCO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 799000,
+      "orden": 47,
+      "descripcion": "El Honeywhale M2 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y peso de 13 kg.\n\nMaterial del Cuadro: Aleación de aluminio ultraligero\nSistema de Suspensión: Doble suspensión para absorción de impactos\nConectividad: Bluetooth integrado con Aplicación Móvil\nIluminación Integrada: Sistema de iluminación LED frontal y trasera\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 36 V / 7,8 Ah\nTiempo de carga: 7 horas\nVelocidad máxima: 32 km/h\nModos de velocidad: 15 / 25 / 32 km/h\nAutonomía declarada: Hasta 22 km\nNeumáticos: 8,5 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nDimensiones desplegado (largo × ancho × alto): 110 × 48 × 120 cm\nDimensiones plegado (largo × ancho × alto): 110 × 48 × 58 cm\nPeso neto: 13 kg",
+      "fotos": [
+        "9a21a27cb189121dc517c297ba2604dffc5c48438eabfb4ebabc36201aa353de.webp"
+      ]
+    },
+    {
+      "codigo": "M2MAX-NEGRO",
+      "nombre": "M2MAX NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 799000,
+      "orden": 49,
+      "descripcion": "El Honeywhale M2 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y peso de 13 kg.\n\nMaterial del Cuadro: Aleación de aluminio ultraligero\nSistema de Suspensión: Doble suspensión para absorción de impactos\nConectividad: Bluetooth integrado con Aplicación Móvil\nIluminación Integrada: Sistema de iluminación LED frontal y trasera\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 36 V / 7,8 Ah\nTiempo de carga: 7 horas\nVelocidad máxima: 32 km/h\nModos de velocidad: 15 / 25 / 32 km/h\nAutonomía declarada: Hasta 22 km\nNeumáticos: 8,5 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nDimensiones desplegado (largo × ancho × alto): 110 × 48 × 120 cm\nDimensiones plegado (largo × ancho × alto): 110 × 48 × 58 cm\nPeso neto: 13 kg",
+      "fotos": [
+        "9a21a27cb189121dc517c297ba2604dffc5c48438eabfb4ebabc36201aa353de.webp"
+      ]
+    },
+    {
+      "codigo": "M2MAX-ROSA",
+      "nombre": "M2MAX MONOPATIN ROSA",
+      "categoria": "Monopatín eléctrico",
+      "precio": 799000,
+      "orden": 48,
+      "descripcion": "El Honeywhale M2 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble suspensión y peso de 13 kg.\n\nMaterial del Cuadro: Aleación de aluminio ultraligero\nSistema de Suspensión: Doble suspensión para absorción de impactos\nConectividad: Bluetooth integrado con Aplicación Móvil\nIluminación Integrada: Sistema de iluminación LED frontal y trasera\nPotencia nominal: 350 W\nPotencia máxima: 500 W\nBatería: 36 V / 7,8 Ah\nTiempo de carga: 7 horas\nVelocidad máxima: 32 km/h\nModos de velocidad: 15 / 25 / 32 km/h\nAutonomía declarada: Hasta 22 km\nNeumáticos: 8,5 pulgadas\nGrado de protección indicado: IPX4\nCarga máxima: 120 kg\nDimensiones desplegado (largo × ancho × alto): 110 × 48 × 120 cm\nDimensiones plegado (largo × ancho × alto): 110 × 48 × 58 cm\nPeso neto: 13 kg",
+      "fotos": [
+        "9a21a27cb189121dc517c297ba2604dffc5c48438eabfb4ebabc36201aa353de.webp"
+      ]
+    },
+    {
+      "codigo": "M2PRO-A",
+      "nombre": "M2PRO MONOPATIN AZUL",
+      "categoria": "Monopatín eléctrico",
+      "precio": 599000,
+      "orden": 50,
+      "descripcion": "El Honeywhale M2 Pro es un monopatín eléctrico para quienes buscan movilidad personal para sus trayectos, con 13 kg y hasta 22 km de autonomía.\n\nPotencia del Motor: 500 W (potencia máxima)\nVelocidad Máxima: Hasta 32 km/h\nCapacidad de la Batería: 36 V / 7,8 Ah (Iones de litio)\nAutonomía Máxima: Hasta 22 km por carga completa\nTiempo de Carga: Aproximadamente 6 horas\nTamaño de Neumáticos: 8,5 pulgadas (diseño urbano)\nSistema de Frenos: Freno a disco trasero + Freno electrónico delantero\nConectividad e Iluminación: Bluetooth integrado y luz LED frontal y trasera\nPeso Neto del Vehículo: 13 kg\nCapacidad Máxima de Carga: Hasta 120 kg\nDimensiones del Vehículo: 1,06 m (largo) × 41 cm (ancho) × 1,08 m (alto)",
+      "fotos": [
+        "9108d6d91d1329f6da684be4d553a6b6f4bb97287aa398a03cf0f2b1bcb1a53a.jpg"
+      ]
+    },
+    {
+      "codigo": "M2PRO-B",
+      "nombre": "M2PRO MONOPATIN BLANCO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 599000,
+      "orden": 51,
+      "descripcion": "El Honeywhale M2 Pro es un monopatín eléctrico para quienes buscan movilidad personal para sus trayectos, con 13 kg y hasta 22 km de autonomía.\n\nPotencia del Motor: 500 W (potencia máxima)\nVelocidad Máxima: Hasta 32 km/h\nCapacidad de la Batería: 36 V / 7,8 Ah (Iones de litio)\nAutonomía Máxima: Hasta 22 km por carga completa\nTiempo de Carga: Aproximadamente 6 horas\nTamaño de Neumáticos: 8,5 pulgadas (diseño urbano)\nSistema de Frenos: Freno a disco trasero + Freno electrónico delantero\nConectividad e Iluminación: Bluetooth integrado y luz LED frontal y trasera\nPeso Neto del Vehículo: 13 kg\nCapacidad Máxima de Carga: Hasta 120 kg\nDimensiones del Vehículo: 1,06 m (largo) × 41 cm (ancho) × 1,08 m (alto)",
+      "fotos": [
+        "9108d6d91d1329f6da684be4d553a6b6f4bb97287aa398a03cf0f2b1bcb1a53a.jpg"
+      ]
+    },
+    {
+      "codigo": "M2PRO-N",
+      "nombre": "M2PRO MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 599000,
+      "orden": 52,
+      "descripcion": "El Honeywhale M2 Pro es un monopatín eléctrico para quienes buscan movilidad personal para sus trayectos, con 13 kg y hasta 22 km de autonomía.\n\nPotencia del Motor: 500 W (potencia máxima)\nVelocidad Máxima: Hasta 32 km/h\nCapacidad de la Batería: 36 V / 7,8 Ah (Iones de litio)\nAutonomía Máxima: Hasta 22 km por carga completa\nTiempo de Carga: Aproximadamente 6 horas\nTamaño de Neumáticos: 8,5 pulgadas (diseño urbano)\nSistema de Frenos: Freno a disco trasero + Freno electrónico delantero\nConectividad e Iluminación: Bluetooth integrado y luz LED frontal y trasera\nPeso Neto del Vehículo: 13 kg\nCapacidad Máxima de Carga: Hasta 120 kg\nDimensiones del Vehículo: 1,06 m (largo) × 41 cm (ancho) × 1,08 m (alto)",
+      "fotos": [
+        "9108d6d91d1329f6da684be4d553a6b6f4bb97287aa398a03cf0f2b1bcb1a53a.jpg"
+      ]
+    },
+    {
+      "codigo": "M4-NEGRO",
+      "nombre": "M4 MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1399000,
+      "orden": 53,
+      "descripcion": "El Honeywhale M4 es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 48 V y ruedas de 10 pulgadas.\n\nPotencia del Motor: 600 W\nVelocidad Máxima: Hasta 40 km/h\nCapacidad de la Batería: 48 V / 10 Ah (Iones de litio)\nAutonomía Máxima: Hasta 35 km por carga completa\nTiempo de Carga: Aproximadamente 6 horas\nTamaño de Neumáticos: 10 pulgadas (neumáticos inflables )\nSistema de Frenos: Frenos a disco mecánicos\nIluminación Integrada: Faro frontal LED de alta visibilidad\nCapacidad Máxima de Carga: Hasta 120 kg\nDimensiones del Vehículo: 1,23 m (alto) × 63 cm (ancho)",
+      "fotos": [
+        "2979dea566041ec9c8e53bf6f5ffdcfc04ab1d281d31a41f1b6d4b1165bf5405.webp"
+      ]
+    },
+    {
+      "codigo": "S150-NEGROROJO",
+      "nombre": "S150 BICICLETA NEGRO ROJA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 2299000,
+      "orden": 54,
+      "descripcion": "La Honeywhale S150 es una bicicleta eléctrica rodado 29 para quienes buscan asistencia eléctrica para sus recorridos, con batería extraíble.\n\nPotencia del Motor: 350 W nominal / 720 W máxima (Torque: 55 N·m)\nBatería: Litio extraíble 48 V / 22,5 Ah\nTiempo de Carga: Hasta 10 horas\nAutonomía Máxima: Hasta 100 km\nVelocidad Máxima: Hasta 35 km/h\nTamaño de Ruedas: Rodado 29 (neumáticos inflables con cámara)\nCarga Máxima Soportada: Hasta 150 kg\nMaterial del Cuadro: Acero al carbono\nSistema de Frenos: Frenos a disco delanteros y traseros\nGrado de Protección: IPX4 (resistente a salpicaduras)\nDimensiones y Peso: 187 cm × 23 cm × 77 cm | Peso neto: 32,8 kg",
+      "fotos": [
+        "6a392dee68e45540105cd422294f47ea038fcb8e5e846554068d55cc9b22c33f.jpg"
+      ]
+    },
+    {
+      "codigo": "S2MAX",
+      "nombre": "S2MAX ROSA",
+      "categoria": "Monopatín eléctrico",
+      "precio": 799000,
+      "orden": 56,
+      "descripcion": "El Honeywhale S2 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 10 pulgadas y suspensión delantera.\n\nMaterial del Chasis: Aluminio\nSistema de Amortiguación: Suspensión delantera integrada\nSistema de Frenos: Freno a disco mecánico + Freno electrónico\nConectividad e Iluminación: Bluetooth integrado y luces LED de alta visibilidad\nDimensiones del Vehículo: 1,08 m (largo) × 49 cm (ancho) × 1,09 m (alto)\nPotencia indicada: 500 W\nVelocidad máxima: 32 km/h\nCapacidad de la batería: 7,8 Ah\nAutonomía declarada: Hasta 22 km\nPendiente máxima: 15°\nNeumáticos: 10 pulgadas\nCarga máxima: 120 kg",
+      "fotos": [
+        "e379a5f9959c730f73b9f36b9551301304e943fe5b5ae0f8b2141874c5e73697.jpg"
+      ]
+    },
+    {
+      "codigo": "S2MAX-NEGRO",
+      "nombre": "S2MAX NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 799000,
+      "orden": 55,
+      "descripcion": "El Honeywhale S2 Max es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con ruedas de 10 pulgadas y suspensión delantera.\n\nMaterial del Chasis: Aluminio\nSistema de Amortiguación: Suspensión delantera integrada\nSistema de Frenos: Freno a disco mecánico + Freno electrónico\nConectividad e Iluminación: Bluetooth integrado y luces LED de alta visibilidad\nDimensiones del Vehículo: 1,08 m (largo) × 49 cm (ancho) × 1,09 m (alto)\nPotencia indicada: 500 W\nVelocidad máxima: 32 km/h\nCapacidad de la batería: 7,8 Ah\nAutonomía declarada: Hasta 22 km\nPendiente máxima: 15°\nNeumáticos: 10 pulgadas\nCarga máxima: 120 kg",
+      "fotos": [
+        "e379a5f9959c730f73b9f36b9551301304e943fe5b5ae0f8b2141874c5e73697.jpg"
+      ]
+    },
+    {
+      "codigo": "S6S-BLANCA",
+      "nombre": "S6S BICICLETA BLANCA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1199000,
+      "orden": 57,
+      "descripcion": "La Honeywhale S6-S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con rodado 14 y doble amortiguación.\n\nPotencia Máxima del Motor: 750 W de pico\nTensión Nominal: 48 V\nVelocidad Máxima: Hasta 35 km/h\nTamaño de Neumáticos: 14 pulgadas\nCapacidad Máxima de Carga: Hasta 125 kg\nSistema de Suspensión: Doble amortiguador (delantero + central en el cuadro)\nPanel de Instrumentos: Pantalla LCD indicadora integrada\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nDimensiones Totales: 133 cm (largo) × 86–101 cm (altura ajustable)",
+      "fotos": [
+        "66664a79a97c514e25051a87579eb8b90a715423c949d4ae9d6c95fab9fa9a8b.jpg"
+      ]
+    },
+    {
+      "codigo": "S6S-NEGRA",
+      "nombre": "S6S BICICLETA NEGRA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1199000,
+      "orden": 58,
+      "descripcion": "La Honeywhale S6-S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con rodado 14 y doble amortiguación.\n\nPotencia Máxima del Motor: 750 W de pico\nTensión Nominal: 48 V\nVelocidad Máxima: Hasta 35 km/h\nTamaño de Neumáticos: 14 pulgadas\nCapacidad Máxima de Carga: Hasta 125 kg\nSistema de Suspensión: Doble amortiguador (delantero + central en el cuadro)\nPanel de Instrumentos: Pantalla LCD indicadora integrada\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nDimensiones Totales: 133 cm (largo) × 86–101 cm (altura ajustable)",
+      "fotos": [
+        "66664a79a97c514e25051a87579eb8b90a715423c949d4ae9d6c95fab9fa9a8b.jpg"
+      ]
+    },
+    {
+      "codigo": "S6S-ROJA",
+      "nombre": "S6S BICICLETA ROJA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1199000,
+      "orden": 59,
+      "descripcion": "La Honeywhale S6-S es una bicicleta eléctrica plegable para quienes buscan asistencia eléctrica para sus recorridos, con rodado 14 y doble amortiguación.\n\nPotencia Máxima del Motor: 750 W de pico\nTensión Nominal: 48 V\nVelocidad Máxima: Hasta 35 km/h\nTamaño de Neumáticos: 14 pulgadas\nCapacidad Máxima de Carga: Hasta 125 kg\nSistema de Suspensión: Doble amortiguador (delantero + central en el cuadro)\nPanel de Instrumentos: Pantalla LCD indicadora integrada\nSistema de Frenos: Frenos a disco mecánicos delanteros y traseros\nDimensiones Totales: 133 cm (largo) × 86–101 cm (altura ajustable)",
+      "fotos": [
+        "66664a79a97c514e25051a87579eb8b90a715423c949d4ae9d6c95fab9fa9a8b.jpg"
+      ]
+    },
+    {
+      "codigo": "S8-G",
+      "nombre": "S8 BICICLETA GRIS",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1499000,
+      "orden": 61,
+      "descripcion": "La Honeywhale S8 es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con rodado 26 y siete velocidades.\n\nPotencia Máxima del Motor: 450 W\nEspecificación de la Batería: 36 V / 15 Ah (litio, extraíble)\nVelocidad Máxima: Hasta 35 km/h\nAutonomía Máxima: Hasta 50 km por carga completa\nDimensiones de Neumáticos: 26\" × 1,75\" pulgadas (Uso mixto / Mountain Bike)\nTransmisión Mecánica: Sistema de cambios de 7 velocidades\nÁngulo Máximo de Inclinación: Hasta 15°\nGrado de protección declarado: IPX4 (resistente a salpicaduras)\nTiempo de Carga: Aproximadamente 7 horas",
+      "fotos": [
+        "08dd40b90a03bd40ba73acb58457e40343ffdba302a8e70d797907b242d74a5f.webp"
+      ]
+    },
+    {
+      "codigo": "S8-N",
+      "nombre": "S8 BICICLETA",
+      "categoria": "Bicicleta eléctrica",
+      "precio": 1499000,
+      "orden": 60,
+      "descripcion": "La Honeywhale S8 es una bicicleta eléctrica para quienes buscan asistencia eléctrica para sus recorridos, con rodado 26 y siete velocidades.\n\nPotencia Máxima del Motor: 450 W\nEspecificación de la Batería: 36 V / 15 Ah (litio, extraíble)\nVelocidad Máxima: Hasta 35 km/h\nAutonomía Máxima: Hasta 50 km por carga completa\nDimensiones de Neumáticos: 26\" × 1,75\" pulgadas (Uso mixto / Mountain Bike)\nTransmisión Mecánica: Sistema de cambios de 7 velocidades\nÁngulo Máximo de Inclinación: Hasta 15°\nGrado de protección declarado: IPX4 (resistente a salpicaduras)\nTiempo de Carga: Aproximadamente 7 horas",
+      "fotos": [
+        "08dd40b90a03bd40ba73acb58457e40343ffdba302a8e70d797907b242d74a5f.webp"
+      ]
+    },
+    {
+      "codigo": "T2C",
+      "nombre": "T2C MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 2200000,
+      "orden": 62,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "T4A",
+      "nombre": "T4A Monopatín Eléctrico Plegable Urbano Pantalla LCD",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1499000,
+      "orden": 63,
+      "descripcion": "El Honeywhale T4A es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 48 V y pantalla LCD.\n\nPotencia del Motor: 750 W (potencia máxima)\nVelocidad Máxima: Hasta 45 km/h\nCapacidad de la Batería: 48 V / 10 Ah (Iones de litio)\nAutonomía Máxima: Hasta 35 km por carga completa\nTiempo de Carga: Aproximadamente 6 horas\nTamaño de Neumáticos: 10 pulgadas\nSistema de Frenos: Freno a disco mecánico\nConectividad y Luces: Bluetooth integrado y sistema de luces LED\nCapacidad Máxima de Carga: Hasta 120 kg\nDimensiones del Vehículo: 41 cm (ancho) × 1,13 m (alto)\nEdad Recomendada: A partir de 16 años (16+)",
+      "fotos": [
+        "44f3f8fbe0cf557831c00fbba97613cf372570bdafdae8d426e3aaae5affd512.jpg"
+      ]
+    },
+    {
+      "codigo": "T4B-N-NEGRO",
+      "nombre": "T4BN MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 1899000,
+      "orden": 64,
+      "descripcion": "El Honeywhale T4B-N es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 15 Ah y doble freno a disco.\n\nPotencia del Motor: 1000 W\nVelocidad Máxima: Hasta 55 km/h\nCapacidad de la Batería: 48 V / 15 Ah (Iones de litio)\nAutonomía Máxima: Hasta 50 km por carga completa\nTamaño de Ruedas: 10 pulgadas (neumáticos inflables )\nSistema de Frenos: Frenos a disco mecánicos delantero y trasero\nConectividad e Iluminación: Bluetooth integrado con App + Sistema de iluminación LED\nCapacidad Máxima de Carga: Hasta 120 kg",
+      "fotos": [
+        "6f5658194e1211cb7f58c94771b4a5add7fb07639f7efd486db37075c5d6b625.webp"
+      ]
+    },
+    {
+      "codigo": "T4BN-NEG",
+      "nombre": "T4BN MONOPATIN NEGRP",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 65,
+      "descripcion": "El Honeywhale T4B-N es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 15 Ah y doble freno a disco.\n\nPotencia del Motor: 1000 W\nVelocidad Máxima: Hasta 55 km/h\nCapacidad de la Batería: 48 V / 15 Ah (Iones de litio)\nAutonomía Máxima: Hasta 50 km por carga completa\nTamaño de Ruedas: 10 pulgadas (neumáticos inflables )\nSistema de Frenos: Frenos a disco mecánicos delantero y trasero\nConectividad e Iluminación: Bluetooth integrado con App + Sistema de iluminación LED\nCapacidad Máxima de Carga: Hasta 120 kg",
+      "fotos": [
+        "6f5658194e1211cb7f58c94771b4a5add7fb07639f7efd486db37075c5d6b625.webp"
+      ]
+    },
+    {
+      "codigo": "T4BN-NEGRO",
+      "nombre": "T4N MONOPATIN NEGRP",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 66,
+      "descripcion": "El Honeywhale T4B-N es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con batería de 15 Ah y doble freno a disco.\n\nPotencia del Motor: 1000 W\nVelocidad Máxima: Hasta 55 km/h\nCapacidad de la Batería: 48 V / 15 Ah (Iones de litio)\nAutonomía Máxima: Hasta 50 km por carga completa\nTamaño de Ruedas: 10 pulgadas (neumáticos inflables )\nSistema de Frenos: Frenos a disco mecánicos delantero y trasero\nConectividad e Iluminación: Bluetooth integrado con App + Sistema de iluminación LED\nCapacidad Máxima de Carga: Hasta 120 kg",
+      "fotos": [
+        "6f5658194e1211cb7f58c94771b4a5add7fb07639f7efd486db37075c5d6b625.webp"
+      ]
+    },
+    {
+      "codigo": "T4V",
+      "nombre": "T4V MONOPATIN",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 67,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "T4V-N",
+      "nombre": "T4V MONOPATIN NEGRO",
+      "categoria": "Monopatín eléctrico",
+      "precio": 0,
+      "orden": 68,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "T8MAX",
+      "nombre": "T8MAX",
+      "categoria": "Monopatín eléctrico",
+      "precio": 3499000,
+      "orden": 69,
+      "descripcion": "El Honeywhale T8 MAX es un monopatín eléctrico plegable para quienes buscan movilidad personal para sus trayectos, con doble motor y frenos hidráulicos.\n\nMotorización: Motor doble 1000 W × 2\nVelocidad máxima: Hasta 65 km/h\nEspecificación de la batería: 52 V / 20 Ah\nAutonomía máxima: Hasta 65 km\nTiempo de carga: Menos de 10 horas (&lt; 10 h)\nTipo de neumáticos: 12 pulgadas (Neumáticos sin cámara todoterreno)\nSistema de frenos: Frenos hidráulicos dobles\nGrado de protección: IPX4 (resistente a salpicaduras)\nÁngulo de inclinación: Hasta 20°",
+      "fotos": [
+        "ddcaeb40fdff33ef98d27d954b60501672c68c9baceaea41ff875a577abaafe7.webp"
+      ]
+    },
+    {
+      "codigo": "casco",
+      "nombre": "casco grande",
+      "categoria": "Accesorios",
+      "precio": 35000,
+      "orden": 19,
+      "descripcion": "",
+      "fotos": []
+    },
+    {
+      "codigo": "casquito",
+      "nombre": "casco mas chiquito",
+      "categoria": "Accesorios",
+      "precio": 60000,
+      "orden": 20,
+      "descripcion": "",
+      "fotos": []
+    }
+  ]
+}
