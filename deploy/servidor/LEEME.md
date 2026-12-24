@@ -1,20 +1,24 @@
 # Slatt en internet: cómo ponerlo en marcha
 
-Resultado final: un servidor de 1 GB en São Paulo con todos los comercios en un
-solo proceso. Cada comercio tiene su base de datos, sus claves y su dirección
-(por ejemplo `https://honeywhale.slatt.com.ar`).
+Resultado final: un servidor en São Paulo donde cada comercio corre por separado
+(servicio `slatt@<comercio>`), con su base de datos, sus claves, su configuración
+(`slatt/locales/<comercio>/local.json`) y su dirección (por ejemplo
+`https://honeywhale.slatt.com.ar`). Si uno se cuelga, los otros siguen andando.
+
+Memoria: unos 170 MB por comercio recién arrancado, más MongoDB. Con 2 GB entran
+bien los primeros; al sumar varios más hay que mirar `free -m` y agrandar el plan.
 
 Archivos de esta carpeta:
 
 | Archivo | Para qué |
 |---|---|
-| `instalar-servidor.sh` | Instala todo en el servidor. Se vuelve a correr para actualizar Slatt. |
+| `instalar-servidor.sh` | Instala todo en el servidor. Deja `slatt-actualizar` para traer versiones nuevas. |
 | `alta-comercio.sh` | Queda instalado como `slatt-alta`: alta, suspensión y reactivación de comercios. |
 | `backup.sh` | Queda instalado como `slatt-backup`. Corre solo todas las noches. |
 
-> **Estado:** los scripts todavía no se probaron en un servidor real (en mi
-> entorno no se puede bajar MongoDB). La primera instalación la hacemos juntos
-> y corrijo lo que haga falta.
+> **Estado:** probados en un Ubuntu 24.04 de prueba (instalación, alta de los
+> tres locales, suspensión, actualización, copias y reinicio). Falta probar en el
+> servidor real la descarga de Node y MongoDB y el certificado HTTPS.
 
 ---
 
@@ -33,7 +37,7 @@ esté pusheado no llega al servidor.
 
 1. Creá una cuenta en vultr.com y cargá la tarjeta.
 2. **Deploy → Cloud Compute → Shared CPU**.
-3. Ubicación: **São Paulo**. Sistema: **Ubuntu 24.04**. Plan: el de **1 GB**.
+3. Ubicación: **São Paulo**. Sistema: **Ubuntu 24.04**. Plan: el de **2 GB**.
 4. **SSH Keys → Add**: en la PC, abrí PowerShell y corré
    `ssh-keygen -t ed25519` (Enter a todo), después
    `type $env:USERPROFILE\.ssh\id_ed25519.pub` y pegá lo que sale.
@@ -70,17 +74,30 @@ cd /root/slatt-servidor/deploy/servidor
 DOMINIO=slatt.com.ar EMAIL=tu@correo.com bash instalar-servidor.sh
 ```
 
-Tarda unos 10 a 15 minutos la primera vez.
+Compilar tarda varios minutos en un servidor chico. Si se corta, se puede volver
+a correr.
 
-## 6. Dar de alta el primer comercio
+Para actualizar Slatt más adelante, después de mergear cambios a `main`:
+
+```
+slatt-actualizar
+```
+
+Primero hace una copia de los datos. Cada comercio queda sin responder unos
+segundos mientras se reinicia: conviene hacerlo con los locales cerrados.
+
+## 6. Dar de alta los comercios
 
 ```
 slatt-alta honeywhale
+slatt-alta globaltech
+slatt-alta patitas
 ```
 
-Entrá enseguida a `https://honeywhale.slatt.com.ar` y completá el asistente
-(crea el comercio y su usuario administrador). Hasta que lo completes,
-cualquiera que entre a esa dirección podría hacerlo.
+Cada alta pide ahí mismo el usuario y la clave del administrador, y al terminar
+muestra la dirección para entrar. El nombre tiene que existir en `slatt/locales/`.
+El DNS tiene que apuntar al servidor antes, porque el certificado HTTPS lo
+necesita: si falla por eso, se vuelve a correr el mismo comando.
 
 Otros comandos:
 
@@ -88,6 +105,8 @@ Otros comandos:
 slatt-alta --lista
 slatt-alta --suspender honeywhale    # por ejemplo, si no pagó el abono
 slatt-alta --reactivar honeywhale
+slatt-alta --reiniciar               # todos los que no están suspendidos
+journalctl -u slatt@honeywhale -f    # qué está pasando en uno
 ```
 
 ## 7. Backups fuera del servidor
@@ -99,6 +118,9 @@ Para que además se suba afuera (recomendado):
 2. En el servidor: `apt install rclone && rclone config`, creá un destino
    llamado **externo** de tipo B2 con las claves de Backblaze.
 3. Probá: `slatt-backup` tiene que decir "local + externo".
+
+Las claves y los archivos subidos (logos, fotos) también están en la copia:
+`config.tar.gz` y `uploads.tar.gz`.
 
 Restaurar un comercio:
 
@@ -113,5 +135,5 @@ mongorestore --drop --gzip --archive=/var/backups/slatt/FECHA/slatt_honeywhale.g
 - Firewall: abiertos solo SSH, 80 y 443. fail2ban contra intentos de SSH.
 - SSH solo con llave (si cargaste la llave en el paso 3).
 - Claves distintas para cada comercio.
-- Límite de intentos de login por IP.
+- Límite de intentos de clave: 20 fallidos cada 10 minutos por dirección.
 - Actualizaciones de seguridad automáticas de Ubuntu.

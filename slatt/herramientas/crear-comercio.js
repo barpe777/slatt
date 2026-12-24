@@ -41,7 +41,10 @@ require(path.join(API, "node_modules", "dotenv")).config({
 });
 const puerto = process.env.POSNIC_MONGO_PORT || "47017";
 // local.json -> "base" (honeywhale: PosnicPro, la de siempre); si no, Slatt_<local>.
-const base = datosLocal.base || "Slatt_" + local.replace(/-/g, "_");
+// En el servidor la dirección completa (con la base) viene en SLATT_MONGODB_URI.
+const base = process.env.SLATT_MONGODB_URI
+  ? new URL(process.env.SLATT_MONGODB_URI).pathname.slice(1)
+  : datosLocal.base || "Slatt_" + local.replace(/-/g, "_");
 process.env.MONGODB_URI =
   process.env.SLATT_MONGODB_URI || `mongodb://127.0.0.1:${puerto}/${base}`;
 process.chdir(API);

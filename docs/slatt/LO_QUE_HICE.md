@@ -7,6 +7,8 @@ Fecha: 4 de diciembre de 2026.
 - Propuesta completa (costos, dominio, separación por comercio, seguridad,
   licencia AGPL): https://claude.ai/artifact/Dz1qdpnS8irGdAGhvkVtoo
 - Elegiste: **VPS de 1 GB en São Paulo** (Vultr, unos USD 5 a 7 por mes).
+- **Cambió el 24/12/2026:** cada comercio corre en su propio proceso; ver
+  `deploy/servidor/LEEME.md`. Lo que sigue es el diseño anterior.
 - Diseño: **un solo proceso de Slatt atiende a todos los comercios**, y cada
   comercio tiene **su propia base de datos, sus propias claves y su propio
   subdominio** (por ejemplo `honeywhale.slatt.com.ar`). Usa `api/shard.js`, que

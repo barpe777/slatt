@@ -1,13 +1,15 @@
 #!/bin/bash
 #
-# Instala Slatt en un VPS Ubuntu 24.04, en modo multi-comercio:
-# un solo proceso atiende a todos los comercios y cada comercio tiene
-# su propia base de datos y su propio subdominio (ej. honeywhale.slatt.com.ar).
+# Instala Slatt en un VPS Ubuntu 24.04. Cada comercio corre por separado
+# (servicio slatt@<comercio>), con su base de datos, sus claves y su propio
+# subdominio (ej. honeywhale.slatt.com.ar). Los comercios se dan de alta
+# después, con slatt-alta.
 #
 # Uso (como root, en el servidor recién creado):
 #   DOMINIO=slatt.com.ar EMAIL=tu@correo.com bash instalar-servidor.sh
 #
-# Se puede volver a correr para actualizar Slatt: no toca datos ni claves.
+# Se puede volver a correr: no toca datos ni claves. Para actualizar Slatt
+# conviene slatt-actualizar, que antes trae la última versión de este script.
 #
 set -euo pipefail
 
@@ -18,7 +20,9 @@ RAMA="${RAMA:-main}"
 APP_USER=slatt
 APP_DIR=/opt/slatt
 ETC=/etc/slatt
-PUERTO=6000
+DATOS=/var/lib/slatt
+ZONA=America/Argentina/Buenos_Aires
+AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 paso() { echo; echo "==> $*"; }
 info() { echo "    $*"; }
@@ -28,9 +32,13 @@ frenar() { echo; echo "  FRENADO: $*" >&2; exit 1; }
 . /etc/os-release
 [ "${ID:-}" = ubuntu ] || frenar "esto es para Ubuntu 24.04 (encontré ${PRETTY_NAME:-otro})"
 
+# La hora del servidor es la de los comercios: los reportes del día y el horario
+# de las copias dependen de eso.
+timedatectl set-timezone "$ZONA"
+
 # ------------------------------------------------------------ memoria de respaldo
 paso "Memoria de intercambio (swap)"
-# Con 1 GB de RAM, compilar el frontend y correr MongoDB juntos no entra.
+# En un servidor chico, compilar mientras corren los comercios y MongoDB va justo.
 # 2 GB de swap evitan que el sistema mate procesos en un pico.
 if ! swapon --show | grep -q /swapfile; then
   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
@@ -72,86 +80,96 @@ info "MongoDB andando, solo en 127.0.0.1"
 
 # ---------------------------------------------------------------------- código
 paso "Bajando Slatt"
-id "$APP_USER" >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/slatt --shell /usr/sbin/nologin "$APP_USER"
+id "$APP_USER" >/dev/null 2>&1 || useradd --system --create-home --home-dir "$DATOS" --shell /usr/sbin/nologin "$APP_USER"
 if [ -d "$APP_DIR/.git" ]; then
-  git -C "$APP_DIR" fetch --quiet origin "$RAMA"
-  git -C "$APP_DIR" reset --hard --quiet "origin/$RAMA"
+  # Con el usuario slatt: la carpeta es suya y git no deja que la toque otro.
+  sudo -u "$APP_USER" -H git -C "$APP_DIR" fetch --quiet --depth 1 origin "$RAMA"
+  sudo -u "$APP_USER" -H git -C "$APP_DIR" reset --hard --quiet FETCH_HEAD
   info "actualizado a lo último de $RAMA"
 else
   git clone --quiet --branch "$RAMA" --depth 1 "$REPO" "$APP_DIR"
 fi
 chown -R "$APP_USER:$APP_USER" "$APP_DIR"
 
+# El package-lock de Posnic apunta a un espejo de npm en China: se baja del oficial.
 paso "Compilando (en un servidor chico tarda varios minutos)"
-sudo -u "$APP_USER" -H bash -c "cd '$APP_DIR' && npm --prefix api ci --omit=dev --no-audit --no-fund" >/dev/null
-sudo -u "$APP_USER" -H bash -c "cd '$APP_DIR/frontend' && npm install --no-audit --no-fund && NODE_OPTIONS=--max-old-space-size=768 npx gulp build" >/dev/null
+LOG=/var/log/slatt-compilar.log
+sudo -u "$APP_USER" -H bash -c "cd '$APP_DIR' && npm --prefix api ci --omit=dev --no-audit --no-fund --replace-registry-host=registry.npmmirror.com" > "$LOG" 2>&1 \
+  || frenar "no se pudieron instalar los paquetes de la API (mirá $LOG)"
+sudo -u "$APP_USER" -H bash -c "cd '$APP_DIR/frontend' && npm ci --no-audit --no-fund && NODE_OPTIONS=--max-old-space-size=768 npx gulp build" >> "$LOG" 2>&1 \
+  || frenar "no se pudo compilar la pantalla (mirá $LOG)"
 [ -f "$APP_DIR/frontend/public/login.html" ] || frenar "el frontend no se compiló"
 
 # ---------------------------------------------------------- configuración
 paso "Configuración"
-mkdir -p "$ETC/nginx"
-[ -f "$ETC/comercios.json" ] || echo '{ "shops": [] }' > "$ETC/comercios.json"
-if [ ! -f "$ETC/slatt.env" ]; then
-  # Valores a nivel proceso: solo para que la configuración arranque.
-  # Cada comercio firma y cifra con SUS claves, que están en comercios.json.
-  h() { node -e "console.log(require('crypto').randomBytes($1).toString('hex'))"; }
-  cat > "$ETC/slatt.env" <<ENV
+mkdir -p "$ETC/nginx" "$ETC/comercios"
+# Lo común a todos los comercios. Lo de cada uno (puerto, base y claves) está en
+# comercios/<comercio>.env y lo crea slatt-alta.
+cat > "$ETC/slatt.env" <<ENV
 NODE_ENV=production
-MONGODB_URI=mongodb://127.0.0.1:27017/slatt_control
-SHARD_REGISTRY_FILE=$ETC/comercios.json
-SHARD_HOST=127.0.0.1
-SHARD_PORT=$PUERTO
+HOST=127.0.0.1
+TZ=$ZONA
+JWT_EXPIRES_IN=30d
+JWT_COOKIE_EXPIRES_IN=30
 DOMINIO=$DOMINIO
-JWT_SECRET=$(h 48)
-SESSION_SECRET=$(h 48)
-ENCRYPTION_KEY=$(h 16)
-ENCRYPTION_IV=$(h 8)
+SLATT_DIRECCION_LOCALES=https://{id}.$DOMINIO
 ENV
-fi
-chown -R root:"$APP_USER" "$ETC"; chmod 750 "$ETC"; chmod 640 "$ETC/slatt.env" "$ETC/comercios.json"
+echo "$EMAIL" > "$ETC/email"
+chown -R root:"$APP_USER" "$ETC"; chmod 750 "$ETC" "$ETC/comercios"; chmod 640 "$ETC/slatt.env"
+install -d -o "$APP_USER" -g "$APP_USER" -m 750 "$DATOS/uploads"
 
-cat > /etc/systemd/system/slatt.service <<UNIT
+cat > /etc/systemd/system/slatt@.service <<UNIT
 [Unit]
-Description=Slatt (todos los comercios)
+Description=Slatt (%i)
 After=network.target mongod.service
-Requires=mongod.service
+Wants=mongod.service
 
 [Service]
 User=$APP_USER
 WorkingDirectory=$APP_DIR/api
 EnvironmentFile=$ETC/slatt.env
-ExecStart=$(command -v node) --max-old-space-size=384 shard.js
+EnvironmentFile=$ETC/comercios/%i.env
+ExecStart=$(command -v node) --max-old-space-size=384 server.js
 Restart=always
 RestartSec=5
+# Al apagarse termina lo que está en curso, pero el proceso no se cierra solo.
+TimeoutStopSec=10
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
 ProtectHome=true
-ReadWritePaths=$APP_DIR
 
 [Install]
 WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
-systemctl enable slatt >/dev/null 2>&1
-systemctl restart slatt
 
 # -------------------------------------------------------------------- nginx
 paso "nginx"
+# Los intentos de clave los limita Slatt (20 fallidos cada 10 minutos por dirección).
 cat > /etc/nginx/conf.d/slatt-base.conf <<'NGX'
-# Límite de pedidos por IP al login, además del que trae Slatt.
-limit_req_zone $binary_remote_addr zone=slatt_login:10m rate=10r/m;
 server_tokens off;
 client_max_body_size 20m;
 NGX
 grep -q "include $ETC/nginx/\*.conf" /etc/nginx/nginx.conf || \
   sed -i "/include \/etc\/nginx\/sites-enabled\/\*;/a\\	include $ETC/nginx/*.conf;" /etc/nginx/nginx.conf
 rm -f /etc/nginx/sites-enabled/default
+cat > "$ETC/nginx/proxy.inc" <<'INC'
+proxy_http_version 1.1;
+proxy_set_header Host $host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header Upgrade $http_upgrade;
+proxy_set_header Connection "upgrade";
+proxy_read_timeout 300s;
+INC
 # Cualquier dirección que no sea un comercio: no responde nada.
 cat > /etc/nginx/conf.d/slatt-default.conf <<'NGX'
 server { listen 80 default_server; server_name _; return 444; }
 NGX
-nginx -t -q && systemctl reload nginx
+nginx -t -q
+systemctl enable --quiet nginx; systemctl reload-or-restart nginx
 
 # ------------------------------------------------------- firewall y seguridad
 paso "Firewall y seguridad"
@@ -173,21 +191,32 @@ else
 fi
 
 # --------------------------------------------------------------- herramientas
-install -m 755 "$(dirname "$0")/alta-comercio.sh" /usr/local/bin/slatt-alta
-install -m 755 "$(dirname "$0")/backup.sh" /usr/local/bin/slatt-backup
+paso "Herramientas"
+install -m 755 "$AQUI/alta-comercio.sh" /usr/local/bin/slatt-alta
+install -m 755 "$AQUI/backup.sh" /usr/local/bin/slatt-backup
+cat > /usr/local/bin/slatt-actualizar <<ACT
+#!/bin/bash
+# Trae la última versión de Slatt y la instala. No toca datos ni claves.
+set -euo pipefail
+[ "\$(id -u)" = 0 ] || { echo "corrélo con sudo"; exit 1; }
+/usr/local/bin/slatt-backup
+git -C "$AQUI" fetch --quiet --depth 1 origin "$RAMA"
+git -C "$AQUI" reset --hard --quiet FETCH_HEAD
+DOMINIO="$DOMINIO" EMAIL="$EMAIL" REPO="$REPO" RAMA="$RAMA" exec bash "$AQUI/instalar-servidor.sh"
+ACT
+chmod 755 /usr/local/bin/slatt-actualizar
 echo "30 3 * * * root /usr/local/bin/slatt-backup >> /var/log/slatt-backup.log 2>&1" > /etc/cron.d/slatt-backup
-echo "$EMAIL" > "$ETC/email"
 
-sleep 5
-systemctl is-active --quiet slatt || frenar "Slatt no arrancó (journalctl -u slatt -n 50)"
+# ----------------------------------------------- reiniciar los comercios activos
+slatt-alta --reiniciar || frenar "algún comercio no arrancó (journalctl -u 'slatt@*' -n 50)"
 
 cat <<FIN
 
   ───────────────────────────────────────────────────────────
    Slatt está instalado.
-   Para dar de alta un comercio:   slatt-alta honeywhale
-   Ver estado:                     systemctl status slatt
-   Ver qué pasa:                   journalctl -u slatt -f
-   Actualizar Slatt:               volver a correr este script
+   Dar de alta un comercio:   slatt-alta honeywhale
+   Ver los comercios:         slatt-alta --lista
+   Ver qué pasa en uno:       journalctl -u slatt@honeywhale -f
+   Actualizar Slatt:          slatt-actualizar
   ───────────────────────────────────────────────────────────
 FIN
