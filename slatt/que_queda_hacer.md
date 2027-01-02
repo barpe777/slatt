@@ -41,6 +41,9 @@ slatt/
 - **Módulo `mejoras` (Mejoras y quejas):** va en todos los comercios (`base.json` -> `modulos`).
   Los empleados escriben; el admin ve los mensajes de su comercio y los marca vistos/resueltos.
   Colección `slatt_mejoras` en la base del comercio, con el id del local.
+- **Módulo `proveedores` (ABM → Proveedores, solo Honeywhale y solo jefes):** cuenta con cada proveedor
+  (Zen viene creado: `local.json` -> `"proveedores"`). Cargar una factura fija la deuda al costo de ese
+  día, suma los artículos al stock y actualiza su costo. "Ya vendido" = lo facturado que no está en stock.
 - **Cliente en la venta:** recuadro grande "¿Quién compra?" con buscador y "Cliente nuevo". Al
   terminar la venta aparece "Hacer garantía de esta venta" (arma la garantía con cliente y producto).
 

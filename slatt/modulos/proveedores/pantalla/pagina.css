@@ -1,0 +1,34 @@
+/* Módulo PROVEEDORES. Usa las clases cv-* (caja_ventas) y cc-* (cuentas_corrientes), comunes a todos. */
+.pv-botones { margin-top: 14px; }
+.pv-toca b { color: #b91c1c; }
+.pv-factura { background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
+.pv-factura-cab { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 15px; }
+.pv-factura-cab > b:last-child { margin-left: auto; font-size: 16px; }
+.pv-barra { height: 8px; border-radius: 99px; background: #e5e7eb; overflow: hidden; margin: 6px 0 3px; }
+.pv-barra i { display: block; height: 100%; background: #16a34a; }
+.pv-factura-info { font-size: 13px; color: #4b5563; }
+.pv-borrar { font-size: 12.5px; color: #6b7280; padding: 2px 0; text-decoration: underline; }
+.pv-datos { display: grid; grid-template-columns: 1fr 190px; gap: 10px; margin-bottom: 12px; }
+#pv_factura_vista label { font-weight: 600; font-size: 14px; margin: 0; }
+.pv-linea { background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.pv-campos { display: grid; grid-template-columns: 1fr 90px 160px 130px 36px; gap: 10px; align-items: end; }
+.pv-sub { text-align: right; font-weight: 700; padding-bottom: 7px; white-space: nowrap; }
+.pv-quitar { border: 0; background: none; font-size: 22px; line-height: 1; color: #6b7280; padding: 6px; }
+.pv-pista { font-size: 13px; color: #6b7280; margin-top: 4px; }
+.pv-nuevo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #d1d5db; }
+.pv-nuevo[hidden] { display: none; }
+.pv-nuevo p { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: #92400e; }
+.pv-check { display: flex !important; gap: 10px; align-items: flex-start; margin: 14px 0 !important; cursor: pointer; }
+.pv-check input { width: 20px; height: 20px; flex: none; }
+.pv-check small { display: block; font-weight: 400; color: #6b7280; }
+.pv-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; border-top: 2px solid #d1d5db; padding-top: 10px; }
+.pv-total b { font-size: 24px; }
+.pv-guardar { margin-top: 12px; }
+@media (max-width: 767px) {
+  .pv-datos { grid-template-columns: 1fr 150px; }
+  .pv-campos { grid-template-columns: 76px 1fr 36px; }
+  .pv-campos > label:first-child { grid-column: 1 / -1; }
+  .pv-sub { grid-column: 1 / -1; order: 1; padding: 0; }
+  .pv-sub:empty { display: none; }
+  .pv-guardar .btn { flex: 1; }
+}
