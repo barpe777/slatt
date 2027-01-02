@@ -1,0 +1,79 @@
+<!-- Módulo PROVEEDORES (pantalla): #/proveedores. Solo jefes. -->
+<div class="vertical-layout page_loader" id="proveedores" style="display: none">
+  <div class="cv-pagina">
+    <!-- Lista -->
+    <div id="pv_lista_vista">
+      <div class="cv-titulo">Proveedores</div>
+      <div class="cc-arriba">
+        <div class="cv-numero cc-total"><span>Les debés en total</span><b id="pv_total">—</b></div>
+        <button type="button" class="btn btn-primary cc-nueva" id="pv_nuevo">+ Nuevo proveedor</button>
+      </div>
+      <div class="cv-aviso" id="pv_lista_aviso" hidden></div>
+      <div id="pv_lista"></div>
+    </div>
+
+    <!-- Un proveedor -->
+    <div id="pv_uno_vista" hidden>
+      <div class="cc-volver"><button type="button" class="btn btn-link" id="pv_volver">‹ Todos los proveedores</button></div>
+      <div class="cv-titulo" id="pv_nombre"></div>
+      <div class="cc-tel" id="pv_tel"></div>
+      <div class="cv-numeros" id="pv_numeros"></div>
+      <div class="cc-botones pv-botones">
+        <button type="button" class="btn btn-primary" id="pv_factura_boton">+ Cargar factura</button>
+        <button type="button" class="btn btn-success" id="pv_pago_boton">Anotar pago</button>
+      </div>
+      <div class="cv-aviso" id="pv_uno_aviso" hidden></div>
+      <div id="pv_movimientos"></div>
+    </div>
+
+    <!-- Cargar factura -->
+    <form id="pv_factura_vista" autocomplete="off" hidden>
+      <div class="cc-volver"><button type="button" class="btn btn-link" data-pv-salir>‹ Volver sin guardar</button></div>
+      <div class="cv-titulo" id="pv_factura_titulo"></div>
+      <div class="pv-datos">
+        <label>N° de factura o remito<input type="text" name="numero" class="form-control" maxlength="40" required /></label>
+        <label>Fecha<input type="date" name="fecha" class="form-control" required /></label>
+      </div>
+      <div id="pv_lineas"></div>
+      <button type="button" class="btn btn-outline-primary pv-mas" id="pv_mas">+ Agregar otra máquina</button>
+      <label class="pv-check"><input type="checkbox" name="ya_en_stock" /><span>Estas máquinas ya están en el stock <small>Para facturas viejas: suma la deuda, pero no toca el stock ni el costo.</small></span></label>
+      <div class="pv-total">Total de la factura <b id="pv_factura_total">$ 0</b></div>
+      <div class="cv-estado" role="status"></div>
+      <div class="cv-botones pv-guardar">
+        <button type="button" class="btn btn-outline-secondary" data-pv-salir>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar factura</button>
+      </div>
+      <datalist id="pv_articulos"></datalist>
+    </form>
+  </div>
+</div>
+
+<div class="cv-fondo" id="pv_nuevo_ventana" hidden>
+  <form class="cv-ventana" autocomplete="off">
+    <div class="cv-ventana-titulo">Nuevo proveedor</div>
+    <label>Nombre<input type="text" name="nombre" class="form-control" maxlength="80" required /></label>
+    <label>Teléfono <small>(opcional)</small><input type="tel" name="telefono" class="form-control" maxlength="30" /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-pv-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Crear</button>
+    </div>
+  </form>
+</div>
+
+<div class="cv-fondo" id="pv_pago_ventana" hidden>
+  <form class="cv-ventana" autocomplete="off">
+    <div class="cv-ventana-titulo">Anotar pago</div>
+    <div class="cv-ventana-info" id="pv_pago_quien"></div>
+    <label>¿Cuánto le pagaste?<input type="text" name="monto" class="form-control" inputmode="decimal" required /></label>
+    <label>¿Cómo?<select name="medio" class="form-control"></select></label>
+    <label>¿Cuándo?<input type="date" name="fecha" class="form-control" required /></label>
+    <label class="cv-check" id="pv_pago_caja"><input type="checkbox" name="de_la_caja" />La plata salió de la caja de hoy</label>
+    <label>Nota <small>(opcional)</small><input type="text" name="detalle" class="form-control" maxlength="120" /></label>
+    <div class="cv-estado" role="status"></div>
+    <div class="cv-botones">
+      <button type="button" class="btn btn-outline-secondary" data-pv-cerrar>Cancelar</button>
+      <button type="submit" class="btn btn-success">Anotar pago</button>
+    </div>
+  </form>
+</div>

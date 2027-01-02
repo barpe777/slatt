@@ -20,8 +20,10 @@
     "venta_simple",
     "datos_venta",
     "personalizacion",
-    "mejoras"
+    "mejoras",
+    "proveedores"
   ],
+  "proveedores": ["Zen"],
   "tema": "simple",
   "nombre_barra": "Honey Whale",
   "inicio": "sales/new",
@@ -50,6 +52,11 @@
         {
           "texto": "Movimientos de stock",
           "ir": "stocklogs"
+        },
+        {
+          "texto": "Proveedores",
+          "ir": "proveedores",
+          "solo_jefes": true
         },
         {
           "texto": "Usuarios",
