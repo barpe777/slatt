@@ -628,8 +628,10 @@
   body.slatt-simple .infobar-settings-sidebar-overlay {
     z-index: 1039 !important;
   }
-  body:has(.infobar-settings-sidebar.sidebarshow) #slatt_cobro,
-  body:has(.modal.show) #slatt_cobro {
+  /* Con clases en el body (celular.js y Bootstrap), no con body:has(...): esa regla
+     obligaba a recalcular toda la página con cada cambio y colgaba el celular. */
+  body.slatt-panel-abierto #slatt_cobro,
+  body.modal-open #slatt_cobro {
     display: none !important;
   }
   body.slatt-simple .modal {
