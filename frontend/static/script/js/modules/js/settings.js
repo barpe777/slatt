@@ -2901,11 +2901,11 @@ loadSelectSettingCountry: function (force) {
         };
         PosnicPro.get(params, function (response) {
             countrySelect.empty();
-            suggestions: $.map(response.data['countries'], function (dataItem) {
-                var option;
-                option += '<option value="' + dataItem.value + '" data-setting-id="' + dataItem.id + '">' + dataItem.value + ' </option>';
-                countrySelect.append(option).select2();
-            });
+            /* One append and one select2 for the whole list: doing both per
+               country rebuilt four pickers 246 times and froze phones. */
+            countrySelect.append($.map(response.data['countries'], function (dataItem) {
+                return '<option value="' + dataItem.value + '" data-setting-id="' + dataItem.id + '">' + dataItem.value + ' </option>';
+            }).join('')).select2();
             countrySelect.val(PosnicPro.local.get("country_setting")).trigger('change.select2');
             ready.resolve();
         }, function (xhr) {

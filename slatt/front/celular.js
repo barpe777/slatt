@@ -120,10 +120,27 @@
     });
   }
 
+  /* Panel lateral de Posnic abierto: clase en el body, para que celular.css esconda
+     la barra de cobro sin usar body:has(...), que es muy lento en esta página. */
+  function avisarPanelAbierto() {
+    function revisar() {
+      document.body.classList.toggle(
+        "slatt-panel-abierto",
+        !!document.querySelector(".infobar-settings-sidebar.sidebarshow"),
+      );
+    }
+    var ojo = new MutationObserver(revisar);
+    document.querySelectorAll(".infobar-settings-sidebar").forEach(function (p) {
+      ojo.observe(p, { attributes: true, attributeFilter: ["class"] });
+    });
+    revisar();
+  }
+
   Slatt.celular = {
     iniciar: function () {
       armarCobro();
       cuidarTeclado();
+      avisarPanelAbierto();
     },
   };
 })();
