@@ -7,6 +7,9 @@
 #   slatt-alta --reactivar honeywhale
 #   slatt-alta --reiniciar              reinicia todos los que no están suspendidos
 #   slatt-alta --lista
+#   slatt-alta --catalogo honeywhale             muestra qué productos cargaría de
+#                                                slatt/locales/<nombre>/catalogo
+#   slatt-alta --catalogo honeywhale --aplicar   los carga
 #
 # Cada comercio corre por separado (servicio slatt@<nombre>), con su propia base
 # (slatt_<nombre>), sus claves y su configuración (slatt/locales/<nombre>/local.json).
@@ -57,6 +60,14 @@ case "${1:-}" in
       if responde "$n"; then echo "    $n andando"; else mal=1; fi
     done
     exit $mal ;;
+  --catalogo)
+    n="${2:?falta el nombre}"; existe "$n"
+    sudo -u "$APP_USER" -H bash -c '
+      set -a; . "$1"; . "$2"; set +a
+      export SLATT_MONGODB_URI="$MONGODB_URI"
+      cd "$3" && exec node slatt/herramientas/catalogo.js cargar "$4" ${5:+"$5"}
+    ' _ "$ETC/slatt.env" "$ETC/comercios/$n.env" "$APP_DIR" "$n" "${3:-}"
+    exit 0 ;;
   --*) echo "opción desconocida: $1"; exit 1 ;;
 esac
 

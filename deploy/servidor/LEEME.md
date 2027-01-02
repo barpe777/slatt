@@ -109,6 +109,21 @@ slatt-alta --reiniciar               # todos los que no están suspendidos
 journalctl -u slatt@honeywhale -f    # qué está pasando en uno
 ```
 
+### Cargar los productos de un comercio
+
+Si el comercio tiene su catálogo en `slatt/locales/<nombre>/catalogo/` (hoy, Honey
+Whale), se carga después de actualizar:
+
+```
+slatt-actualizar
+slatt-alta --catalogo honeywhale              # muestra qué haría
+slatt-alta --catalogo honeywhale --aplicar    # lo carga
+```
+
+Los productos nuevos entran con costo y stock en 0. A los que ya están (mismo código)
+no les cambia el precio, el costo ni el stock. Para armar o renovar el catálogo desde
+una PC: `node slatt/herramientas/catalogo.js exportar honeywhale` con Slatt abierto.
+
 ## 7. Backups fuera del servidor
 
 Todas las noches se guarda una copia de cada comercio en el servidor (14 días).
