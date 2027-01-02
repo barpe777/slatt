@@ -33,6 +33,7 @@
  * Slatt no factura: esto es control interno.
  */
 const reporte = require("../reporte_dia/api.js")._interno;
+const garantias = require("../garantias/api.js");
 /* Pagos de las cuentas corrientes (si el local no tiene ese módulo, la colección está vacía). */
 async function pagosDeCuentas(base, filtro, inicio, fin) {
   try {
@@ -356,6 +357,7 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
           { $set: { slatt_entrega: { estado, fecha: new Date(), usuario: u.username || "" } } },
         );
       if (!r.matchedCount) return error(res, 404, "No encontré la venta.");
+      if (estado === "entregado") await garantias.marcarEntregadas(await db(), id);
       ok(res, { estado });
     } catch (e) {
       falla(res, e, "entrega");
@@ -402,6 +404,7 @@ module.exports = function cajaVentas({ express, protect, BaseModel, ObjectId, lo
         { $set: cambios, $push: { slatt_cobros: cobro } },
       );
       if (!r.matchedCount) return error(res, 409, "La venta cambió mientras cobrabas: volvé a abrirla.");
+      if (seLoLleva) await garantias.marcarEntregadas(base, v._id);
       await base.collection("transaction").updateOne({ sale_id: v._id }, { $set: { pending: queda, updated_date: ahora } });
       // Entra a la caja como un cobro más, con su medio de pago.
       await base.collection("cashregister").updateOne(

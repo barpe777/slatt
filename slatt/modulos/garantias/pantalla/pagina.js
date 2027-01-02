@@ -213,6 +213,7 @@
     $id("gar_desde_venta").style.display = "none";
     $id("gar_cliente_sug").innerHTML = "";
     asociarCliente(null);
+    esEmpresa(false);
     $("#garantias .gar-solo-editar").hide();
   }
 
@@ -234,7 +235,15 @@
     };
   }
 
+  function esEmpresa(si) {
+    var a = $id("gar_cli_apellido");
+    a.required = !si;
+    a.closest(".form-group").style.display = si ? "none" : "";
+    $id("gar_form").setAttribute("data-empresa", si ? "1" : "");
+  }
+
   function llenarCliente(c) {
+    esEmpresa(c.empresa === true);
     $id("gar_cli_nombre").value = c.nombre || "";
     $id("gar_cli_apellido").value = c.apellido || "";
     $id("gar_cli_dni").value = c.dni || "";
@@ -383,6 +392,8 @@
         dni: $id("gar_cli_dni").value,
         celular: $id("gar_cli_celular").value,
         email: $id("gar_cli_email").value,
+        // Factura A: la razón social va en el nombre y no hay apellido.
+        empresa: $id("gar_form").getAttribute("data-empresa") === "1",
       },
       producto_id: prodSel ? prodSel.id : null,
       producto: prodSel
@@ -397,7 +408,10 @@
       estado: $id("gar_estado").value,
       notas: $id("gar_notas").value,
     };
-    if (!datos.cliente.nombre.trim() || !datos.cliente.apellido.trim()) {
+    if (
+      !datos.cliente.nombre.trim() ||
+      (!datos.cliente.apellido.trim() && !datos.cliente.empresa)
+    ) {
       err.textContent = "Completá el nombre y el apellido del comprador/a.";
       err.style.display = "";
       return;
@@ -541,6 +555,26 @@
     a.innerHTML = '<i class="feather icon-shield mr-1"></i>Hacer garantía';
     var cerrar = barra.lastElementChild;
     barra.insertBefore(a, cerrar);
+    // Si la venta ya tiene garantía (se hace sola al vender), se ve esa.
+    Slatt.api("GET", "slatt/garantias", { venta_id: m[1] })
+      .then(function (l) {
+        if (!l || !l.length || !a.parentNode) return;
+        l.reverse().forEach(function (g) {
+          var v = document.createElement("a");
+          v.className = "btn btn-sm btn-primary";
+          v.target = "_blank";
+          v.rel = "noopener";
+          v.href = "/slatt/modulos/garantias/certificado.html?id=" + g.id;
+          v.innerHTML =
+            '<i class="feather icon-shield mr-1"></i>Ver garantía N° ' +
+            E(g.numero);
+          a.parentNode.insertBefore(v, a);
+        });
+        a.style.display = "none"; // queda para que no se vuelva a agregar
+      })
+      .catch(function () {
+        /* queda "Hacer garantía" */
+      });
   }
   function vigilarVentas() {
     var doc = document.getElementById("sales_doc");
