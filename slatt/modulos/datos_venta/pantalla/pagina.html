@@ -1,0 +1,19 @@
+<!-- Módulo DATOS DE LA VENTA: #/para_facturar (jefes). El formulario del cobro lo arma pagina.js. -->
+<div class="vertical-layout page_loader" id="para_facturar" style="display: none">
+  <div class="cv-pagina">
+    <div class="cv-titulo">Para facturar</div>
+    <div class="cv-ayuda">
+      Las ventas con los datos del comprador ya cargados. Tocá un dato para copiarlo y pegarlo en ARCA.
+      Cuando hiciste la factura, marcala acá. Slatt no emite la factura.
+    </div>
+    <div class="cv-filtros">
+      <button type="button" class="cv-filtro activo" data-dv-estado="pendiente">Sin facturar</button>
+      <button type="button" class="cv-filtro" data-dv-estado="facturada">Facturadas</button>
+    </div>
+    <div class="cv-buscar">
+      <input type="search" id="dv_buscar" class="form-control" placeholder="Buscar por nombre, DNI, CUIT, artículo o número" />
+    </div>
+    <div class="cv-aviso" id="dv_aviso" hidden></div>
+    <div id="dv_lista"></div>
+  </div>
+</div>

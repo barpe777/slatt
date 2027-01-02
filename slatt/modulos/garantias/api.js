@@ -41,6 +41,100 @@ function hoyBA() {
   }).format(new Date());
 }
 
+function sucursal(req) {
+  const b =
+    req.tenantContext?.branchId ||
+    (Array.isArray(req.user?.branch_access) &&
+      req.user.branch_access[0]?.branch_id);
+  return b ? String(b) : null;
+}
+async function proximoNumero(col, branch) {
+  const ultima = await col.find({ branch_id: branch }).sort({ numero: -1 }).limit(1).toArray();
+  return ((ultima[0] && ultima[0].numero) || 0) + 1;
+}
+
+/* Garantías de una venta recién guardada, sin pasar por el formulario: una por cada
+   unidad vendida de un vehículo (las usa el módulo datos_venta). Cada una lleva
+   venta_unidad ("<renglón>-<unidad>"): repetir el pedido no las duplica.
+   series: [{ producto_id, series: ["...", ...] }]. Sin entregar, la fecha de entrega
+   queda vacía hasta que se marca "Entregado" (ver marcarEntregadas). */
+async function desdeVenta({ base, ObjectId, local, req, venta, comprador, esVehiculo, series, vendedor, sinEntregar }) {
+  const col = base.collection("garantias");
+  // Dos pedidos iguales a la vez (reintento): la base no deja repetir la unidad.
+  await col.createIndex(
+    { venta_id: 1, venta_unidad: 1 },
+    { unique: true, partialFilterExpression: { venta_unidad: { $exists: true } }, name: "slatt_venta_unidad" },
+  );
+  const branch = sucursal(req);
+  const oid = (v) => (v && ObjectId.isValid(String(v)) ? new ObjectId(String(v)) : null);
+  const empresa = comprador.tipo === "A";
+  const porProducto = {};
+  for (const s of series || [])
+    if (s && s.producto_id) porProducto[String(s.producto_id)] = [...(Array.isArray(s.series) ? s.series : [])];
+  const hoy = hoyBA();
+  const hechas = [];
+  for (const [renglon, it] of (venta.items || []).entries()) {
+    const producto_id = oid(it.item_id || it.id);
+    const item = producto_id && (await base.collection("items").findOne({ _id: producto_id }));
+    const categoria = it.category_name || (item && item.category_name) || "";
+    if (!esVehiculo(categoria)) continue;
+    const unidades = Math.min(Math.max(Math.round(Number(it.item_quantity) || 1), 1), 50);
+    const suyas = porProducto[String(it.item_id || it.id)] || [];
+    for (let u = 0; u < unidades; u++) {
+      const numero_serie = texto(suyas.shift(), 60);
+      const clave = { venta_id: venta._id, venta_unidad: `${renglon}-${u}` };
+      let g = await col.findOne(clave);
+      if (!g) {
+        g = {
+          ...clave,
+          cliente_id: oid(venta.customer_id),
+          cliente: {
+            nombre: empresa ? comprador.razon_social : comprador.nombre,
+            apellido: empresa ? "" : comprador.apellido,
+            dni: comprador.documento,
+            email: comprador.email,
+            celular: comprador.celular,
+            empresa,
+          },
+          producto_id,
+          producto: { nombre: texto(it.item_name || (item && item.name), 150), categoria: texto(categoria, 60) },
+          venta_numero: texto(venta.sales_id, 40),
+          numero_serie,
+          fecha_venta: hoy,
+          fecha_entrega: sinEntregar ? null : hoy,
+          vendedor: vendedor || texto(venta.user_name || venta.created_by, 60),
+          notas: "",
+          estado: "Activa",
+          numero: await proximoNumero(col, branch),
+          meses: Number((local.garantias || {}).meses) || 6,
+          branch_id: branch,
+          creado: new Date(),
+          creado_por: req.user && req.user.username,
+        };
+        try {
+          g._id = (await col.insertOne(g)).insertedId;
+        } catch (e) {
+          if (e.code !== 11000) throw e;
+          g = await col.findOne(clave);
+        }
+      }
+      if (g.del_status !== 1)
+        hechas.push({ id: String(g._id), numero: g.numero, producto: g.producto.nombre, numero_serie: g.numero_serie });
+    }
+  }
+  return hechas;
+}
+
+/* Se llevaron el producto: la garantía empieza a contar desde hoy. */
+async function marcarEntregadas(base, venta_id) {
+  await base
+    .collection("garantias")
+    .updateMany(
+      { venta_id, venta_unidad: { $exists: true }, fecha_entrega: null, del_status: { $ne: 1 } },
+      { $set: { fecha_entrega: hoyBA() } },
+    );
+}
+
 module.exports = function garantias({
   express,
   protect,
@@ -56,13 +150,6 @@ module.exports = function garantias({
 
   const db = () => BaseModel.getDb();
   const col = async () => (await db()).collection("garantias");
-  const sucursal = (req) => {
-    const b =
-      req.tenantContext?.branchId ||
-      (Array.isArray(req.user?.branch_access) &&
-        req.user.branch_access[0]?.branch_id);
-    return b ? String(b) : null;
-  };
   const oid = (v) =>
     v && ObjectId.isValid(String(v)) ? new ObjectId(String(v)) : null;
   const puede = (req, accion) => {
@@ -96,7 +183,9 @@ module.exports = function garantias({
     const cli = {};
     for (const c of CAMPOS_CLIENTE)
       cli[c] = texto(body.cliente && body.cliente[c]);
-    if (!cli.nombre || !cli.apellido)
+    // Comprador empresa (factura A): la razón social va en "nombre", sin apellido.
+    cli.empresa = !!(body.cliente && body.cliente.empresa === true);
+    if (!cli.nombre || (!cli.apellido && !cli.empresa))
       return { error: "Completá el nombre y el apellido del comprador/a." };
 
     const datos = {
@@ -234,6 +323,8 @@ module.exports = function garantias({
     }
     if (req.query.cliente_id && oid(req.query.cliente_id))
       filtro.cliente_id = oid(req.query.cliente_id);
+    if (req.query.venta_id && oid(req.query.venta_id))
+      filtro.venta_id = oid(req.query.venta_id);
     const filas = await (
       await col()
     )
@@ -419,14 +510,9 @@ module.exports = function garantias({
         req.user,
       );
     }
-    const ultima = await c
-      .find({ branch_id: branch })
-      .sort({ numero: -1 })
-      .limit(1)
-      .toArray();
     const doc = {
       ...datos,
-      numero: (ultima[0] && ultima[0].numero ? ultima[0].numero : 0) + 1,
+      numero: await proximoNumero(c, branch),
       meses: MESES,
       branch_id: branch,
       creado: new Date(),
@@ -490,3 +576,6 @@ module.exports = function garantias({
 
   return router;
 };
+
+module.exports.desdeVenta = desdeVenta;
+module.exports.marcarEntregadas = marcarEntregadas;

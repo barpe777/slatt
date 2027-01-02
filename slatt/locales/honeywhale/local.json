@@ -18,6 +18,7 @@
     "cliente_venta",
     "importar_articulos",
     "venta_simple",
+    "datos_venta",
     "personalizacion",
     "mejoras"
   ],
@@ -81,6 +82,11 @@
         {
           "texto": "Señas y reservas",
           "ir": "senas_reservas"
+        },
+        {
+          "texto": "Para facturar",
+          "ir": "para_facturar",
+          "solo_jefes": true
         },
         {
           "texto": "Reporte del día",
@@ -283,6 +289,14 @@
       }
     }
   ],
+  "datos_venta": {
+    "vehiculos": [
+      "Monopatín eléctrico",
+      "Bicicleta eléctrica",
+      "Moto eléctrica",
+      "Triciclo eléctrico"
+    ]
+  },
   "garantias": {
     "meses": 6,
     "condiciones": [

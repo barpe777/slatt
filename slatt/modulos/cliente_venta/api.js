@@ -30,6 +30,9 @@ function paraPantalla(c) {
   return {
     id: String(c._id),
     nombre_completo: c.name || "",
+    nombre: c.nombre || "",
+    apellido: c.apellido || "",
+    razon_social: c.razon_social || "",
     documento: c.documento || "",
     telefono: c.phone || "",
     email: c.email || "",
@@ -51,6 +54,41 @@ function paraPantalla(c) {
       category_id: c.category_id ? String(c.category_id) : "",
     },
   };
+}
+
+/* Inserta un cliente copiando la forma del genérico del local, para que Posnic lo
+   trate como uno más. */
+async function nuevoCliente(col, ObjectId, usuario, datos) {
+  const molde = (await col.findOne({ name: /walk-?in/i })) || {};
+  const u = usuario || {};
+  const uid = u._id && ObjectId.isValid(String(u._id)) ? new ObjectId(String(u._id)) : u._id;
+  const ahora = new Date();
+  const doc = {
+    branch_id: molde.branch_id,
+    branch_name: molde.branch_name || "",
+    license: molde.license,
+    observaciones: "",
+    city: "",
+    country: molde.country || "Argentina",
+    country_id: molde.country_id || "",
+    sortname: molde.sortname || "AR",
+    state: molde.state || "",
+    gst: "disable",
+    gst_number: "",
+    gst_type: "consumer",
+    partial_balance: false,
+    balance: 0,
+    date: ahora,
+    created_date: ahora,
+    updated_date: ahora,
+    created_by: u.username,
+    created_by_id: uid,
+    updated_by: u.username,
+    updated_by_id: uid,
+    ...datos,
+  };
+  const r = await col.insertOne(doc);
+  return { ...doc, _id: r.insertedId };
 }
 
 module.exports = function clienteVenta({
@@ -149,52 +187,22 @@ module.exports = function clienteVenta({
         );
     }
 
-    // Se copia la forma del cliente genérico del local para que Posnic lo trate como uno más.
-    const molde = (await col.findOne({ name: /walk-?in/i })) || {};
-    const u = req.user || {};
-    const ahora = new Date();
-    const doc = {
-      branch_id: molde.branch_id,
-      branch_name: molde.branch_name || "",
-      license: molde.license,
+    const doc = await nuevoCliente(col, ObjectId, req.user, {
       name: `${nombre} ${apellido}`,
       nombre,
       apellido,
       documento: dni,
       tipo_consumidor: tipo,
-      observaciones: "",
       email,
       phone: telefono,
       address: direccion,
-      city: "",
-      country: molde.country || "Argentina",
-      country_id: molde.country_id || "",
-      sortname: molde.sortname || "AR",
-      state: molde.state || "",
-      gst: "disable",
-      gst_number: "",
-      gst_type: "consumer",
-      partial_balance: false,
-      balance: 0,
-      date: ahora,
-      created_date: ahora,
-      updated_date: ahora,
-      created_by: u.username,
-      created_by_id:
-        u._id && ObjectId.isValid(String(u._id))
-          ? new ObjectId(String(u._id))
-          : u._id,
-      updated_by: u.username,
-      updated_by_id:
-        u._id && ObjectId.isValid(String(u._id))
-          ? new ObjectId(String(u._id))
-          : u._id,
-    };
-    const r = await col.insertOne(doc);
-    ok(res, paraPantalla({ ...doc, _id: r.insertedId }), "Cliente creado.");
+    });
+    ok(res, paraPantalla(doc), "Cliente creado.");
   });
 
   return router;
 };
 
 module.exports.TIPOS = TIPOS;
+module.exports.paraPantalla = paraPantalla;
+module.exports.nuevoCliente = nuevoCliente;

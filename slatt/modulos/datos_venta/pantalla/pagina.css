@@ -1,0 +1,44 @@
+/* Módulo DATOS DE LA VENTA: formulario del cobro y pantalla "Para facturar". */
+.dv-caja { text-align: left; margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--sl-borde, #d1d5db); border-radius: 10px; background: #fff; }
+.dv-caja[hidden] { display: none; }
+.dv-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
+.dv-titulo { font-size: 16px; font-weight: 700; }
+.dv-nota { font-size: 13px; color: #6b7280; }
+.dv-abrir { padding: 4px 0; font-size: 15px; }
+.dv-cuerpo { margin-top: 10px; }
+.dv-cuerpo[hidden], .dv-caja [hidden] { display: none !important; }
+.dv-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.dv-tipo { min-height: 46px; border: 2px solid var(--sl-borde, #d1d5db); border-radius: 8px; background: #fff; font-size: 16px; font-weight: 700; color: #374151; }
+.dv-tipo small { display: block; font-weight: 400; font-size: 12px; }
+.dv-tipo.activo { background: var(--sl-oscuro, #141414); border-color: var(--sl-oscuro, #141414); color: #fff; }
+.dv-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.dv-campos .dv-ancho { grid-column: 1 / -1; }
+.dv-campo label { display: block; font-size: 13.5px; font-weight: 600; margin: 0 0 3px; }
+.dv-campo label b { color: #b91c1c; }
+.dv-campo .form-control { font-size: 16px; height: 42px; color: #111827; }
+.dv-mal .form-control { border-color: #b91c1c; background: #fef2f2; }
+.dv-encontrado { grid-column: 1 / -1; font-size: 14px; color: #15803d; font-weight: 600; }
+.dv-series { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sl-borde, #e5e7eb); }
+.dv-series .dv-campo { margin-bottom: 8px; }
+.dv-error { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-weight: 600; font-size: 14.5px; }
+#newsalespage .dv-garantia { white-space: normal; }
+
+/* Para facturar */
+.dv-venta { background: #fff; border: 1px solid var(--sl-borde, #e5e7eb); border-left: 5px solid #d97706; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.dv-venta.dv-hecha { border-left-color: #16a34a; }
+.dv-letra { display: inline-block; min-width: 26px; text-align: center; border: 2px solid #141414; border-radius: 5px; font-weight: 800; }
+.dv-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin: 8px 0; }
+.dv-dato { text-align: left; border: 1px solid #e5e7eb; background: #f9fafb; border-radius: 7px; padding: 4px 9px; font-size: 15px; font-weight: 600; color: #111827; overflow-wrap: anywhere; }
+.dv-dato small { display: block; font-weight: 400; font-size: 12px; color: #6b7280; }
+.dv-dato:hover, .dv-dato:focus { border-color: #6b7280; }
+.dv-arts { font-size: 14.5px; margin: 4px 0; }
+.dv-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.dv-acciones input { width: 190px; }
+.dv-alerta { color: #b45309; font-weight: 600; font-size: 13.5px; }
+
+@media (max-width: 767px) {
+  .dv-caja { padding: 10px; }
+  .dv-campos { grid-template-columns: 1fr; }
+  .dv-datos { grid-template-columns: 1fr 1fr; }
+  .dv-acciones input { flex: 1 1 100%; width: 100%; }
+}
